@@ -6,6 +6,7 @@
 ## Author: Necrite82
 ## IconTexture: Interface\AddOns\DPSPilot\Media\icon
 ## SavedVariablesPerCharacter: DPSPilotDB
+## X-Curse-Project-ID: 1917784
 
 Locale.lua
 Client.lua
