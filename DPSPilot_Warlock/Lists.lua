@@ -1,0 +1,9055 @@
+-- Rotations of WoWSims Forever (MIT, see LICENSE-WoWSims.txt), commit 30d602a, unchanged.
+-- Written by tools/build_lists.py: do not edit by hand.
+local _, ns = ...
+ns.lists = {}
+
+-- ui/specs/warlock/dps/builds/aff_wrack.build.json
+ns.lists.affliction = {
+	["priorityList"] = {
+		{
+			["action"] = {
+				["groupReference"] = {
+					["groupName"] = "Cooldowns (Aff)",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["autocastOtherCooldowns"] = {},
+			},
+		},
+		{
+			["action"] = {
+				["groupReference"] = {
+					["groupName"] = "Single/Multi Target Curse Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["remainingTime"] = {},
+									},
+									["rhs"] = {
+										["variableRef"] = {
+											["name"] = "Doom tick",
+										},
+									},
+								},
+							},
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["numberTargets"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "1",
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 603,
+					},
+					["target"] = {
+						["type"] = "NextTarget",
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpEq",
+						["lhs"] = {
+							["numberTargets"] = {},
+						},
+						["rhs"] = {
+							["const"] = {
+								["val"] = "1",
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Single Target DoT Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["numberTargets"] = {},
+						},
+						["rhs"] = {
+							["const"] = {
+								["val"] = "1",
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Multi Target DoT Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["or"] = {
+						["vals"] = {
+							{
+								["and"] = {
+									["vals"] = {
+										{
+											["auraIsActive"] = {
+												["auraId"] = {
+													["spellId"] = 17941,
+												},
+												["includeReactionTime"] = true,
+											},
+										},
+										{
+											["auraIsKnown"] = {
+												["auraId"] = {
+													["spellId"] = 17941,
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11661,
+						["rank"] = 9,
+					},
+				},
+			},
+		},
+		{
+			["hide"] = true,
+			["action"] = {
+				["condition"] = {
+					["or"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpEq",
+									["lhs"] = {
+										["numberTargets"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "1",
+										},
+									},
+								},
+							},
+							{
+								["and"] = {
+									["vals"] = {
+										{
+											["cmp"] = {
+												["op"] = "OpLt",
+												["lhs"] = {
+													["variableRef"] = {
+														["name"] = "Amount of Dooms left",
+													},
+												},
+												["rhs"] = {
+													["const"] = {
+														["val"] = "1",
+													},
+												},
+											},
+										},
+										{
+											["not"] = {
+												["val"] = {
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+							{
+								["dotIsActive"] = {
+									["targetUnit"] = {
+										["type"] = "Target",
+									},
+									["spellId"] = {
+										["spellId"] = 603,
+									},
+								},
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Cooldowns (Non-aff)",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["math"] = {
+								["op"] = "OpAdd",
+								["lhs"] = {
+									["spellCastTime"] = {
+										["spellId"] = {
+											["spellId"] = 11661,
+											["rank"] = 9,
+										},
+									},
+								},
+								["rhs"] = {
+									["spellTravelTime"] = {
+										["spellId"] = {
+											["spellId"] = 11661,
+											["rank"] = 9,
+										},
+									},
+								},
+							},
+						},
+						["rhs"] = {
+							["remainingTime"] = {},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17926,
+						["rank"] = 3,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpLt",
+									["lhs"] = {
+										["currentManaPercent"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "6%",
+										},
+									},
+								},
+							},
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["remainingTime"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "15s",
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11689,
+						["rank"] = 6,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["channelSpell"] = {
+					["spellId"] = {
+						["spellId"] = 1316697,
+						["rank"] = 1,
+					},
+					["interruptIf"] = {
+						["or"] = {
+							["vals"] = {
+								{
+									["and"] = {
+										["vals"] = {
+											{
+												["cmp"] = {
+													["op"] = "OpGe",
+													["lhs"] = {
+														["spellChanneledTicks"] = {
+															["spellId"] = {
+																["spellId"] = 1316697,
+																["rank"] = 1,
+															},
+														},
+													},
+													["rhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+												},
+											},
+											{
+												["auraIsInactive"] = {
+													["sourceUnit"] = {
+														["type"] = "Target",
+													},
+													["auraId"] = {
+														["spellId"] = 11672,
+													},
+													["includeReactionTime"] = true,
+												},
+											},
+										},
+									},
+								},
+								{
+									["and"] = {
+										["vals"] = {
+											{
+												["cmp"] = {
+													["op"] = "OpGe",
+													["lhs"] = {
+														["spellChanneledTicks"] = {
+															["spellId"] = {
+																["spellId"] = 1316697,
+																["rank"] = 1,
+															},
+														},
+													},
+													["rhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+												},
+											},
+											{
+												["auraIsInactive"] = {
+													["sourceUnit"] = {
+														["type"] = "Target",
+													},
+													["auraId"] = {
+														["spellId"] = 11713,
+													},
+													["includeReactionTime"] = true,
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11689,
+						["rank"] = 6,
+					},
+				},
+			},
+		},
+	},
+	["groups"] = {
+		{
+			["name"] = "Single/Multi Target Curse Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["not"] = {
+								["val"] = {
+									["warlockAssignedCurseIsActive"] = {},
+								},
+							},
+						},
+						["castWarlockAssignedCurse"] = {},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["warlockAssignedCurseIsActive"] = {},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockAssignedCurseIsActiveOnAllTargets"] = {},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "1",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Multi Target DoT Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["not"] = {
+														["val"] = {
+															["spellIsReady"] = {
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["variableRef"] = {
+																["name"] = "Doom tick",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+														["rank"] = 6,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 18288,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+														["rank"] = 6,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11713,
+								["rank"] = 6,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActive"] = {
+														["spellId"] = {
+															["spellId"] = 11713,
+															["rank"] = 6,
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockBaneIsActiveOnAllTargets"] = {},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActive"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+														["rank"] = 6,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+														["rank"] = 6,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["variableRef"] = {
+													["name"] = "in 5y range of 3T",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11672,
+								["rank"] = 6,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["dotIsActive"] = {
+											["spellId"] = {
+												["spellId"] = 11672,
+												["rank"] = 6,
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActiveOnAllTargets"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+														["rank"] = 6,
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActive"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["or"] = {
+														["vals"] = {
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 11713,
+																		["rank"] = 6,
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["cmp"] = {
+																["op"] = "OpLt",
+																["lhs"] = {
+																	["numberTargets"] = {},
+																},
+																["rhs"] = {
+																	["const"] = {
+																		["val"] = "5",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["dotBaseDuration"] = {
+																["spellId"] = {
+																	["spellId"] = 11672,
+																	["rank"] = 6,
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["variableRef"] = {
+																["name"] = "in 5y range of 3T",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActiveOnAllTargets"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockBaneIsActiveOnAllTargets"] = {},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["cmp"] = {
+																["op"] = "OpLt",
+																["lhs"] = {
+																	["numberTargets"] = {},
+																},
+																["rhs"] = {
+																	["const"] = {
+																		["val"] = "5",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActiveOnAllTargets"] = {
+														["spellId"] = {
+															["spellId"] = 11672,
+															["rank"] = 6,
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["dotBaseDuration"] = {
+																["spellId"] = {
+																	["spellId"] = 11672,
+																	["rank"] = 6,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "Target",
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Single Target DoT Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActive"] = {
+																["spellId"] = {
+																	["spellId"] = 11672,
+																	["rank"] = 6,
+																},
+															},
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "6",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 11672,
+																	["rank"] = 6,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "1.5",
+															},
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "8",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11672,
+								["rank"] = 6,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+														["rank"] = 6,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "6",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11713,
+								["rank"] = 6,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["not"] = {
+																	["val"] = {
+																		["dotIsActive"] = {
+																			["spellId"] = {
+																				["spellId"] = 18881,
+																			},
+																		},
+																	},
+																},
+															},
+															{
+																["cmp"] = {
+																	["op"] = "OpGt",
+																	["lhs"] = {
+																		["remainingTime"] = {},
+																	},
+																	["rhs"] = {
+																		["const"] = {
+																			["val"] = "10",
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["cmp"] = {
+																	["op"] = "OpLt",
+																	["lhs"] = {
+																		["dotRemainingTime"] = {
+																			["targetUnit"] = {
+																				["type"] = "Target",
+																			},
+																			["spellId"] = {
+																				["spellId"] = 18881,
+																			},
+																		},
+																	},
+																	["rhs"] = {
+																		["const"] = {
+																			["val"] = "3",
+																		},
+																	},
+																},
+															},
+															{
+																["cmp"] = {
+																	["op"] = "OpGt",
+																	["lhs"] = {
+																		["remainingTime"] = {},
+																	},
+																	["rhs"] = {
+																		["const"] = {
+																			["val"] = "10",
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 18881,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Cooldowns (Non-aff)",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["cmp"] = {
+																	["op"] = "OpLt",
+																	["lhs"] = {
+																		["dotRemainingTime"] = {
+																			["targetUnit"] = {
+																				["type"] = "Target",
+																			},
+																			["spellId"] = {
+																				["spellId"] = 603,
+																			},
+																		},
+																	},
+																	["rhs"] = {
+																		["const"] = {
+																			["val"] = "15s",
+																		},
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["targetUnit"] = {
+																		["type"] = "Target",
+																	},
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActive"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["numberTargets"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "1",
+															},
+														},
+													},
+												},
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["variableRef"] = {
+																	["name"] = "Wrack Dots Up",
+																},
+															},
+															{
+																["or"] = {
+																	["vals"] = {
+																		{
+																			["variableRef"] = {
+																				["name"] = "Amp Agony Up",
+																			},
+																		},
+																		{
+																			["variableRef"] = {
+																				["name"] = "Waiting Costs Frozen Heart",
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["itemId"] = 249469,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["cmp"] = {
+																	["op"] = "OpLt",
+																	["lhs"] = {
+																		["dotRemainingTime"] = {
+																			["targetUnit"] = {
+																				["type"] = "Target",
+																			},
+																			["spellId"] = {
+																				["spellId"] = 603,
+																			},
+																		},
+																	},
+																	["rhs"] = {
+																		["const"] = {
+																			["val"] = "30s",
+																		},
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["targetUnit"] = {
+																		["type"] = "Target",
+																	},
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActive"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["numberTargets"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "1",
+															},
+														},
+													},
+												},
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["variableRef"] = {
+																	["name"] = "Wrack Dots Up",
+																},
+															},
+															{
+																["or"] = {
+																	["vals"] = {
+																		{
+																			["variableRef"] = {
+																				["name"] = "Amp Agony Up",
+																			},
+																		},
+																		{
+																			["variableRef"] = {
+																				["name"] = "Waiting Costs Potion",
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["otherId"] = "OtherActionOffensivePotion",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["cmp"] = {
+																	["op"] = "OpLt",
+																	["lhs"] = {
+																		["dotRemainingTime"] = {
+																			["targetUnit"] = {
+																				["type"] = "Target",
+																			},
+																			["spellId"] = {
+																				["spellId"] = 603,
+																			},
+																		},
+																	},
+																	["rhs"] = {
+																		["const"] = {
+																			["val"] = "8s",
+																		},
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["targetUnit"] = {
+																		["type"] = "Target",
+																	},
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActive"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["numberTargets"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "1",
+															},
+														},
+													},
+												},
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["variableRef"] = {
+																	["name"] = "Wrack Dots Up",
+																},
+															},
+															{
+																["or"] = {
+																	["vals"] = {
+																		{
+																			["variableRef"] = {
+																				["name"] = "Amp Agony Up",
+																			},
+																		},
+																		{
+																			["variableRef"] = {
+																				["name"] = "Waiting Costs Eureka",
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 1259821,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["cmp"] = {
+																	["op"] = "OpLt",
+																	["lhs"] = {
+																		["dotRemainingTime"] = {
+																			["targetUnit"] = {
+																				["type"] = "Target",
+																			},
+																			["spellId"] = {
+																				["spellId"] = 603,
+																			},
+																		},
+																	},
+																	["rhs"] = {
+																		["const"] = {
+																			["val"] = "15s",
+																		},
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["targetUnit"] = {
+																		["type"] = "Target",
+																	},
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActive"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["numberTargets"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "1",
+															},
+														},
+													},
+												},
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["variableRef"] = {
+																	["name"] = "Wrack Dots Up",
+																},
+															},
+															{
+																["or"] = {
+																	["vals"] = {
+																		{
+																			["variableRef"] = {
+																				["name"] = "Amp Agony Up",
+																			},
+																		},
+																		{
+																			["variableRef"] = {
+																				["name"] = "Waiting Costs Blood Fury",
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 20572,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "22s",
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActive"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["currentMana"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "1800",
+															},
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "60s",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11689,
+								["rank"] = 6,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Cooldowns (Aff)",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+														["rank"] = 6,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "12",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 18288,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 11713,
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 11672,
+												["rank"] = 6,
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 18881,
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 20572,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 11713,
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 11672,
+												["rank"] = 6,
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 18881,
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["itemId"] = 272438,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 11713,
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 11672,
+												["rank"] = 6,
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 18881,
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["otherId"] = "OtherActionOffensivePotion",
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+	["valueVariables"] = {
+		{
+			["name"] = "Doom tick",
+			["value"] = {
+				["dotBaseDuration"] = {
+					["spellId"] = {
+						["spellId"] = 603,
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Amount of Dooms left",
+			["value"] = {
+				["math"] = {
+					["op"] = "OpDiv",
+					["lhs"] = {
+						["math"] = {
+							["op"] = "OpSub",
+							["lhs"] = {
+								["remainingTime"] = {},
+							},
+							["rhs"] = {
+								["const"] = {
+									["val"] = "5s",
+								},
+							},
+						},
+					},
+					["rhs"] = {
+						["dotBaseDuration"] = {
+							["spellId"] = {
+								["spellId"] = 603,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Improved Shadow Bolt Known",
+			["value"] = {
+				["auraIsKnown"] = {
+					["sourceUnit"] = {
+						["type"] = "CurrentTarget",
+					},
+					["auraId"] = {
+						["spellId"] = 17794,
+					},
+				},
+			},
+		},
+		{
+			["name"] = "in 5y range of 3T",
+			["value"] = {
+				["and"] = {
+					["vals"] = {
+						{
+							["cmp"] = {
+								["op"] = "OpGe",
+								["lhs"] = {
+									["numberTargets"] = {},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "3",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "CurrentTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "NextTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "PreviousTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Blood Fury Ready",
+			["value"] = {
+				["and"] = {
+					["vals"] = {
+						{
+							["spellIsReady"] = {
+								["spellId"] = {
+									["spellId"] = 20572,
+								},
+							},
+						},
+						{
+							["auraIsKnown"] = {
+								["auraId"] = {
+									["spellId"] = 20572,
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Wrack Dots Up",
+			["value"] = {
+				["and"] = {
+					["vals"] = {
+						{
+							["dotIsActive"] = {
+								["targetUnit"] = {
+									["type"] = "Target",
+								},
+								["spellId"] = {
+									["spellId"] = 11672,
+									["rank"] = 6,
+								},
+							},
+						},
+						{
+							["dotIsActive"] = {
+								["targetUnit"] = {
+									["type"] = "Target",
+								},
+								["spellId"] = {
+									["spellId"] = 11713,
+									["rank"] = 6,
+								},
+							},
+						},
+						{
+							["or"] = {
+								["vals"] = {
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 18881,
+												["rank"] = 4,
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["spellIsKnown"] = {
+													["spellId"] = {
+														["spellId"] = 18881,
+														["rank"] = 4,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Amp Agony Up",
+			["value"] = {
+				["and"] = {
+					["vals"] = {
+						{
+							["dotIsActive"] = {
+								["targetUnit"] = {
+									["type"] = "Target",
+								},
+								["spellId"] = {
+									["spellId"] = 11713,
+									["rank"] = 6,
+								},
+							},
+						},
+						{
+							["not"] = {
+								["val"] = {
+									["spellIsReady"] = {
+										["spellId"] = {
+											["spellId"] = 18288,
+										},
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["math"] = {
+										["op"] = "OpSub",
+										["lhs"] = {
+											["spellFullCooldown"] = {
+												["spellId"] = {
+													["spellId"] = 18288,
+												},
+											},
+										},
+										["rhs"] = {
+											["spellTimeToReady"] = {
+												["spellId"] = {
+													["spellId"] = 18288,
+												},
+											},
+										},
+									},
+								},
+								["rhs"] = {
+									["math"] = {
+										["op"] = "OpAdd",
+										["lhs"] = {
+											["dotBaseDuration"] = {
+												["spellId"] = {
+													["spellId"] = 11713,
+													["rank"] = 6,
+												},
+											},
+										},
+										["rhs"] = {
+											["const"] = {
+												["val"] = "1.5s",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Amp Agony Wait",
+			["value"] = {
+				["math"] = {
+					["op"] = "OpAdd",
+					["lhs"] = {
+						["spellTimeToReady"] = {
+							["spellId"] = {
+								["spellId"] = 18288,
+							},
+						},
+					},
+					["rhs"] = {
+						["dotBaseDuration"] = {
+							["spellId"] = {
+								["spellId"] = 11713,
+								["rank"] = 6,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Waiting Costs Frozen Heart",
+			["value"] = {
+				["or"] = {
+					["vals"] = {
+						{
+							["cmp"] = {
+								["op"] = "OpLt",
+								["lhs"] = {
+									["remainingTime"] = {},
+								},
+								["rhs"] = {
+									["variableRef"] = {
+										["name"] = "Amp Agony Wait",
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["spellFullCooldown"] = {
+													["spellId"] = {
+														["itemId"] = 249469,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["spellFullCooldown"] = {
+													["spellId"] = {
+														["itemId"] = 249469,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["itemId"] = 249469,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["itemId"] = 249469,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "3",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["itemId"] = 249469,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "3",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["itemId"] = 249469,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Waiting Costs Potion",
+			["value"] = {
+				["or"] = {
+					["vals"] = {
+						{
+							["cmp"] = {
+								["op"] = "OpLt",
+								["lhs"] = {
+									["remainingTime"] = {},
+								},
+								["rhs"] = {
+									["variableRef"] = {
+										["name"] = "Amp Agony Wait",
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["spellFullCooldown"] = {
+													["spellId"] = {
+														["otherId"] = "OtherActionOffensivePotion",
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["spellFullCooldown"] = {
+													["spellId"] = {
+														["otherId"] = "OtherActionOffensivePotion",
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["otherId"] = "OtherActionOffensivePotion",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["otherId"] = "OtherActionOffensivePotion",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "3",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["otherId"] = "OtherActionOffensivePotion",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "3",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["otherId"] = "OtherActionOffensivePotion",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Waiting Costs Eureka",
+			["value"] = {
+				["or"] = {
+					["vals"] = {
+						{
+							["cmp"] = {
+								["op"] = "OpLt",
+								["lhs"] = {
+									["remainingTime"] = {},
+								},
+								["rhs"] = {
+									["variableRef"] = {
+										["name"] = "Amp Agony Wait",
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["spellFullCooldown"] = {
+													["spellId"] = {
+														["spellId"] = 1259821,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["spellFullCooldown"] = {
+													["spellId"] = {
+														["spellId"] = 1259821,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["spellId"] = 1259821,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["spellId"] = 1259821,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "3",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["spellId"] = 1259821,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "3",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["spellId"] = 1259821,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Waiting Costs Blood Fury",
+			["value"] = {
+				["or"] = {
+					["vals"] = {
+						{
+							["cmp"] = {
+								["op"] = "OpLt",
+								["lhs"] = {
+									["remainingTime"] = {},
+								},
+								["rhs"] = {
+									["variableRef"] = {
+										["name"] = "Amp Agony Wait",
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["spellFullCooldown"] = {
+													["spellId"] = {
+														["spellId"] = 20572,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["spellFullCooldown"] = {
+													["spellId"] = {
+														["spellId"] = 20572,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["spellId"] = 20572,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "2",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["spellId"] = 20572,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpGe",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "3",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["spellId"] = 20572,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["math"] = {
+													["op"] = "OpSub",
+													["lhs"] = {
+														["remainingTime"] = {},
+													},
+													["rhs"] = {
+														["variableRef"] = {
+															["name"] = "Amp Agony Wait",
+														},
+													},
+												},
+											},
+											["rhs"] = {
+												["math"] = {
+													["op"] = "OpMul",
+													["lhs"] = {
+														["const"] = {
+															["val"] = "3",
+														},
+													},
+													["rhs"] = {
+														["spellFullCooldown"] = {
+															["spellId"] = {
+																["spellId"] = 20572,
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+}
+
+-- ui/specs/warlock/dps/builds/demo_fire_brand.build.json
+ns.lists.demoFire = {
+	["priorityList"] = {
+		{
+			["action"] = {
+				["autocastOtherCooldowns"] = {},
+			},
+		},
+		{
+			["action"] = {
+				["groupReference"] = {
+					["groupName"] = "Single/Multi Target Curse Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpGe",
+									["lhs"] = {
+										["numberTargets"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "3",
+										},
+									},
+								},
+							},
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["unitDistance"] = {
+											["sourceUnit"] = {
+												["type"] = "CurrentTarget",
+											},
+										},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "5",
+										},
+									},
+								},
+							},
+							{
+								["not"] = {
+									["val"] = {
+										["unitIsMoving"] = {
+											["sourceUnit"] = {
+												["type"] = "CurrentTarget",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["move"] = {
+					["rangeFromTarget"] = {
+						["const"] = {
+							["val"] = "5",
+						},
+					},
+					["recheckWhileMoving"] = true,
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["remainingTime"] = {},
+						},
+						["rhs"] = {
+							["variableRef"] = {
+								["name"] = "Doom tick",
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 603,
+					},
+					["target"] = {
+						["type"] = "Target",
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["variableRef"] = {
+						["name"] = "Searing Pain for Brand",
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17923,
+					},
+					["target"] = {
+						["type"] = "Target",
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpEq",
+						["lhs"] = {
+							["numberTargets"] = {},
+						},
+						["rhs"] = {
+							["const"] = {
+								["val"] = "1",
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Single Target DoT Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["numberTargets"] = {},
+						},
+						["rhs"] = {
+							["const"] = {
+								["val"] = "1",
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Multi Target DoT Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["or"] = {
+						["vals"] = {
+							{
+								["and"] = {
+									["vals"] = {
+										{
+											["cmp"] = {
+												["op"] = "OpLt",
+												["lhs"] = {
+													["variableRef"] = {
+														["name"] = "Amount of Dooms left",
+													},
+												},
+												["rhs"] = {
+													["const"] = {
+														["val"] = "1",
+													},
+												},
+											},
+										},
+										{
+											["not"] = {
+												["val"] = {
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+							{
+								["or"] = {
+									["vals"] = {
+										{
+											["dotIsActive"] = {
+												["targetUnit"] = {
+													["type"] = "Target",
+												},
+												["spellId"] = {
+													["spellId"] = 603,
+												},
+											},
+										},
+										{
+											["variableRef"] = {
+												["name"] = "in 5y range of 3T",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Cooldowns",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["variableRef"] = {
+						["name"] = "in 5y range of 3T",
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11684,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["not"] = {
+									["val"] = {
+										["variableRef"] = {
+											["name"] = "in 5y range of 3T",
+										},
+									},
+								},
+							},
+							{
+								["auraIsActive"] = {
+									["auraId"] = {
+										["spellId"] = 440873,
+									},
+									["includeReactionTime"] = true,
+								},
+							},
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["remainingTime"] = {},
+									},
+									["rhs"] = {
+										["math"] = {
+											["op"] = "OpAdd",
+											["lhs"] = {
+												["spellCastTime"] = {
+													["spellId"] = {
+														["spellId"] = 17924,
+													},
+												},
+											},
+											["rhs"] = {
+												["spellTravelTime"] = {
+													["spellId"] = {
+														["spellId"] = 17924,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+							{
+								["not"] = {
+									["val"] = {
+										["spellIsCasting"] = {
+											["spellId"] = {
+												["spellId"] = 17924,
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17924,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["spellCastTime"] = {
+								["spellId"] = {
+									["spellId"] = 17923,
+								},
+							},
+						},
+						["rhs"] = {
+							["remainingTime"] = {},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17926,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpLt",
+									["lhs"] = {
+										["currentManaPercent"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "35%",
+										},
+									},
+								},
+							},
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["remainingTime"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "60s",
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11689,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17923,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11689,
+					},
+				},
+			},
+		},
+	},
+	["groups"] = {
+		{
+			["name"] = "Single/Multi Target Curse Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["warlockAssignedCurseIsActive"] = {},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockIsAssignedCurse"] = {
+													["curseType"] = "NoCurse",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castWarlockAssignedCurse"] = {},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["warlockAssignedCurseIsActive"] = {},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockAssignedCurseIsActiveOnAllTargets"] = {},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "1",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Multi Target DoT Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11713,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActive"] = {
+														["spellId"] = {
+															["spellId"] = 11713,
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockBaneIsActiveOnAllTargets"] = {},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActive"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["variableRef"] = {
+													["name"] = "in 5y range of 3T",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11668,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["dotIsActive"] = {
+											["spellId"] = {
+												["spellId"] = 11668,
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActiveOnAllTargets"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActive"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["or"] = {
+														["vals"] = {
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 11713,
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["cmp"] = {
+																["op"] = "OpLt",
+																["lhs"] = {
+																	["numberTargets"] = {},
+																},
+																["rhs"] = {
+																	["const"] = {
+																		["val"] = "5",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["dotBaseDuration"] = {
+																["spellId"] = {
+																	["spellId"] = 11668,
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["variableRef"] = {
+																["name"] = "in 5y range of 3T",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["variableRef"] = {
+													["name"] = "in 5y range of 3T",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11672,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["dotIsActive"] = {
+											["spellId"] = {
+												["spellId"] = 11672,
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActiveOnAllTargets"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActive"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["or"] = {
+														["vals"] = {
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 11713,
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["cmp"] = {
+																["op"] = "OpLt",
+																["lhs"] = {
+																	["numberTargets"] = {},
+																},
+																["rhs"] = {
+																	["const"] = {
+																		["val"] = "5",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["spellId"] = {
+												["spellId"] = 11668,
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["dotBaseDuration"] = {
+																["spellId"] = {
+																	["spellId"] = 11672,
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["variableRef"] = {
+																["name"] = "in 5y range of 3T",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActiveOnAllTargets"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockBaneIsActiveOnAllTargets"] = {},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["cmp"] = {
+																["op"] = "OpLt",
+																["lhs"] = {
+																	["numberTargets"] = {},
+																},
+																["rhs"] = {
+																	["const"] = {
+																		["val"] = "5",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActiveOnAllTargets"] = {
+														["spellId"] = {
+															["spellId"] = 11668,
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["and"] = {
+																["vals"] = {
+																	{
+																		["cmp"] = {
+																			["op"] = "OpGt",
+																			["lhs"] = {
+																				["remainingTime"] = {},
+																			},
+																			["rhs"] = {
+																				["dotBaseDuration"] = {
+																					["spellId"] = {
+																						["spellId"] = 11668,
+																					},
+																				},
+																			},
+																		},
+																	},
+																	{
+																		["not"] = {
+																			["val"] = {
+																				["variableRef"] = {
+																					["name"] = "in 5y range of 3T",
+																				},
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActiveOnAllTargets"] = {
+														["spellId"] = {
+															["spellId"] = 11672,
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["and"] = {
+																["vals"] = {
+																	{
+																		["cmp"] = {
+																			["op"] = "OpGt",
+																			["lhs"] = {
+																				["remainingTime"] = {},
+																			},
+																			["rhs"] = {
+																				["dotBaseDuration"] = {
+																					["spellId"] = {
+																						["spellId"] = 11672,
+																					},
+																				},
+																			},
+																		},
+																	},
+																	{
+																		["not"] = {
+																			["val"] = {
+																				["variableRef"] = {
+																					["name"] = "in 5y range of 3T",
+																				},
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "Target",
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Single Target DoT Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11713,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11668,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11672,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Cooldowns",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "15s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["itemId"] = 18820,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "30s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["otherId"] = "OtherActionOffensivePotion",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "8s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 1259821,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "15s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 20572,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "15s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 20554,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["dotRemainingTime"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "15s",
+												},
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 603,
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpEq",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "1",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 17923,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "22s",
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActive"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["currentMana"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "2600",
+															},
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "60s",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11689,
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+	["valueVariables"] = {
+		{
+			["name"] = "Doom tick",
+			["value"] = {
+				["dotBaseDuration"] = {
+					["spellId"] = {
+						["spellId"] = 603,
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Amount of Dooms left",
+			["value"] = {
+				["math"] = {
+					["op"] = "OpDiv",
+					["lhs"] = {
+						["math"] = {
+							["op"] = "OpSub",
+							["lhs"] = {
+								["remainingTime"] = {},
+							},
+							["rhs"] = {
+								["const"] = {
+									["val"] = "5s",
+								},
+							},
+						},
+					},
+					["rhs"] = {
+						["dotBaseDuration"] = {
+							["spellId"] = {
+								["spellId"] = 603,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "in 5y range of 3T",
+			["value"] = {
+				["and"] = {
+					["vals"] = {
+						{
+							["cmp"] = {
+								["op"] = "OpGe",
+								["lhs"] = {
+									["numberTargets"] = {},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "3",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "CurrentTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "NextTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "PreviousTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Searing Pain for Brand",
+			["value"] = {
+				["and"] = {
+					["vals"] = {
+						{
+							["or"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["auraIsActive"] = {
+													["sourceUnit"] = {
+														["type"] = "Target",
+													},
+													["auraId"] = {
+														["spellId"] = 1293696,
+													},
+													["includeReactionTime"] = true,
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["auraRemainingTime"] = {
+													["sourceUnit"] = {
+														["type"] = "Target",
+													},
+													["auraId"] = {
+														["spellId"] = 1293696,
+													},
+												},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "2.5s",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["not"] = {
+								["val"] = {
+									["spellIsCasting"] = {
+										["spellId"] = {
+											["spellId"] = 17923,
+										},
+									},
+								},
+							},
+						},
+						{
+							["not"] = {
+								["val"] = {
+									["variableRef"] = {
+										["name"] = "in 5y range of 3T",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+}
+
+-- ui/specs/warlock/dps/builds/demo_shadow_brand.build.json
+ns.lists.demoShadow = {
+	["priorityList"] = {
+		{
+			["action"] = {
+				["autocastOtherCooldowns"] = {},
+			},
+		},
+		{
+			["action"] = {
+				["groupReference"] = {
+					["groupName"] = "SIngle/Multi Target Curse Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpGe",
+									["lhs"] = {
+										["numberTargets"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "3",
+										},
+									},
+								},
+							},
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["unitDistance"] = {
+											["sourceUnit"] = {
+												["type"] = "CurrentTarget",
+											},
+										},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "5",
+										},
+									},
+								},
+							},
+							{
+								["not"] = {
+									["val"] = {
+										["unitIsMoving"] = {
+											["sourceUnit"] = {
+												["type"] = "CurrentTarget",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["move"] = {
+					["rangeFromTarget"] = {
+						["const"] = {
+							["val"] = "5",
+						},
+					},
+					["recheckWhileMoving"] = true,
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["remainingTime"] = {},
+						},
+						["rhs"] = {
+							["variableRef"] = {
+								["name"] = "Doom tick",
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 603,
+					},
+					["target"] = {
+						["type"] = "Target",
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["variableRef"] = {
+						["name"] = "Searing Pain for Brand",
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17923,
+					},
+					["target"] = {
+						["type"] = "Target",
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpEq",
+						["lhs"] = {
+							["numberTargets"] = {},
+						},
+						["rhs"] = {
+							["const"] = {
+								["val"] = "1",
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Single Target DoT Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["numberTargets"] = {},
+						},
+						["rhs"] = {
+							["const"] = {
+								["val"] = "1",
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Multi Target DoT Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["or"] = {
+						["vals"] = {
+							{
+								["and"] = {
+									["vals"] = {
+										{
+											["cmp"] = {
+												["op"] = "OpLt",
+												["lhs"] = {
+													["variableRef"] = {
+														["name"] = "Amount of Dooms left",
+													},
+												},
+												["rhs"] = {
+													["const"] = {
+														["val"] = "1",
+													},
+												},
+											},
+										},
+										{
+											["not"] = {
+												["val"] = {
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+							{
+								["or"] = {
+									["vals"] = {
+										{
+											["dotIsActive"] = {
+												["targetUnit"] = {
+													["type"] = "Target",
+												},
+												["spellId"] = {
+													["spellId"] = 603,
+												},
+											},
+										},
+										{
+											["variableRef"] = {
+												["name"] = "in 5y range of 3T",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Cooldowns",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["variableRef"] = {
+									["name"] = "Improved Shadow Bolt Known",
+								},
+							},
+							{
+								["auraIsKnown"] = {
+									["auraId"] = {
+										["spellId"] = 1323392,
+									},
+								},
+							},
+							{
+								["auraIsActive"] = {
+									["auraId"] = {
+										["spellId"] = 1323392,
+									},
+									["includeReactionTime"] = true,
+								},
+							},
+							{
+								["or"] = {
+									["vals"] = {
+										{
+											["auraIsInactive"] = {
+												["sourceUnit"] = {
+													["type"] = "CurrentTarget",
+												},
+												["auraId"] = {
+													["spellId"] = 17794,
+												},
+												["includeReactionTime"] = true,
+											},
+										},
+										{
+											["cmp"] = {
+												["op"] = "OpLt",
+												["lhs"] = {
+													["auraRemainingTime"] = {
+														["sourceUnit"] = {
+															["type"] = "CurrentTarget",
+														},
+														["auraId"] = {
+															["spellId"] = 17794,
+														},
+													},
+												},
+												["rhs"] = {
+													["math"] = {
+														["op"] = "OpAdd",
+														["lhs"] = {
+															["spellCastTime"] = {
+																["spellId"] = {
+																	["spellId"] = 11661,
+																},
+															},
+														},
+														["rhs"] = {
+															["spellTravelTime"] = {
+																["spellId"] = {
+																	["spellId"] = 11661,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+							{
+								["not"] = {
+									["val"] = {
+										["spellIsCasting"] = {
+											["spellId"] = {
+												["spellId"] = 11661,
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11661,
+						["rank"] = 9,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["variableRef"] = {
+						["name"] = "in 5y range of 3T",
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11684,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["math"] = {
+								["op"] = "OpAdd",
+								["lhs"] = {
+									["spellCastTime"] = {
+										["spellId"] = {
+											["spellId"] = 11661,
+										},
+									},
+								},
+								["rhs"] = {
+									["spellTravelTime"] = {
+										["spellId"] = {
+											["spellId"] = 11661,
+										},
+									},
+								},
+							},
+						},
+						["rhs"] = {
+							["remainingTime"] = {},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17923,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["spellCastTime"] = {
+								["spellId"] = {
+									["spellId"] = 17923,
+								},
+							},
+						},
+						["rhs"] = {
+							["remainingTime"] = {},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17926,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpLt",
+									["lhs"] = {
+										["currentManaPercent"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "30%",
+										},
+									},
+								},
+							},
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["remainingTime"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "60s",
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11689,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11661,
+						["rank"] = 9,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11689,
+					},
+				},
+			},
+		},
+	},
+	["groups"] = {
+		{
+			["name"] = "SIngle/Multi Target Curse Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["warlockAssignedCurseIsActive"] = {},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockIsAssignedCurse"] = {
+													["curseType"] = "NoCurse",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castWarlockAssignedCurse"] = {},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["warlockAssignedCurseIsActive"] = {},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockAssignedCurseIsActiveOnAllTargets"] = {},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "1",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Multi Target DoT Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11713,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["or"] = {
+														["vals"] = {
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 11713,
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["warlockBaneIsActiveOnAllTargets"] = {},
+														},
+													},
+												},
+												{
+													["or"] = {
+														["vals"] = {
+															{
+																["warlockAssignedCurseIsActive"] = {},
+															},
+															{
+																["warlockIsAssignedCurse"] = {
+																	["curseType"] = "NoCurse",
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["variableRef"] = {
+													["name"] = "in 5y range of 3T",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11672,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["dotIsActive"] = {
+														["spellId"] = {
+															["spellId"] = 11672,
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActiveOnAllTargets"] = {
+																["spellId"] = {
+																	["spellId"] = 11672,
+																},
+															},
+														},
+													},
+												},
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["or"] = {
+																	["vals"] = {
+																		{
+																			["warlockAssignedCurseIsActive"] = {},
+																		},
+																		{
+																			["warlockIsAssignedCurse"] = {
+																				["curseType"] = "NoCurse",
+																			},
+																		},
+																	},
+																},
+															},
+															{
+																["or"] = {
+																	["vals"] = {
+																		{
+																			["or"] = {
+																				["vals"] = {
+																					{
+																						["dotIsActive"] = {
+																							["spellId"] = {
+																								["spellId"] = 11713,
+																							},
+																						},
+																					},
+																					{
+																						["dotIsActive"] = {
+																							["spellId"] = {
+																								["spellId"] = 603,
+																							},
+																						},
+																					},
+																				},
+																			},
+																		},
+																		{
+																			["not"] = {
+																				["val"] = {
+																					["cmp"] = {
+																						["op"] = "OpLt",
+																						["lhs"] = {
+																							["numberTargets"] = {},
+																						},
+																						["rhs"] = {
+																							["const"] = {
+																								["val"] = "5",
+																							},
+																						},
+																					},
+																				},
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["dotBaseDuration"] = {
+																["spellId"] = {
+																	["spellId"] = 11672,
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["variableRef"] = {
+																["name"] = "in 5y range of 3T",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["variableRef"] = {
+													["name"] = "in 5y range of 3T",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11668,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["dotIsActive"] = {
+														["spellId"] = {
+															["spellId"] = 11668,
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActiveOnAllTargets"] = {
+																["spellId"] = {
+																	["spellId"] = 11668,
+																},
+															},
+														},
+													},
+												},
+												{
+													["and"] = {
+														["vals"] = {
+															{
+																["or"] = {
+																	["vals"] = {
+																		{
+																			["warlockAssignedCurseIsActive"] = {},
+																		},
+																		{
+																			["warlockIsAssignedCurse"] = {
+																				["curseType"] = "NoCurse",
+																			},
+																		},
+																	},
+																},
+															},
+															{
+																["or"] = {
+																	["vals"] = {
+																		{
+																			["or"] = {
+																				["vals"] = {
+																					{
+																						["dotIsActive"] = {
+																							["spellId"] = {
+																								["spellId"] = 11713,
+																							},
+																						},
+																					},
+																					{
+																						["dotIsActive"] = {
+																							["spellId"] = {
+																								["spellId"] = 603,
+																							},
+																						},
+																					},
+																				},
+																			},
+																		},
+																		{
+																			["not"] = {
+																				["val"] = {
+																					["cmp"] = {
+																						["op"] = "OpLt",
+																						["lhs"] = {
+																							["numberTargets"] = {},
+																						},
+																						["rhs"] = {
+																							["const"] = {
+																								["val"] = "5",
+																							},
+																						},
+																					},
+																				},
+																			},
+																		},
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 11672,
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["dotBaseDuration"] = {
+																["spellId"] = {
+																	["spellId"] = 11668,
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["variableRef"] = {
+																["name"] = "in 5y range of 3T",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActiveOnAllTargets"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockBaneIsActiveOnAllTargets"] = {},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["cmp"] = {
+																["op"] = "OpLt",
+																["lhs"] = {
+																	["numberTargets"] = {},
+																},
+																["rhs"] = {
+																	["const"] = {
+																		["val"] = "5",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActiveOnAllTargets"] = {
+														["spellId"] = {
+															["spellId"] = 11672,
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["and"] = {
+																["vals"] = {
+																	{
+																		["cmp"] = {
+																			["op"] = "OpGt",
+																			["lhs"] = {
+																				["remainingTime"] = {},
+																			},
+																			["rhs"] = {
+																				["dotBaseDuration"] = {
+																					["spellId"] = {
+																						["spellId"] = 11672,
+																					},
+																				},
+																			},
+																		},
+																	},
+																	{
+																		["not"] = {
+																			["val"] = {
+																				["variableRef"] = {
+																					["name"] = "in 5y range of 3T",
+																				},
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActiveOnAllTargets"] = {
+														["spellId"] = {
+															["spellId"] = 11668,
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["and"] = {
+																["vals"] = {
+																	{
+																		["cmp"] = {
+																			["op"] = "OpGt",
+																			["lhs"] = {
+																				["remainingTime"] = {},
+																			},
+																			["rhs"] = {
+																				["dotBaseDuration"] = {
+																					["spellId"] = {
+																						["spellId"] = 11668,
+																					},
+																				},
+																			},
+																		},
+																	},
+																	{
+																		["not"] = {
+																			["val"] = {
+																				["variableRef"] = {
+																					["name"] = "in 5y range of 3T",
+																				},
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "Target",
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Single Target DoT Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11713,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11672,
+							},
+						},
+					},
+				},
+				{
+					["hide"] = true,
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11668,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Cooldowns",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "15s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["itemId"] = 272438,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "30s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["otherId"] = "OtherActionOffensivePotion",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "8s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 1259821,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "15s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 20572,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "15s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 20554,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["dotRemainingTime"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "15s",
+												},
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 603,
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpEq",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "1",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11661,
+								["rank"] = 9,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "22s",
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActive"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["currentMana"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "2600",
+															},
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "60s",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11689,
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+	["valueVariables"] = {
+		{
+			["name"] = "Doom tick",
+			["value"] = {
+				["dotBaseDuration"] = {
+					["spellId"] = {
+						["spellId"] = 603,
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Amount of Dooms left",
+			["value"] = {
+				["math"] = {
+					["op"] = "OpDiv",
+					["lhs"] = {
+						["math"] = {
+							["op"] = "OpSub",
+							["lhs"] = {
+								["remainingTime"] = {},
+							},
+							["rhs"] = {
+								["const"] = {
+									["val"] = "5s",
+								},
+							},
+						},
+					},
+					["rhs"] = {
+						["dotBaseDuration"] = {
+							["spellId"] = {
+								["spellId"] = 603,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Improved Shadow Bolt Known",
+			["value"] = {
+				["auraIsKnown"] = {
+					["sourceUnit"] = {
+						["type"] = "CurrentTarget",
+					},
+					["auraId"] = {
+						["spellId"] = 17794,
+					},
+				},
+			},
+		},
+		{
+			["name"] = "in 5y range of 3T",
+			["value"] = {
+				["and"] = {
+					["vals"] = {
+						{
+							["cmp"] = {
+								["op"] = "OpGe",
+								["lhs"] = {
+									["numberTargets"] = {},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "3",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "CurrentTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "NextTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "PreviousTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Searing Pain for Brand",
+			["value"] = {
+				["and"] = {
+					["vals"] = {
+						{
+							["or"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["auraIsActive"] = {
+													["sourceUnit"] = {
+														["type"] = "Target",
+													},
+													["auraId"] = {
+														["spellId"] = 1293696,
+													},
+													["includeReactionTime"] = true,
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["auraRemainingTime"] = {
+													["sourceUnit"] = {
+														["type"] = "Target",
+													},
+													["auraId"] = {
+														["spellId"] = 1293696,
+													},
+												},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "2.5s",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							["not"] = {
+								["val"] = {
+									["spellIsCasting"] = {
+										["spellId"] = {
+											["spellId"] = 17923,
+										},
+									},
+								},
+							},
+						},
+						{
+							["not"] = {
+								["val"] = {
+									["variableRef"] = {
+										["name"] = "in 5y range of 3T",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+}
+
+-- ui/specs/warlock/dps/builds/destro.build.json
+ns.lists.destruction = {
+	["priorityList"] = {
+		{
+			["action"] = {
+				["autocastOtherCooldowns"] = {},
+			},
+		},
+		{
+			["action"] = {
+				["groupReference"] = {
+					["groupName"] = "Single/Multi Target Curse Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpGe",
+									["lhs"] = {
+										["numberTargets"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "3",
+										},
+									},
+								},
+							},
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["unitDistance"] = {
+											["sourceUnit"] = {
+												["type"] = "CurrentTarget",
+											},
+										},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "5",
+										},
+									},
+								},
+							},
+							{
+								["not"] = {
+									["val"] = {
+										["unitIsMoving"] = {
+											["sourceUnit"] = {
+												["type"] = "CurrentTarget",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["move"] = {
+					["rangeFromTarget"] = {
+						["const"] = {
+							["val"] = "5",
+						},
+					},
+					["recheckWhileMoving"] = true,
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["remainingTime"] = {},
+						},
+						["rhs"] = {
+							["variableRef"] = {
+								["name"] = "Doom tick",
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 603,
+					},
+					["target"] = {
+						["type"] = "Target",
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["numberTargets"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "1",
+										},
+									},
+								},
+							},
+							{
+								["not"] = {
+									["val"] = {
+										["auraIsActiveOnAnyTarget"] = {
+											["auraId"] = {
+												["spellId"] = 1225228,
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 1225228,
+					},
+					["target"] = {
+						["type"] = "Target",
+						["index"] = 1,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["auraIsActive"] = {
+						["sourceUnit"] = {
+							["type"] = "CurrentTarget",
+						},
+						["auraId"] = {
+							["spellId"] = 1225228,
+						},
+						["includeReactionTime"] = true,
+					},
+				},
+				["changeTarget"] = {
+					["newTarget"] = {
+						["type"] = "NextTarget",
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpEq",
+						["lhs"] = {
+							["numberTargets"] = {},
+						},
+						["rhs"] = {
+							["const"] = {
+								["val"] = "1",
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Single Target DoT Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["numberTargets"] = {},
+						},
+						["rhs"] = {
+							["const"] = {
+								["val"] = "1",
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Multi Target DoT Logic",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["or"] = {
+						["vals"] = {
+							{
+								["dotIsActive"] = {
+									["spellId"] = {
+										["spellId"] = 11668,
+										["rank"] = 7,
+									},
+								},
+							},
+							{
+								["auraIsInactive"] = {
+									["auraId"] = {
+										["spellId"] = 1293816,
+									},
+									["includeReactionTime"] = true,
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 18932,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 18871,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["or"] = {
+						["vals"] = {
+							{
+								["and"] = {
+									["vals"] = {
+										{
+											["cmp"] = {
+												["op"] = "OpLt",
+												["lhs"] = {
+													["variableRef"] = {
+														["name"] = "Amount of Dooms left",
+													},
+												},
+												["rhs"] = {
+													["const"] = {
+														["val"] = "1",
+													},
+												},
+											},
+										},
+										{
+											["not"] = {
+												["val"] = {
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+							{
+								["or"] = {
+									["vals"] = {
+										{
+											["dotIsActive"] = {
+												["targetUnit"] = {
+													["type"] = "Target",
+												},
+												["spellId"] = {
+													["spellId"] = 603,
+												},
+											},
+										},
+										{
+											["variableRef"] = {
+												["name"] = "in 5y range of 3T",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["groupReference"] = {
+					["groupName"] = "Cooldowns",
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["variableRef"] = {
+						["name"] = "in 5y range of 3T",
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11684,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["math"] = {
+								["op"] = "OpAdd",
+								["lhs"] = {
+									["spellCastTime"] = {
+										["spellId"] = {
+											["spellId"] = 1293813,
+										},
+									},
+								},
+								["rhs"] = {
+									["spellTravelTime"] = {
+										["spellId"] = {
+											["spellId"] = 1293813,
+										},
+									},
+								},
+							},
+						},
+						["rhs"] = {
+							["remainingTime"] = {},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17923,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpGt",
+						["lhs"] = {
+							["spellCastTime"] = {
+								["spellId"] = {
+									["spellId"] = 17923,
+								},
+							},
+						},
+						["rhs"] = {
+							["remainingTime"] = {},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 17926,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["and"] = {
+						["vals"] = {
+							{
+								["cmp"] = {
+									["op"] = "OpLt",
+									["lhs"] = {
+										["currentManaPercent"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "35%",
+										},
+									},
+								},
+							},
+							{
+								["cmp"] = {
+									["op"] = "OpGt",
+									["lhs"] = {
+										["remainingTime"] = {},
+									},
+									["rhs"] = {
+										["const"] = {
+											["val"] = "60s",
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11689,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["condition"] = {
+					["cmp"] = {
+						["op"] = "OpLt",
+						["lhs"] = {
+							["dotRemainingTime"] = {
+								["spellId"] = {
+									["spellId"] = 11668,
+									["rank"] = 7,
+								},
+							},
+						},
+						["rhs"] = {
+							["spellCastTime"] = {
+								["spellId"] = {
+									["spellId"] = 1293813,
+								},
+							},
+						},
+					},
+				},
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11668,
+						["rank"] = 7,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 1293813,
+					},
+				},
+			},
+		},
+		{
+			["action"] = {
+				["castSpell"] = {
+					["spellId"] = {
+						["spellId"] = 11689,
+					},
+				},
+			},
+		},
+	},
+	["groups"] = {
+		{
+			["name"] = "Single/Multi Target Curse Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["warlockAssignedCurseIsActive"] = {},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockIsAssignedCurse"] = {
+													["curseType"] = "NoCurse",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castWarlockAssignedCurse"] = {},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["warlockAssignedCurseIsActive"] = {},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockAssignedCurseIsActiveOnAllTargets"] = {},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "1",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Multi Target DoT Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["not"] = {
+														["val"] = {
+															["spellIsReady"] = {
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["variableRef"] = {
+																["name"] = "Doom tick",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["auraIsActive"] = {
+													["sourceUnit"] = {
+														["type"] = "CurrentTarget",
+													},
+													["auraId"] = {
+														["spellId"] = 1225228,
+													},
+													["includeReactionTime"] = true,
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 18288,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["auraIsActive"] = {
+													["sourceUnit"] = {
+														["type"] = "CurrentTarget",
+													},
+													["auraId"] = {
+														["spellId"] = 1225228,
+													},
+													["includeReactionTime"] = true,
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11713,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActive"] = {
+														["spellId"] = {
+															["spellId"] = 11713,
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+												{
+													["auraIsActive"] = {
+														["sourceUnit"] = {
+															["type"] = "CurrentTarget",
+														},
+														["auraId"] = {
+															["spellId"] = 1225228,
+														},
+														["includeReactionTime"] = true,
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActive"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["warlockBaneIsActiveOnAllTargets"] = {},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "5",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+														["rank"] = 7,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["variableRef"] = {
+													["name"] = "in 5y range of 3T",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11668,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["dotIsActive"] = {
+											["spellId"] = {
+												["spellId"] = 11668,
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActiveOnAllTargets"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActive"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["or"] = {
+														["vals"] = {
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 11713,
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["cmp"] = {
+																["op"] = "OpLt",
+																["lhs"] = {
+																	["numberTargets"] = {},
+																},
+																["rhs"] = {
+																	["const"] = {
+																		["val"] = "5",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["dotBaseDuration"] = {
+																["spellId"] = {
+																	["spellId"] = 11668,
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["variableRef"] = {
+																["name"] = "in 5y range of 3T",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["variableRef"] = {
+													["name"] = "in 5y range of 3T",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11672,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["dotIsActive"] = {
+											["spellId"] = {
+												["spellId"] = 11672,
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActiveOnAllTargets"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActive"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["or"] = {
+														["vals"] = {
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 11713,
+																	},
+																},
+															},
+															{
+																["dotIsActive"] = {
+																	["spellId"] = {
+																		["spellId"] = 603,
+																	},
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["cmp"] = {
+																["op"] = "OpLt",
+																["lhs"] = {
+																	["numberTargets"] = {},
+																},
+																["rhs"] = {
+																	["const"] = {
+																		["val"] = "5",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["spellId"] = {
+												["spellId"] = 11668,
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["dotBaseDuration"] = {
+																["spellId"] = {
+																	["spellId"] = 11672,
+																},
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["variableRef"] = {
+																["name"] = "in 5y range of 3T",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "NextTarget",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockAssignedCurseIsActiveOnAllTargets"] = {},
+												},
+												{
+													["warlockIsAssignedCurse"] = {
+														["curseType"] = "NoCurse",
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["warlockBaneIsActiveOnAllTargets"] = {},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["cmp"] = {
+																["op"] = "OpLt",
+																["lhs"] = {
+																	["numberTargets"] = {},
+																},
+																["rhs"] = {
+																	["const"] = {
+																		["val"] = "5",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActiveOnAllTargets"] = {
+														["spellId"] = {
+															["spellId"] = 11668,
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["and"] = {
+																["vals"] = {
+																	{
+																		["cmp"] = {
+																			["op"] = "OpGt",
+																			["lhs"] = {
+																				["remainingTime"] = {},
+																			},
+																			["rhs"] = {
+																				["dotBaseDuration"] = {
+																					["spellId"] = {
+																						["spellId"] = 11668,
+																					},
+																				},
+																			},
+																		},
+																	},
+																	{
+																		["not"] = {
+																			["val"] = {
+																				["variableRef"] = {
+																					["name"] = "in 5y range of 3T",
+																				},
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["dotIsActiveOnAllTargets"] = {
+														["spellId"] = {
+															["spellId"] = 11672,
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["and"] = {
+																["vals"] = {
+																	{
+																		["cmp"] = {
+																			["op"] = "OpGt",
+																			["lhs"] = {
+																				["remainingTime"] = {},
+																			},
+																			["rhs"] = {
+																				["dotBaseDuration"] = {
+																					["spellId"] = {
+																						["spellId"] = 11672,
+																					},
+																				},
+																			},
+																		},
+																	},
+																	{
+																		["not"] = {
+																			["val"] = {
+																				["variableRef"] = {
+																					["name"] = "in 5y range of 3T",
+																				},
+																			},
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["changeTarget"] = {
+							["newTarget"] = {
+								["type"] = "Target",
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Single Target DoT Logic",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["not"] = {
+														["val"] = {
+															["spellIsReady"] = {
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["variableRef"] = {
+																["name"] = "Doom tick",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 18288,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11713,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11713,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11668,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpGt",
+											["lhs"] = {
+												["remainingTime"] = {},
+											},
+											["rhs"] = {
+												["dotBaseDuration"] = {
+													["spellId"] = {
+														["spellId"] = 11672,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11672,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Cooldowns",
+			["actions"] = {
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "15s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["itemId"] = 249469,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "30s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["otherId"] = "OtherActionOffensivePotion",
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "8s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 1259821,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "15s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 20572,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["or"] = {
+								["vals"] = {
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "15s",
+															},
+														},
+													},
+												},
+												{
+													["dotIsActive"] = {
+														["targetUnit"] = {
+															["type"] = "Target",
+														},
+														["spellId"] = {
+															["spellId"] = 603,
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["not"] = {
+											["val"] = {
+												["dotIsActive"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 20554,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["dotRemainingTime"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "15s",
+												},
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 603,
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpEq",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "1",
+												},
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["dotRemainingTime"] = {
+													["spellId"] = {
+														["spellId"] = 11668,
+														["rank"] = 7,
+													},
+												},
+											},
+											["rhs"] = {
+												["spellCastTime"] = {
+													["spellId"] = {
+														["spellId"] = 1293813,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11668,
+								["rank"] = 7,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["cmp"] = {
+											["op"] = "OpLt",
+											["lhs"] = {
+												["dotRemainingTime"] = {
+													["targetUnit"] = {
+														["type"] = "Target",
+													},
+													["spellId"] = {
+														["spellId"] = 603,
+													},
+												},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "15s",
+												},
+											},
+										},
+									},
+									{
+										["dotIsActive"] = {
+											["targetUnit"] = {
+												["type"] = "Target",
+											},
+											["spellId"] = {
+												["spellId"] = 603,
+											},
+										},
+									},
+									{
+										["cmp"] = {
+											["op"] = "OpEq",
+											["lhs"] = {
+												["numberTargets"] = {},
+											},
+											["rhs"] = {
+												["const"] = {
+													["val"] = "1",
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 1293813,
+							},
+						},
+					},
+				},
+				{
+					["action"] = {
+						["condition"] = {
+							["and"] = {
+								["vals"] = {
+									{
+										["or"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["dotRemainingTime"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "22s",
+															},
+														},
+													},
+												},
+												{
+													["not"] = {
+														["val"] = {
+															["dotIsActive"] = {
+																["targetUnit"] = {
+																	["type"] = "Target",
+																},
+																["spellId"] = {
+																	["spellId"] = 603,
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+									{
+										["and"] = {
+											["vals"] = {
+												{
+													["cmp"] = {
+														["op"] = "OpLt",
+														["lhs"] = {
+															["currentMana"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "2600",
+															},
+														},
+													},
+												},
+												{
+													["cmp"] = {
+														["op"] = "OpGt",
+														["lhs"] = {
+															["remainingTime"] = {},
+														},
+														["rhs"] = {
+															["const"] = {
+																["val"] = "60s",
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						["castSpell"] = {
+							["spellId"] = {
+								["spellId"] = 11689,
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+	["valueVariables"] = {
+		{
+			["name"] = "Doom tick",
+			["value"] = {
+				["dotBaseDuration"] = {
+					["spellId"] = {
+						["spellId"] = 603,
+					},
+				},
+			},
+		},
+		{
+			["name"] = "Amount of Dooms left",
+			["value"] = {
+				["math"] = {
+					["op"] = "OpDiv",
+					["lhs"] = {
+						["math"] = {
+							["op"] = "OpSub",
+							["lhs"] = {
+								["remainingTime"] = {},
+							},
+							["rhs"] = {
+								["const"] = {
+									["val"] = "5s",
+								},
+							},
+						},
+					},
+					["rhs"] = {
+						["dotBaseDuration"] = {
+							["spellId"] = {
+								["spellId"] = 603,
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			["name"] = "in 5y range of 3T",
+			["value"] = {
+				["and"] = {
+					["vals"] = {
+						{
+							["cmp"] = {
+								["op"] = "OpGe",
+								["lhs"] = {
+									["numberTargets"] = {},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "3",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "CurrentTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "NextTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+						{
+							["cmp"] = {
+								["op"] = "OpLe",
+								["lhs"] = {
+									["unitDistance"] = {
+										["sourceUnit"] = {
+											["type"] = "PreviousTarget",
+										},
+									},
+								},
+								["rhs"] = {
+									["const"] = {
+										["val"] = "5",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+}

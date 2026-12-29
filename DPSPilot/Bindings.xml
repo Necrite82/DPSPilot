@@ -1,0 +1,8 @@
+<Bindings>
+    <Binding name="DPSPILOT_SITUATION" header="DPSPILOT" category="ADDONS">
+        DPSPilot_NextSituation()
+    </Binding>
+    <Binding name="DPSPILOT_OPTIONS" category="ADDONS">
+        DPSPilot_Options()
+    </Binding>
+</Bindings>

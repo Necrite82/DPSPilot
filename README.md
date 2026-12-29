@@ -1,0 +1,153 @@
+# DPS-Pilot
+
+Zeigt in WoW Forever den nächsten Zauber deiner Rotation: als Symbol auf dem Bildschirm und als Rahmen auf der
+Aktionstaste. Ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird. MaxDps wird nicht
+gebraucht.
+
+Stand 0.1.0: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
+bisher nur der Jäger.
+
+## Cooldowns je nach Lage
+
+Für Boss, Trash und Questen/Solo stellst du getrennt ein, was mit den Cooldowns passiert:
+
+| Einstellung | Wirkung |
+| --- | --- |
+| In der Rotation | Der Cooldown wird wie jeder andere Zauber vorgeschlagen. |
+| Als Hinweis | Kleines Symbol neben dem Vorschlag, goldener Rahmen auf der Taste. Du zündest ihn, wann du willst. |
+| Ausgeblendet | Er wird gar nicht gezeigt. |
+
+Voreinstellung: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis.
+
+Die Lage erkennt DPS-Pilot so:
+
+- **Boss:** ein Boss-Rahmen ist da, ein Bosskampf läuft, oder dein Ziel hat den Rang „Boss“ oder die Totenkopf-Stufe.
+  Ein Bosskampf bleibt ein Bosskampf, auch wenn du auf ein Add wechselst.
+- **Trash:** du bist in einer Gruppe oder in einem Dungeon oder Schlachtzug.
+- **Solo:** alles andere.
+
+Schneller Wechsel von Hand: Klick auf das Wort unter dem Symbol, eine Taste (Tastaturbelegung → Addons) oder
+`/dpp boss`, `/dpp trash`, `/dpp solo`. Eine feste Wahl bleibt, bis du mit `/dpp auto` zurückstellst.
+
+## Befehle
+
+`/dpp` öffnet die Einstellungen. `/dpp boss | trash | solo | auto`, `/dpp on | off`, `/dpp lock | unlock`,
+`/dpp mode <Name>`, `/dpp import`, `/dpp test`, `/dpp report` (zeigt, was das Spiel gerade lesen lässt).
+
+## Jäger
+
+Vier Listen, gewählt nach Talenten und Waffen oder von Hand (`/dpp mode auto | weave | melee | turret`):
+
+- **Nahkampf** (Streichertritt gelernt, zwei Waffen): Raptorstoß, Fallen, Mungobiss, Streichertritt, Falke, Zurechtstutzen;
+  Schlangenbiss und Schüsse auf dem Weg ins Ziel.
+- **Melee-Weave** (Streichertritt gelernt, Zweihandwaffe): Schüsse und Schläge im Wechsel, mit Lauf-Hinweis REIN, RAUS,
+  SCHUSS, SCHLAG.
+- **Fernkampf** (ohne Streichertritt): Mal, Salve ab vier Gegnern, Mehrfachschuss ab zwei, Schlangenbiss, Falke,
+  Arkaner Schuss, Gezielter Schuss, Scharfschützenschuss.
+- Hängt der Gegner an dir, gilt immer die Nahkampf-Liste.
+
+Sprengfalle ab zwei Gegnern in Reichweite, Salve ab fünf (Fernkampf: ab vier). Cooldowns: Schnellfeuer, Zorn des
+Wildtiers, Kochendes Blut, Berserker.
+
+## Eigene Rotationen importieren
+
+Für abweichende Skillungen, für Klassen ohne eigenes Modul oder für eine Rotation, die du im Simulator selbst gebaut
+hast:
+
+1. In [WoWSims Forever](https://github.com/wowsims/forever) Talente und Rotation einstellen, dann Export → JSON und den
+   Text kopieren. Die Dateien `*.apl.json` und `*.build.json` aus dem Simulator gehen genauso.
+2. Im Spiel `/dpp import`, einen Namen vergeben, den Text einfügen, „Übernehmen“.
+3. Unter „Eigene Rotationen“ steht, wie viele Zeilen übernommen wurden und was ausgelassen oder angenommen wurde. Dort
+   legst du auch fest, welche Zauber als Cooldown gelten; vorbelegt ist alles mit einer Abklingzeit ab einer Minute.
+
+Das funktioniert für jede Klasse, auch ohne Klassenmodul. Übernommen werden Zauber, Bedingungen, Gruppen und Ketten.
+Nicht übernommen werden Gegenstände, Tränke, Schmuckstücke, Laufwege und Zielwechsel. Was das Spiel im Kampf verbirgt,
+bekommt einen festen Ersatzwert: Die Restdauer des Kampfes gilt als lang, fremde Buffs gelten als fehlend, Procs sind
+nur außerhalb von Kämpfen zu sehen. Eine importierte Rotation ist deshalb nie ganz die des Simulators.
+
+DPS-Pilot rechnet selbst nichts aus. Welche Rotation für eine Skillung die beste ist, entscheidet der Simulator; das
+Addon spielt ab, was du ihm gibst.
+
+## Die übrigen acht Klassen
+
+Diese Module spielen die Listen des Simulators unverändert ab, mit denselben Grenzen wie ein Import: Was das Spiel im
+Kampf verbirgt, bekommt einen festen Ersatzwert. Welche Liste gilt, entscheiden deine Talente und Waffen; von Hand
+geht es mit `/dpp mode <Name>` oder im Reiter „Klasse“. Wut und Energie gibt der Client im Kampf nicht als Zahl heraus:
+Schwellen wie „ab 60 Energie“ gelten dann als erfüllt, sobald der Zauber bezahlbar ist. Combopunkte sind lesbar.
+
+Der Druide wechselt die Liste mit der Gestalt, der Schamane führt für seine Totems eigene Uhren. Die Listen von
+Paladin, Druide, Priester und Schamane liegen im Simulator als Text vor; `tools/siml.py` liest sie ein.
+
+Diese acht Klassen sind nur simuliert, niemand hat sie bisher im Spiel gespielt.
+
+## Rückmeldung
+
+`/dpp test`, einmal kämpfen, dann `/dpp report`: Das Fenster zeigt einen Bericht zum Kopieren mit Klasse, Talenten, den
+vorgeschlagenen und den gewirkten Zaubern. Er enthält keine Namen. Ein Addon kann selbst nichts verschicken; der Text
+geht per Hand dorthin, wo Rückmeldungen gesammelt werden.
+
+## Abdeckung
+
+Die Rotationen kommen aus den Prioritätslisten von [WoWSims Forever](https://github.com/wowsims/forever)
+(`ui/specs/<Klasse>/<Spec>/`, Stand 29.12.2026, Commit 30d602a). Wo dort keine Liste liegt, gibt es hier keine Rotation.
+
+| Klasse / Spec | Liste im Simulator | In DPS-Pilot |
+| --- | --- | --- |
+| Jäger: Nahkampf, Weave, Fernkampf | `apls/melee`, `default`, `normal_weave`, `clean_weave`, `turret` | gebaut, Nahkampf im Spiel gesehen |
+| Krieger: Waffen, Furor, Furor Zweihand | `apls/arms`, `fury`, `fury_2h` | gebaut, simuliert |
+| Krieger: Schutz | `apls/default` | gebaut, simuliert |
+| Schurke | `apls/default` (eine Liste für alle Bäume) | gebaut, simuliert |
+| Magier: Arkan, Feuer, Frost | `apls/arcane`, `arcaneFireFill`, `deepFire`, `ffb`, `frost` | gebaut, simuliert |
+| Hexenmeister: Gebrechen, Dämonologie, Zerstörung | nur in den Builds: `aff_wrack`, `demo_fire_brand`, `demo_shadow_brand`, `destro` | gebaut, simuliert |
+| Priester: Schatten | in `defaults.siml` | gebaut, simuliert |
+| Priester: Pein (Smite) | keine Rotation, nur Wertegewichte | Lücke |
+| Paladin: Vergeltung | `apls/default`, `holy_shock`, `uw_sor_sof` | gebaut, simuliert |
+| Paladin: Schutz | `apls/default` | gebaut, simuliert |
+| Druide: Katze, Bär | `apls/adaptive` je Form | gebaut, simuliert |
+| Druide: Gleichgewicht | in `defaults.siml` | gebaut, simuliert |
+| Schamane: Elementar, Verstärkung | in `defaults.siml` | gebaut, simuliert |
+| Heiler aller Klassen | nur Heil-Listen oder nichts | nicht geplant |
+
+Nicht übernommen wird, was der Simulator vor dem Kampf tut (Tränke, Aufspüren, Aspekte), Tränke und Runen im Kampf
+und alles, was die Restdauer des Kampfes braucht: Die kennt im Spiel niemand.
+
+### Was das Spiel im Kampf lesen lässt
+
+Der Forever-Client verbirgt im Kampf viele Werte vor Addons. Die Spalten stammen aus Blizzards eigener
+API-Beschreibung (Build 1.60.1); im Spiel bestätigt ist nur, was unten so genannt wird.
+
+| Frage | Im Kampf | Wie DPS-Pilot damit umgeht |
+| --- | --- | --- |
+| Ist der Zauber benutzbar, reicht die Ressource | lesbar | direkt |
+| Reichweite, Nahkampf- und Schussreichweite zum Ziel | lesbar | direkt |
+| Eigene Zauber, eigene Schwünge und Schüsse | lesbar | Grundlage aller eigenen Uhren |
+| Rang und Stufe des Ziels, Boss-Rahmen, Gegner im Kampf | lesbar | Lage und Gegnerzahl (über Namensplaketten) |
+| Abklingzeiten als Zahl | verborgen (im Spiel gesehen) | „läuft oder läuft nicht“ ist lesbar und reicht für die Rotation; Restzeiten über eigene Uhren |
+| Gemeinsame Abklingzeiten | verborgen | eigene Uhr je Gruppe |
+| Buffs, Debuffs, DoTs, Stapel | verborgen | eigene Uhr ab dem Wirken; ein verfehlter Zauber zählt fälschlich als gesetzt |
+| Debuffs anderer Spieler (Rüstung zerreißen, Feenfeuer) | verborgen | nur, was vor dem Kampf zu sehen war |
+| Leben des Ziels, Restdauer des Kampfes | verborgen | Hinrichten und Ähnliches über „benutzbar“ |
+| Mana, Wut, Energie als Zahl | verborgen (im Spiel gesehen: Mana beim Jäger; Wut und Energie gleich eingestuft) | nur „reicht für diesen Zauber oder nicht“; reicht es nicht, zeigt das Symbol den Zauber grau |
+| Combopunkte | lesbar (laut Client nie verborgen) | direkt |
+| Procs (Freizauber, Überwältigen, Finsternis) | verborgen | über „benutzbar“ oder das Aufleuchten der Taste, je Zauber zu prüfen |
+
+Für die offenen Klassen heißt das: Listen mit festen Schwellen für Energie, Wut oder Combopunkte (Schurke, Katze,
+Krieger) hängen daran, ob der Client diese Zahlen im Kampf herausgibt. Das zeigt der erste Test im Spiel.
+
+## MaxDps
+
+DPS-Pilot läuft allein. Ist MaxDps beim Einloggen ebenfalls geladen, bietet ein Fenster an, MaxDps für diesen
+Charakter auszuschalten und neu zu laden. In der Addon-Liste lässt es sich jederzeit wieder einschalten.
+
+## Stand der Prüfung
+
+Simuliert (`python tests/run.py`, braucht `lupa`): 107 Kampfsituationen des Jägers in Deutsch und Englisch, darunter die
+drei Cooldown-Einstellungen, die Erkennung der Lage, verborgene Werte und die Tasten. Dazu der Import mit acht Listen
+aus dem Simulator und die acht Klassenmodule mit ihren 24 Listen, jede über 150 bis 200 zufällige Kampflagen ohne
+Fehler. Im Spiel gespielt wurde bisher nur der Jäger.
+
+## Lizenz
+
+DPS-Pilot steht unter der GPL-3.0 (`LICENSE`). Die Prioritäten folgen den Listen von WoWSims Forever (MIT); der
+Lizenztext liegt in `ThirdParty/WoWSims-LICENSE.txt` und in jedem Klassenordner. Woher was stammt, steht in
+[DATA_SOURCES.md](DATA_SOURCES.md).

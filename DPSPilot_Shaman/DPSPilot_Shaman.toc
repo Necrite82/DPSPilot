@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: DPS-Pilot: Shaman
+## Title-deDE: DPS-Pilot: Schamane
+## Notes: Shaman rotations for DPS-Pilot.
+## Notes-deDE: Schamane-Rotationen für DPS-Pilot.
+## Version: 0.1.0
+## Author: Necrite82
+## Dependencies: DPSPilot
+## LoadOnDemand: 1
+## X-DPSPilot-Class: SHAMAN
+
+Lists.lua
+Shaman.lua

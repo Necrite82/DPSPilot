@@ -1,0 +1,149 @@
+-- A class module hands in priority lists: rows of { spell, condition }, first row that fits wins. Rows of spells the
+-- module calls cooldowns go three ways, by the setting for the situation: into the rotation, next to it, or nowhere.
+local _, DP = ...
+
+DP.modules = {}
+local ready = {}
+
+function DP.RegisterClass(class, module)
+    DP.modules[class] = module
+end
+
+-- A class module made of lists taken from the simulator as they are: one rotation per list, picked by talents.
+function DP.RegisterLists(class, def)
+    local module = { title = def.title, note = def.note, modes = { "auto" }, words = {}, spells = {}, lists = true }
+    local built = {}
+    for _, list in ipairs(def.lists) do
+        module.modes[#module.modes + 1] = list.key
+        module.words[list.key] = list.label
+    end
+    module.Mode = function(setting)
+        return module.words[setting] and setting or def.Pick()
+    end
+    module.Rotation = function()
+        local key = module.Mode(DP.db.mode)
+        if built[key] == nil then
+            built[key] = false
+            for _, list in ipairs(def.lists) do
+                if list.key == key then
+                    local id = class .. ":" .. key
+                    DP.db.marks[id] = DP.db.marks[id] or {}
+                    local ok, rotation = pcall(DP.Compile, list.apl, list.label, DP.db.marks[id], def.cooldowns)
+                    if ok then
+                        rotation.title = def.title .. ": " .. list.label
+                        rotation.Mode = function() return key end
+                        built[key] = rotation
+                    else
+                        DP.Say("%s: %s", list.label, tostring(rotation))
+                    end
+                end
+            end
+        end
+        return built[key] or nil
+    end
+    DP.modules[class] = module
+end
+
+function DP.Activate(class)
+    local module = DP.modules[class]
+    DP.classModule = module
+    for key, value in pairs(module and module.defaults or {}) do
+        if DP.db[key] == nil then DP.db[key] = value end
+    end
+    DP.Select()
+    return module ~= nil
+end
+
+-- The rotation in use: an imported one when chosen, the one of the class module otherwise.
+function DP.Select()
+    local name = DP.CustomName()
+    local own = name and DP.Custom(name)
+    if name and not own then DP.db.mode = "auto" end
+    local class = DP.classModule
+    DP.module = own or (class and class.Rotation and class.Rotation()) or (class and not class.lists and class) or nil
+    DP.spells = DP.module and DP.module.spells or {}
+    DP.ForgetSpells()
+end
+
+function DP.Mode()
+    local module = DP.module
+    return module and module.Mode and module.Mode(DP.db.mode) or "auto"
+end
+
+function DP.Ready(key)
+    local value = ready[key]
+    if value == nil then
+        value = DP.Usable(key) and (DP.Cooldown(key) or 1) <= 0
+        ready[key] = value
+    end
+    return value
+end
+
+-- a chain counts as a cooldown when one of its spells is one
+local function Chained(module, row)
+    for _, step in ipairs(row.steps or {}) do
+        if module.cooldowns[step] then return true end
+    end
+    return false
+end
+
+local function Fits(row, state)
+    return DP.Ready(row[1]) and (not row[2] or row[2](state))
+end
+
+-- The row would be next, but mana, rage or energy do not reach.
+local function Short(row, state)
+    local key = row[1]
+    if not DP.Known(key) then return false end
+    local usable, noPower = DP.Usable(key)
+    return not usable and noPower and (DP.Cooldown(key) or 1) <= 0 and (not row[2] or row[2](state))
+end
+
+-- The next spell, the cooldowns to show beside it, the word for the feet, and the spell that only waits for power.
+function DP.Decide()
+    local module = DP.module
+    for key in pairs(ready) do ready[key] = nil end
+    if not module or not DP.db.enabled or not DP.Enemy("target") then return nil, {} end
+    if DP.Call(UnitIsDeadOrGhost, "player") == true then return nil, {} end
+    -- every spell is asked every time, also those no row gets to: what cools is noticed before the next cast
+    for key in pairs(module.spells) do DP.Cooldown(key) end
+    local mode = DP.Mode()
+    local state = module.Look(mode)
+    local cooldowns = DP.CooldownMode()
+    local main, hints, hinted, wish = nil, {}, {}, nil
+    local function Take(key)
+        if cooldowns == "rotation" then
+            main = main or key
+        elseif not hinted[key] then
+            hinted[key] = true
+            hints[#hints + 1] = key
+        end
+    end
+    -- a started chain of spells goes on before anything else
+    main = module.Urgent and module.Urgent() or nil
+    for _, row in ipairs(module.List(state, mode)) do
+        local key = row[1]
+        local open = cooldowns == "hint" or (cooldowns == "rotation" and not main)
+        if not key then
+            -- a row that only keeps the books; reached only while nothing above it was picked
+            if not main and row[2] then row[2](state) end
+        elseif key == "@cooldowns" then
+            if open and (not row[2] or row[2](state)) then
+                for _, other in ipairs(module.others or {}) do
+                    if DP.Ready(other) then Take(other) end
+                end
+            end
+        elseif module.cooldowns and (module.cooldowns[key] or Chained(module, row)) then
+            if open and Fits(row, state) then Take(key) end
+        elseif not main then
+            if Fits(row, state) then
+                main = key
+            elseif not wish and Short(row, state) then
+                wish = key
+            end
+        end
+    end
+    return main, hints, module.Walk and module.Walk(state, mode) or nil, state, not main and wish or nil
+end
+
+DPSPilot = DP

@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: DPS-Pilot: Hunter
+## Title-deDE: DPS-Pilot: Jäger
+## Notes: Hunter rotations for DPS-Pilot.
+## Notes-deDE: Jäger-Rotationen für DPS-Pilot.
+## Version: 0.1.0
+## Author: Necrite82
+## Dependencies: DPSPilot
+## LoadOnDemand: 1
+## X-DPSPilot-Class: HUNTER
+
+Hunter.lua
