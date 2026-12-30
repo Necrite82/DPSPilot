@@ -79,6 +79,31 @@ function DP.Ready(key)
     return value
 end
 
+-- The cooldowns of the rotation in use that the character knows: its own first, then racials and the like.
+function DP.CooldownList()
+    local module, list, seen = DP.module, {}, {}
+    if not module or not module.cooldowns then return list end
+    local function Add(key)
+        if not seen[key] and DP.Known(key) then
+            seen[key] = true
+            list[#list + 1] = key
+        end
+    end
+    local late = {}
+    for _, key in ipairs(module.others or {}) do late[key] = true end
+    local keys = module.order
+    if not keys then
+        keys = {}
+        for key in pairs(module.spells) do keys[#keys + 1] = key end
+        table.sort(keys)
+    end
+    for _, key in ipairs(keys) do
+        if module.cooldowns[key] and not late[key] then Add(key) end
+    end
+    for _, key in ipairs(module.others or {}) do Add(key) end
+    return list
+end
+
 -- a chain counts as a cooldown when one of its spells is one
 local function Chained(module, row)
     for _, step in ipairs(row.steps or {}) do
@@ -109,32 +134,39 @@ function DP.Decide()
     for key in pairs(module.spells) do DP.Cooldown(key) end
     local mode = DP.Mode()
     local state = module.Look(mode)
-    local cooldowns = DP.CooldownMode()
+    local now = DP.Situation()
     local main, hints, hinted, wish = nil, {}, {}, nil
+    -- a cooldown goes where its setting for the situation says: into the rotation, beside it, or nowhere
     local function Take(key)
-        if cooldowns == "rotation" then
+        local where = DP.SpellMode(key, now)
+        if where == "rotation" then
             main = main or key
-        elseif not hinted[key] then
+        elseif where == "hint" and not hinted[key] then
             hinted[key] = true
             hints[#hints + 1] = key
         end
+    end
+    local function Open(key)
+        local where = DP.SpellMode(key, now)
+        return where == "hint" or (where == "rotation" and not main)
     end
     -- a started chain of spells goes on before anything else
     main = module.Urgent and module.Urgent() or nil
     for _, row in ipairs(module.List(state, mode)) do
         local key = row[1]
-        local open = cooldowns == "hint" or (cooldowns == "rotation" and not main)
         if not key then
             -- a row that only keeps the books; reached only while nothing above it was picked
             if not main and row[2] then row[2](state) end
         elseif key == "@cooldowns" then
-            if open and (not row[2] or row[2](state)) then
-                for _, other in ipairs(module.others or {}) do
-                    if DP.Ready(other) then Take(other) end
+            local met
+            for _, other in ipairs(module.others or {}) do
+                if Open(other) then
+                    if met == nil then met = not row[2] or row[2](state) or false end
+                    if met and DP.Ready(other) then Take(other) end
                 end
             end
         elseif module.cooldowns and (module.cooldowns[key] or Chained(module, row)) then
-            if open and Fits(row, state) then Take(key) end
+            if Open(key) and Fits(row, state) then Take(key) end
         elseif not main then
             if Fits(row, state) then
                 main = key

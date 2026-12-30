@@ -125,5 +125,5 @@ Reset({ length = { [S(named[CLASS][2])] = 300 } })
 assert(DP.module.cooldowns[S(named[CLASS][2])] == false, "named as part of the rotation")
 if named[CLASS][1] then assert(DP.module.cooldowns[S(named[CLASS][1])] == true, "named cooldown") end
 SlashCmdList.DPSPILOT("mode auto"); assert(DP.db.mode == "auto")
-DP.Options(3); DP.Options(4); SlashCmdList.DPSPILOT("test")
+DP.Options(1); DP.Options(3); SlashCmdList.DPSPILOT("test")
 RESULT = count .. " lists"

@@ -32,9 +32,10 @@ unpack = table.unpack or unpack
 date = os.date
 function GetBuildInfo() return "1.60.1", "71619", "Dec 22 2026", 16001 end
 tinsert = table.insert
-SlashCmdList, UIParent, UISpecialFrames, STANDARD_TEXT_FONT = {}, {}, {}, "font"
+SlashCmdList, UIParent, UISpecialFrames, STANDARD_TEXT_FONT = {}, { shown = true }, {}, "font"
 Enum = { PlayerSwingType = { MainHand = 0, OffHand = 1, Ranged = 2 }, PowerType = { Mana = 0, Rage = 1, Energy = 3, ComboPoints = 4 } }
 function IsMouseButtonDown() return false end
+function GetCursorPosition() return 0, 10 end
 function IsShiftKeyDown() return false end
 
 local widget = { __index = function(_, k)
@@ -47,12 +48,46 @@ local widget = { __index = function(_, k)
     if k == "SetTexture" then return function(f, t) f.texture = t end end
     if k == "SetScript" then return function(f, e, fn) f.scripts[e] = fn end end
     if k == "GetScript" then return function(f, e) return f.scripts[e] end end
-    if k == "CreateTexture" or k == "CreateFontString" or k == "CreateAnimationGroup" then
+    if k == "HookScript" then
+        return function(f, e, fn)
+            local before = f.scripts[e]
+            f.scripts[e] = function(...)
+                if before then before(...) end
+                fn(...)
+            end
+        end
+    end
+    -- on screen only while everything it sits in is shown too
+    if k == "IsVisible" then
+        return function(f)
+            while f do
+                if not f.shown then return false end
+                f = f.parent
+            end
+            return true
+        end
+    end
+    if k == "SetFont" then return function() return true end end
+    if k == "CreateTexture" or k == "CreateFontString" or k == "CreateAnimationGroup" or k == "CreateMaskTexture" then
         return function(f) return CreateFrame("Region", nil, f) end
     end
     -- only LibActionButton buttons have it
     if k == "GetSpellId" then return nil end
     if k == "GetPoint" then return function() return "CENTER", nil, "CENTER", 0, 0 end end
+    -- as in the game: anything but two numbers is an error
+    if k == "HighlightText" then
+        return function(f, from, to)
+            assert((from == nil or type(from) == "number") and (to == nil or type(to) == "number"), "HighlightText: bad argument")
+            f.highlighted = true
+        end
+    end
+    if k == "GetCenter" then return function() return 0, 0 end end
+    if k == "AddMaskTexture" then return function(f, mask) f.masked = mask end end
+    if k == "RemoveMaskTexture" then return function(f) f.masked = nil end end
+    if k == "IsMouseOver" then return function() return false end end
+    if k == "GetEffectiveScale" then return function() return 1 end end
+    if k == "SetOwner" then return function(f, owner) f.owner = owner end end
+    if k == "IsOwned" then return function(f, owner) return f.owner == owner end end
     if k == "GetAttribute" then return function(f, name) return f.attributes and f.attributes[name] end end
     if type(k) == "string" and k:find("^Get") then return function() return 20 end end
     if type(k) == "string" and k:find("^Is") then return function() return false end end
@@ -64,6 +99,9 @@ function CreateFrame(kind, name, parent)
     if name then _G[name] = f end
     return f
 end
+
+CreateFrame("Frame", "Minimap")
+CreateFrame("GameTooltip", "GameTooltip")
 
 function Reset(t)
     world = { ready = {}, known = {}, melee = false, ranged = true, units = {}, marked = true, stung = true, dual = false,

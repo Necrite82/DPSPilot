@@ -62,7 +62,7 @@ local function Expect(what, world_, spell, cue, hints, keep)
     DP.Refresh()
     if cue ~= false then
         local f = DPSPilotIcon
-        local shown = f.shown and f.cue.text ~= "" and f.cue.text or nil
+        local shown = f.shown and f.cue.shown and f.cue.text.text or nil
         assert(shown == cue, what .. ": cue " .. tostring(shown))
     end
     count = count + 1
@@ -196,7 +196,8 @@ Is("encounter over", { instance = "raid" }, "trash")
 now = now + 6
 Expect("solo: cooldowns as hints", { ready = burst }, "Arcane Shot", false, "Rapid Fire,Bestial Wrath")
 assert(DPSPilotIcon.hints[1].shown and DPSPilotIcon.hints[2].shown and not DPSPilotIcon.hints[3].shown, "two hint icons")
-assert(DPSPilotIcon.label.text.text:find("Solo", 1, true), "label names the situation")
+assert(DPSPilotIcon.label.text.text == "SOLO", "the plate names the situation")
+assert(DPSPilotIcon.label.mode.text == (english and "AS A HINT" or "ALS HINWEIS"), "and what the cooldowns do")
 Expect("trash: cooldowns hidden", { ready = burst, group = true }, "Arcane Shot", false, "")
 assert(not DPSPilotIcon.hints[1].shown)
 Expect("boss: cooldowns in the rotation", { ready = burst, rank = "worldboss" }, "Rapid Fire", false, "")
@@ -224,16 +225,33 @@ Event("PLAYER_REGEN_ENABLED"); Event("PLAYER_REGEN_DISABLED"); now = now + 6
 -- the quick switch
 SlashCmdList.DPSPILOT("boss")
 Expect("fixed to boss while alone", { ready = burst }, "Rapid Fire", false, "")
-assert(DPSPilotIcon.label.text.text:find(english and "fixed" or "fest", 1, true), "label says it is fixed")
+assert(DPSPilotIcon.label.text.text:find(english and "FIXED" or "FEST", 1, true), "the plate says it is fixed")
 SlashCmdList.DPSPILOT("trash")
 Expect("fixed to trash on a boss", { ready = burst, rank = "worldboss" }, "Arcane Shot", false, "")
 SlashCmdList.DPSPILOT("auto")
 Event("PLAYER_REGEN_ENABLED"); Event("PLAYER_REGEN_DISABLED"); now = now + 6
 Expect("automatic again", { ready = burst }, "Arcane Shot", false, "Rapid Fire,Bestial Wrath")
+
+-- one cooldown can go its own way
+DP.SetSpellMode("rapidFire", "solo", "hidden")
+Expect("rapid fire hidden, the other one a hint", { ready = burst }, "Arcane Shot", false, "Bestial Wrath")
+DP.SetSpellMode("rapidFire", "solo", "rotation")
+Expect("rapid fire in the rotation, the other one a hint", { ready = burst }, "Rapid Fire", false, "Bestial Wrath")
+assert(DPSPilotIcon.label.mode.text == (english and "MIXED" or "GEMISCHT"), "the plate says they differ")
+Expect("on a boss nothing changed", { ready = burst, rank = "worldboss" }, "Rapid Fire", false, "")
+Event("PLAYER_REGEN_ENABLED"); Event("PLAYER_REGEN_DISABLED"); now = now + 6
+DP.SetSpellMode("rapidFire", "solo", "hint"); assert(next(DP.db.cds) == nil, "back to what the situation says: nothing kept")
+DP.SetSpellMode("bestialWrath", "solo", "rotation")
+DP.SetCooldownMode("solo", "hint"); assert(next(DP.db.cds) == nil and DP.db.cdSolo == "hint", "one mode for the whole situation")
+Expect("all as hints again", { ready = burst }, "Arcane Shot", false, "Rapid Fire,Bestial Wrath")
 for _, want in ipairs({ "boss", "trash", "solo", "auto" }) do
     DPSPilot_NextSituation(); assert(DP.db.situation == want, "key cycles to " .. want)
 end
-DPSPilotIcon.label.scripts.OnClick(DPSPilotIcon.label, "LeftButton"); assert(DP.db.situation == "boss", "click on the label")
+-- a click on the plate below the icon opens the choice
+local plate = DPSPilotIcon.label
+plate.scripts.OnClick(plate, "LeftButton"); assert(DPSPilotSituation.shown, "click on the plate: the choice opens")
+plate.scripts.OnClick(plate, "LeftButton"); assert(not DPSPilotSituation.shown, "a second click closes it")
+plate.scripts.OnEnter(plate); plate.scripts.OnLeave(plate)
 DP.Set("situation", "auto")
 
 -- cooldowns hidden by the client: the duration object answers
@@ -360,13 +378,77 @@ local report = DPSPilotReport.text.text
 assert(DPSPilotReport.shown and report:find("HUNTER 60", 1, true) and report:find("7.0 next Arcane Shot", 1, true), report)
 assert(not report:find("Player-1", 1, true), "no player id in the report")
 assert(DPSPilotReport.link.text:find("forms.gle", 1, true), "the address of the form is there to copy")
+-- a click into the field marks the address; the game passes the handler more than the frame
+local field = DPSPilotReport.link
+field.highlighted = nil; field.scripts.OnEditFocusGained(field, {}); assert(field.highlighted, "address marked on focus")
+field.scripts.OnTextChanged(field, true); assert(field.text:find("forms.gle", 1, true), "typing does not change the address")
 local kept = DP.db.log; DP.db.log = nil
 assert(DP.ReportText():find("no fight recorded", 1, true) and DP.ReportText():find("situation=", 1, true))
 DP.db.log = kept
 
--- settings window
+-- round markers for round buttons, and the plate can go
+Expect("round: same suggestion", { dual = true, ready = { "Arcane Shot" } }, "Arcane Shot", false, "")
+assert(Lit(other) == 1 and not DPSPilotIcon.main.round, "square at first")
+DP.Set("shape", "round")
+Expect("round: same suggestion", { dual = true, ready = { "Arcane Shot" } }, "Arcane Shot", false, "")
+assert(Lit(other) == 1 and DPSPilotIcon.main.round and rawget(DPSPilotIcon.main.art, "masked") ~= nil, "one ring, icon cut round")
+assert(DPSPilotIcon.main.disc.shown and not DPSPilotIcon.main.rim.shown, "round rim")
+DP.Set("shape", "square"); DP.Refresh()
+assert(Lit(other) == 1 and not DPSPilotIcon.main.round and rawget(DPSPilotIcon.main.art, "masked") == nil, "square again")
+assert(DPSPilotIcon.label.shown, "plate with the situation")
+DP.Set("label", false); DP.Refresh(); assert(not DPSPilotIcon.label.shown and DPSPilotIcon.shown, "plate off, icon stays")
+DP.Set("label", true); DP.Refresh(); assert(DPSPilotIcon.label.shown)
+
+-- the button on the minimap
+local mini = DPSPilotMinimapButton
+assert(mini and mini.shown and mini.parent == Minimap, "minimap button is there")
+DP.Set("situation", "auto")
+mini.scripts.OnClick(mini, "RightButton"); assert(DP.db.situation == "boss", "right click: next situation")
+mini.scripts.OnEnter(mini); assert(GameTooltip.owner == mini)
+DP.Set("situation", "auto")
+mini.scripts.OnDragStart(mini); mini.scripts.OnUpdate(mini); mini.scripts.OnDragStop(mini)
+assert(DP.db.minimapAngle == 90 and mini.scripts.OnUpdate == nil, "dragged to the top of the minimap")
+SlashCmdList.DPSPILOT("minimap"); assert(DP.db.minimap == false and not mini.shown, "switched off")
+DP.Set("minimap", true); assert(mini.shown, "switched on again")
+mini.scripts.OnClick(mini, "LeftButton"); assert(DPSPilotMenu.shown, "left click: settings"); DPSPilot_Options()
+
+-- the cockpit: found by what is written on a part
+local function Part(text, fits)
+    for _, f in ipairs(frames) do
+        local owner = f.parent
+        if f.text == text and owner and owner.scripts.OnClick and owner:IsVisible() and (not fits or fits(owner)) then return owner end
+    end
+    error("no part reads " .. text)
+end
+local function Press(text, fits, button)
+    local part = Part(text, fits)
+    part.scripts.OnClick(part, button or "LeftButton")
+end
+Reset({ ready = burst }); DP.ForgetSpells()
 SlashCmdList.DPSPILOT(""); assert(DPSPilotMenu.shown)
-for page = 1, 3 do DP.Options(page) end
+DP.Options(1)
+-- the stand-in client answers every unknown field, so look at what a part really carries
+local function Has(field) return function(owner) return rawget(owner, field) ~= nil end end
+local Cell = Has("box")
+Press("ROTATION", Cell); assert(DP.SpellMode("rapidFire", "boss") == "hint", "a cell: this cooldown, this situation")
+assert(DP.SpellMode("bestialWrath", "boss") == "rotation", "the others stay")
+Press("BOSS", Has("band"))
+assert(DP.db.cdBoss == "hint" and next(DP.db.cds) == nil, "the head of a column: all of them")
+DP.SetCooldownMode("boss", "rotation")
+local function Word(owner) return rawget(owner, "band") == nil and rawget(owner, "box") == nil end
+Press("TRASH", Word); assert(DP.db.situation == "trash", "a word at the knob")
+Press("AUTO", Word); assert(DP.db.situation == "auto")
+Press(english and "DISPLAY" or "ANZEIGE")
+Press(english and "SHAPE" or "FORM"); assert(DP.db.shape == "round")
+Press(english and "SHAPE" or "FORM"); assert(DP.db.shape == "square")
+Press("+"); assert(DP.db.scale == 1.05, "one step larger: " .. DP.db.scale)
+Press("-"); assert(DP.db.scale == 1)
+Press(english and "ICON" or "SYMBOL"); assert(DP.db.icon == false)
+Press("+"); assert(DP.db.scale == 1, "no size without the icon")
+Press(english and "ICON" or "SYMBOL"); assert(DP.db.icon == true)
+Press("ROTATION", Has("fill"))
+Press(english and "RANGED" or "FERNKAMPF"); assert(DP.db.mode == "turret" and DP.Mode() == "turret", "a rotation from the list")
+Press(english and "AUTOMATIC" or "AUTOMATISCH"); assert(DP.db.mode == "auto")
 DPSPilot_Options(); assert(not DPSPilotMenu.shown)
 
 RESULT = count .. " situations"

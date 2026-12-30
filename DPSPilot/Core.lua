@@ -6,7 +6,7 @@ local MODULES = {
     PALADIN = "Paladin", DRUID = "Druid", SHAMAN = "Shaman",
 }
 local DEFAULTS = {
-    enabled = true, icon = true, always = true, lock = true, scale = 1, glow = true,
+    enabled = true, icon = true, always = true, lock = true, scale = 1, glow = true, minimap = true, shape = "square", label = true,
     cdBoss = "rotation", cdTrash = "hidden", cdSolo = "hint", situation = "auto", mode = "auto", cue = true,
 }
 local INTERVAL = .1
@@ -25,6 +25,12 @@ end
 function DP.Set(key, value)
     if value ~= nil then DP.db[key] = value end
     if key == "scale" or key == "lock" then DP.PlaceIcon() end
+    if key == "minimap" then DP.UpdateMinimapButton() end
+    if key == "shape" then
+        -- the frames of the other shape go dark, the next look lights the new ones
+        DP.LightsOut()
+        DP.PlaceIcon()
+    end
     if key == "mode" then
         DP.Select()
         DP.CustomChanged()
@@ -225,6 +231,9 @@ SlashCmdList.DPSPILOT = function(message)
     elseif word == "lock" or word == "unlock" then
         DP.Set("lock", word == "lock")
         DP.Say(word == "lock" and L.locked or L.unlocked)
+    elseif word == "minimap" then
+        DP.Set("minimap", not DP.db.minimap)
+        DP.Say(DP.db.minimap and L.minimapOn or L.minimapOff)
     elseif word == "mode" then
         SetMode(rest)
     elseif word == "import" then
@@ -278,6 +287,7 @@ local handlers = {
         if Call(InCombatLockdown) == true then DP.FightStarts() end
         LoadClass()
         DP.PlaceIcon()
+        DP.CreateMinimapButton()
         DP.MaxDpsNotice()
     end,
 }
@@ -294,6 +304,7 @@ frame:SetScript("OnEvent", function(self, event, ...)
         DP.db.lengths = DP.db.lengths or {}
         DP.db.custom = DP.db.custom or {}
         DP.db.marks = DP.db.marks or {}
+        DP.db.cds = DP.db.cds or {}
         if type(DP.db.glow) ~= "boolean" then DP.db.glow = DP.db.glow ~= "off" end
         DP.set = DP.db
         local version = C_AddOns and C_AddOns.GetAddOnMetadata and Call(C_AddOns.GetAddOnMetadata, addonName, "Version")

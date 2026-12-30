@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 dist/
 TESTANLEITUNG.md
+vorschau/
+tools/render.py

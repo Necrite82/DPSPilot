@@ -175,7 +175,7 @@ now = now + 3; Event("PLAYER_TOTEM_UPDATE", 4)
 Next("air totem gone", { aurasHidden = true }, 77)
 
 -- the windows
-DP.Options(4); assert(DPSPilotMenu.shown)
+DP.Options(3); assert(DPSPilotMenu.shown)
 SlashCmdList.DPSPILOT("import")
 local window = DPSPilotImport
 assert(window.shown)
@@ -183,8 +183,22 @@ window.take.scripts.OnClick(window.take); assert(window.shown and window.status.
 window.name:SetText("Pasted"); window.text:SetText(FILES.frost)
 window.take.scripts.OnClick(window.take)
 assert(not window.shown and DP.db.mode == "custom:Pasted" and DP.module.name == "Pasted", "pasted rotation is in use")
+-- the screen lists its spells: a click says whether one counts as a cooldown
+local function Press(text, fits)
+    for _, f in ipairs(frames) do
+        local owner = f.parent
+        if f.text == text and owner and owner.scripts.OnClick and owner:IsVisible() and (not fits or fits(owner)) then
+            return owner.scripts.OnClick(owner, "LeftButton")
+        end
+    end
+    error("no part reads " .. text)
+end
+local first = DP.module.order[1]
+local was = DP.module.cooldowns[first]
+Press(first); assert(DP.module.cooldowns[first] == not was, "marked the other way")
+Press(first); assert(DP.module.cooldowns[first] == was)
 -- logging in again finds it
 DP.module = nil; Event("PLAYER_LOGIN"); assert(DP.module and DP.module.name == "Pasted")
-DP.RemoveCustom("Pasted"); assert(DP.db.custom.Pasted == nil and DP.db.mode == "auto" and DP.module == nil)
+Press("X", function(drop) return rawget(drop.parent, "entry").own == "Pasted" end); assert(DP.db.custom.Pasted == nil and DP.db.mode == "auto" and DP.module == nil, "deleted from the list on the screen")
 SlashCmdList.DPSPILOT("test")
 RESULT = count .. " checks"

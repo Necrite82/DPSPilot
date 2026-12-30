@@ -11,12 +11,13 @@ und als Rahmen auf der Aktionstaste, für alle neun Klassen.
 
 Aufbau: ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird.
 
-Stand 0.1.1: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
+Stand 0.2.0: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
 bisher nur der Jäger.
 
 ## Cooldowns je nach Lage
 
-Für Boss, Trash und Questen/Solo stellst du getrennt ein, was mit den Cooldowns passiert:
+Für Boss, Trash und Questen/Solo stellst du getrennt ein, was mit den Cooldowns passiert, auf Wunsch für jeden
+Cooldown einzeln:
 
 | Einstellung | Wirkung |
 | --- | --- |
@@ -24,7 +25,9 @@ Für Boss, Trash und Questen/Solo stellst du getrennt ein, was mit den Cooldowns
 | Als Hinweis | Kleines Symbol neben dem Vorschlag, goldener Rahmen auf der Taste. Du zündest ihn, wann du willst. |
 | Ausgeblendet | Er wird gar nicht gezeigt. |
 
-Voreinstellung: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis.
+Voreinstellung: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis. Auf der Seite „Cooldowns“ stehen deine
+Cooldowns als Zeilen und die drei Lagen als Spalten: Ein Klick auf ein Feld stellt diesen einen Zauber für diese eine
+Lage um, ein Klick auf Boss, Trash oder Solo die ganze Spalte.
 
 Die Lage erkennt DPS-Pilot so:
 
@@ -33,7 +36,8 @@ Die Lage erkennt DPS-Pilot so:
 - **Trash:** du bist in einer Gruppe oder in einem Dungeon oder Schlachtzug.
 - **Solo:** alles andere.
 
-Schneller Wechsel von Hand: Klick auf das Wort unter dem Symbol, eine Taste (Tastaturbelegung → Addons) oder
+Schneller Wechsel von Hand: der Drehknopf im Einstellungsfenster, ein Klick auf die Plakette unter dem Symbol, eine
+Taste (Tastaturbelegung → Addons) oder
 `/dpp boss`, `/dpp trash`, `/dpp solo`. Eine feste Wahl bleibt, bis du mit `/dpp auto` zurückstellst.
 
 ## Befehle
@@ -79,7 +83,7 @@ Addon spielt ab, was du ihm gibst.
 
 Diese Module spielen die Listen des Simulators unverändert ab, mit denselben Grenzen wie ein Import: Was das Spiel im
 Kampf verbirgt, bekommt einen festen Ersatzwert. Welche Liste gilt, entscheiden deine Talente und Waffen; von Hand
-geht es mit `/dpp mode <Name>` oder im Reiter „Klasse“. Wut und Energie gibt der Client im Kampf nicht als Zahl heraus:
+geht es mit `/dpp mode <Name>` oder auf der Seite „Rotation“. Wut und Energie gibt der Client im Kampf nicht als Zahl heraus:
 Schwellen wie „ab 60 Energie“ gelten dann als erfüllt, sobald der Zauber bezahlbar ist. Combopunkte sind lesbar.
 
 Der Druide wechselt die Liste mit der Gestalt, der Schamane führt für seine Totems eigene Uhren. Die Listen von
@@ -151,5 +155,6 @@ Fehler. Im Spiel gespielt wurde bisher nur der Jäger.
 ## Lizenz
 
 DPS-Pilot steht unter der GPL-3.0 (`LICENSE`). Die Prioritäten folgen den Listen von WoWSims Forever (MIT); der
-Lizenztext liegt in `ThirdParty/WoWSims-LICENSE.txt` und in jedem Klassenordner. Woher was stammt, steht in
+Lizenztext liegt in `ThirdParty/WoWSims-LICENSE.txt` und in jedem Klassenordner. Die Schrift Barlow steht unter der
+SIL Open Font License (`DPSPilot/Media/Fonts/OFL-Barlow.txt`). Woher was stammt, steht in
 [DATA_SOURCES.md](DATA_SOURCES.md).

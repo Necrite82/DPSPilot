@@ -5,7 +5,9 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = "DPSPilot"
-EXTRA = {MAIN: ("Bindings.xml", "Media/icon.tga", "Media/dot.tga")}
+MEDIA = ("icon", "dot", "ring", "screw", "knob", "lamp", "lever", "power", "pointer", "glass")
+FONTS = ("Head.ttf", "Body.ttf", "OFL-Barlow.txt")
+EXTRA = {MAIN: ("Bindings.xml", *(f"Media/{name}.tga" for name in MEDIA), *(f"Media/Fonts/{name}" for name in FONTS))}
 SHARED = ("LICENSE", "DATA_SOURCES.md", "ThirdParty/WoWSims-LICENSE.txt")
 
 

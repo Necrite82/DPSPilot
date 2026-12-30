@@ -42,8 +42,44 @@ function DP.Situation()
     return DP.Detect(), false
 end
 
-function DP.CooldownMode()
-    return DP.db[SETTING[DP.Situation()]]
+-- what the situation says for all cooldowns that have no choice of their own
+function DP.CooldownMode(situation)
+    return DP.db[SETTING[situation or DP.Situation()]]
+end
+
+-- One cooldown can go its own way: set for the spell, or else what the situation says for all of them.
+function DP.SpellMode(key, situation)
+    situation = situation or DP.Situation()
+    local own = DP.db.cds[DP.spells and DP.spells[key]]
+    return own and own[situation] or DP.db[SETTING[situation]]
+end
+
+function DP.SetSpellMode(key, situation, mode)
+    local id = DP.spells and DP.spells[key]
+    if not id then return end
+    local own = DP.db.cds[id] or {}
+    own[situation] = mode ~= DP.db[SETTING[situation]] and mode or nil
+    DP.db.cds[id] = next(own) and own or nil
+    DP.SyncMenus()
+end
+
+-- the same for every cooldown of a situation
+function DP.SetCooldownMode(situation, mode)
+    for id, own in pairs(DP.db.cds) do
+        own[situation] = nil
+        if not next(own) then DP.db.cds[id] = nil end
+    end
+    DP.Set(SETTING[situation], mode)
+end
+
+-- for the plate below the icon: what the cooldowns do right now, in one word
+function DP.CooldownWord()
+    local now = DP.Situation()
+    local all = DP.db[SETTING[now]]
+    for _, own in pairs(DP.db.cds) do
+        if own[now] and own[now] ~= all then return L.mixed end
+    end
+    return L[all]
 end
 
 function DP.SituationText()

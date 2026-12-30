@@ -6,3 +6,5 @@
   licence text is in `ThirdParty/WoWSims-LICENSE.txt` and in every class folder.
 - **Spell names, icons, cooldowns:** read from the game client at run time. Nothing is shipped.
 - **What an addon may read in a fight:** Blizzard's own API description for WoW Forever 1.60.1.
+- **Fonts:** Barlow and Barlow Condensed by Jeremy Tribby (SIL Open Font License 1.1), licence text in
+  `DPSPilot/Media/Fonts/OFL-Barlow.txt`.

@@ -9,6 +9,7 @@ local BARS = {
 }
 for bar = 1, 10 do BARS[#BARS + 1] = { "ElvUI_Bar" .. bar .. "Button", 12 } end
 
+local MEDIA = "Interface\\AddOns\\DPSPilot\\Media\\"
 local COLORS = { next = { .25, 1, .8 }, hint = { 1, .8, .3 } }
 local buttons, overlays, lit = {}, {}, {}
 local stale = true
@@ -64,9 +65,33 @@ function DP.ButtonCount()
     return count
 end
 
+-- round: a ring and a disc instead of the square frame, for bars with round buttons
+local function Ring(button, kind)
+    local frame = CreateFrame("Frame", nil, button)
+    frame:SetPoint("TOPLEFT", -3, 3)
+    frame:SetPoint("BOTTOMRIGHT", 3, -3)
+    frame:SetFrameLevel((button:GetFrameLevel() or 1) + 6)
+    local color = COLORS[kind]
+    local ring = frame:CreateTexture(nil, "OVERLAY")
+    ring:SetAllPoints()
+    ring:SetTexture(MEDIA .. "ring")
+    ring:SetVertexColor(color[1], color[2], color[3], 1)
+    local fill = frame:CreateTexture(nil, "ARTWORK")
+    fill:SetAllPoints()
+    fill:SetTexture(MEDIA .. "dot")
+    fill:SetVertexColor(color[1], color[2], color[3], .22)
+    fill:SetBlendMode("ADD")
+    frame:Hide()
+    return frame
+end
+
 local function Overlay(button, kind)
     local set = overlays[button] or {}
     overlays[button] = set
+    if DP.db.shape == "round" then
+        set[kind .. "Round"] = set[kind .. "Round"] or Ring(button, kind)
+        return set[kind .. "Round"]
+    end
     if set[kind] then return set[kind] end
     local frame = CreateFrame("Frame", nil, button)
     frame:SetPoint("TOPLEFT", -2, 2)

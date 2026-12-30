@@ -6,7 +6,7 @@ Deutsche Beschreibung weiter unten · [Discord](https://discord.gg/DpsBkHtQS) ·
 
 Languages: English, German. Bugs and ideas: the [feedback form](https://forms.gle/Y7hq7YbWRnqmLHDs6) (no login needed), our Discord **Pilot Addons** or an [issue on GitHub](https://github.com/Necrite82/DPSPilot/issues).
 
-**Version 0.1 is a first release.** The hunter has been played in the game. The other eight classes play the lists of the simulator and are new: if a suggestion looks wrong, `/dpp report` gives you a text for the [feedback form](https://forms.gle/Y7hq7YbWRnqmLHDs6).
+**Still an early version.** The hunter has been played in the game. The other eight classes play the lists of the simulator and are new: if a suggestion looks wrong, `/dpp report` gives you a text for the [feedback form](https://forms.gle/Y7hq7YbWRnqmLHDs6).
 
 ## Features
 
@@ -18,12 +18,17 @@ Languages: English, German. Bugs and ideas: the [feedback form](https://forms.gl
 - **Out of mana, rage or energy?** The icon shows the next spell in grey instead of nothing.
 
 ### Cooldowns your way
-One setting each for **boss**, **trash** and **questing/solo**:
+For **boss**, **trash** and **questing/solo**, and for every cooldown on its own if you like:
 - **In the rotation:** the cooldown is suggested like any other spell.
 - **As a hint:** a small icon beside the suggestion and a gold frame on the button. You fire it when you want.
 - **Hidden:** not shown at all.
 
-Preset: boss in the rotation, trash hidden, solo as a hint. The addon tells a boss by the boss frames, the skull level or the boss rank of your target, trash by your group or the instance. One click on the word under the icon changes it by hand, a key binding does too.
+Preset: boss in the rotation, trash hidden, solo as a hint. The addon tells a boss by the boss frames, the skull level or the boss rank of your target, trash by your group or the instance. A click on the plate under the icon changes it by hand, a key binding does too.
+
+### A flight computer for settings
+- `/dpp` opens a cockpit instrument: your cooldowns as a table of spells and situations, a preview of the icon, the spells of your rotation in their order.
+- A knob sets the situation, lamps show which one applies right now.
+- Markers round or square, to match your action bars. A minimap button, if you want one.
 
 ### Your own rotation
 - **Import from the simulator:** set talents and rotation in WoWSims Forever, export as JSON, paste it in the game with `/dpp import`.
@@ -35,7 +40,7 @@ Preset: boss in the rotation, trash hidden, solo as a hint. The addon tells a bo
 
 ## Getting started
 1. Log in and target an enemy. The icon appears below your character.
-2. `/dpp` opens the settings. Unlock the icon there to move it.
+2. `/dpp` opens the settings. On the page Display, switch "Locked in place" off to move the icon.
 3. Turn on enemy nameplates (V): the addon counts enemies by them.
 
 ## Commands
@@ -67,7 +72,7 @@ Rotations from [WoWSims Forever](https://github.com/wowsims/forever) (MIT), deta
 
 **Die Rotationshilfe, die für WoW Forever gemacht ist.** DPS-Pilot zeigt dir den nächsten Zauber, für alle neun Klassen. Die Prioritäten stammen aus dem Forever-Simulator, Forevers neue Zauber und Talente gehören also zu jeder Rotation. Und du bestimmst, was mit deinen Cooldowns passiert: beim Boss, beim Trash, beim Questen.
 
-**Version 0.1 ist eine erste Fassung.** Der Jäger wurde im Spiel gespielt. Die anderen acht Klassen spielen die Listen des Simulators ab und sind neu: Sieht ein Vorschlag falsch aus, gibt dir `/dpp report` einen Text für das [Rückmelde-Formular](https://forms.gle/Y7hq7YbWRnqmLHDs6) (ohne Anmeldung). Fehler und Ideen nehmen wir auch im Discord **Pilot Addons** und auf GitHub entgegen.
+**Noch eine frühe Fassung.** Der Jäger wurde im Spiel gespielt. Die anderen acht Klassen spielen die Listen des Simulators ab und sind neu: Sieht ein Vorschlag falsch aus, gibt dir `/dpp report` einen Text für das [Rückmelde-Formular](https://forms.gle/Y7hq7YbWRnqmLHDs6) (ohne Anmeldung). Fehler und Ideen nehmen wir auch im Discord **Pilot Addons** und auf GitHub entgegen.
 
 ## Funktionen
 
@@ -79,12 +84,17 @@ Rotations from [WoWSims Forever](https://github.com/wowsims/forever) (MIT), deta
 - **Mana, Wut oder Energie leer?** Das Symbol zeigt den nächsten Zauber grau statt gar nichts.
 
 ### Cooldowns nach deinem Geschmack
-Je eine Einstellung für **Boss**, **Trash** und **Questen/Solo**:
+Für **Boss**, **Trash** und **Questen/Solo**, auf Wunsch für jeden Cooldown einzeln:
 - **In der Rotation:** Der Cooldown wird wie jeder andere Zauber vorgeschlagen.
 - **Als Hinweis:** ein kleines Symbol neben dem Vorschlag und ein goldener Rahmen auf der Taste. Du zündest ihn, wann du willst.
 - **Ausgeblendet:** Er wird gar nicht gezeigt.
 
-Voreingestellt: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis. Einen Boss erkennt das Addon an den Boss-Rahmen, der Totenkopf-Stufe oder dem Boss-Rang deines Ziels, Trash an deiner Gruppe oder der Instanz. Ein Klick auf das Wort unter dem Symbol stellt von Hand um, eine Taste ebenso.
+Voreingestellt: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis. Einen Boss erkennt das Addon an den Boss-Rahmen, der Totenkopf-Stufe oder dem Boss-Rang deines Ziels, Trash an deiner Gruppe oder der Instanz. Ein Klick auf die Plakette unter dem Symbol stellt von Hand um, eine Taste ebenso.
+
+### Ein Bordcomputer für die Einstellungen
+- `/dpp` öffnet ein Cockpit-Instrument: deine Cooldowns als Tabelle aus Zaubern und Lagen, eine Vorschau des Symbols, die Zauber deiner Rotation in ihrer Reihenfolge.
+- Ein Drehknopf stellt die Lage, Lampen zeigen, welche gerade gilt.
+- Markierung rund oder eckig, passend zu deinen Leisten. Ein Knopf an der Minimap, wenn du einen willst.
 
 ### Deine eigene Rotation
 - **Import aus dem Simulator:** in WoWSims Forever Talente und Rotation einstellen, als JSON exportieren, im Spiel mit `/dpp import` einfügen.
@@ -96,7 +106,7 @@ Voreingestellt: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis. Eine
 
 ## Loslegen
 1. Einloggen und einen Gegner anwählen. Das Symbol erscheint unter deiner Figur.
-2. `/dpp` öffnet die Einstellungen. Dort lässt sich das Symbol lösen und verschieben.
+2. `/dpp` öffnet die Einstellungen. Auf der Seite Anzeige „Fixiert“ ausschalten, um das Symbol zu verschieben.
 3. Namensplaketten der Gegner einschalten (V): Darüber zählt das Addon die Gegner.
 
 ## Befehle
