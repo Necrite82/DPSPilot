@@ -11,7 +11,7 @@ und als Rahmen auf der Aktionstaste, für alle neun Klassen.
 
 Aufbau: ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird.
 
-Stand 0.2.0: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
+Stand 0.2.1: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
 bisher nur der Jäger.
 
 ## Cooldowns je nach Lage

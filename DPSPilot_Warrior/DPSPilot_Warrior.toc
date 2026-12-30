@@ -3,7 +3,7 @@
 ## Title-deDE: DPS-Pilot: Krieger
 ## Notes: Warrior rotations for DPS-Pilot.
 ## Notes-deDE: Krieger-Rotationen für DPS-Pilot.
-## Version: 0.2.0
+## Version: 0.2.1
 ## Author: Necrite82
 ## Dependencies: DPSPilot
 ## LoadOnDemand: 1

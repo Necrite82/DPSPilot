@@ -9,6 +9,8 @@ MEDIA = ("icon", "dot", "ring", "screw", "knob", "lamp", "lever", "power", "poin
 FONTS = ("Head.ttf", "Body.ttf", "OFL-Barlow.txt")
 EXTRA = {MAIN: ("Bindings.xml", *(f"Media/{name}.tga" for name in MEDIA), *(f"Media/Fonts/{name}" for name in FONTS))}
 SHARED = ("LICENSE", "DATA_SOURCES.md", "ThirdParty/WoWSims-LICENSE.txt")
+# only these get Unix line ends; pictures and fonts go in byte for byte
+TEXT = (".lua", ".toc", ".xml", ".txt", ".md")
 
 
 def folders():
@@ -35,7 +37,7 @@ def main():
         assert f"## Version: {version}" in toc, f"{folder} has another version"
         for name, path in files(folder).items():
             data = path.read_bytes()
-            if path.suffix != ".tga":
+            if path.suffix in TEXT:
                 data = data.replace(b"\r\n", b"\n")
             entries[f"{folder}/{name}"] = data
     for name in SHARED:
@@ -55,6 +57,9 @@ def main():
         assert set(output.namelist()) == set(entries)
         for name, data in entries.items():
             assert output.read(name) == data, name
+        for name in output.namelist():
+            if not name.endswith(TEXT) and name not in {f"{MAIN}/LICENSE"}:
+                assert output.read(name) == (ROOT / name).read_bytes(), f"{name} differs from the file on disk"
     print(f"PASS: {archive.name}, {len(entries)} files in {len(folders())} folders match the source")
 
 

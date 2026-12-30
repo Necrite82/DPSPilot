@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Die Schriftdateien im Paket von 0.2.0 waren beschädigt: Zaubernamen erschienen als Kästchen, Beschriftungen in der Standardschrift des Spiels. Jetzt kommen sie unverändert ins Paket.
+
 ## 0.2.0
 
 - Knopf an der Minimap: Linksklick öffnet die Einstellungen, Rechtsklick wechselt die Lage. Abschaltbar.
