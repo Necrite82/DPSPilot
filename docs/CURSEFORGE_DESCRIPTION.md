@@ -4,9 +4,9 @@
 
 Deutsche Beschreibung weiter unten · [Discord](https://discord.gg/DpsBkHtQS) · [GitHub](https://github.com/Necrite82/DPSPilot)
 
-Languages: English, German. Bugs and ideas: our Discord **Pilot Addons** or an [issue on GitHub](https://github.com/Necrite82/DPSPilot/issues).
+Languages: English, German. Bugs and ideas: the [feedback form](https://forms.gle/Y7hq7YbWRnqmLHDs6) (no login needed), our Discord **Pilot Addons** or an [issue on GitHub](https://github.com/Necrite82/DPSPilot/issues).
 
-**Version 0.1 is a first release.** The hunter has been played in the game. The other eight classes play the lists of the simulator and are new: if a suggestion looks wrong, `/dpp report` gives you a text to send us.
+**Version 0.1 is a first release.** The hunter has been played in the game. The other eight classes play the lists of the simulator and are new: if a suggestion looks wrong, `/dpp report` gives you a text for the [feedback form](https://forms.gle/Y7hq7YbWRnqmLHDs6).
 
 ## Features
 
@@ -46,7 +46,7 @@ Preset: boss in the rotation, trash hidden, solo as a hint. The addon tells a bo
 | `/dpp mode <name>` | Choose the rotation by hand |
 | `/dpp import` | Paste a rotation from the simulator |
 | `/dpp test` | Show what the game lets the addon read, and record your next fight |
-| `/dpp report` | A text about that fight to copy into your feedback. No names in it. |
+| `/dpp report` | A text about that fight for the feedback form, with the link to it. No names in it. |
 | `/dpp on`, `off`, `lock`, `unlock` | Switch the addon, lock or unlock the icon |
 
 ## Good to know
@@ -67,7 +67,7 @@ Rotations from [WoWSims Forever](https://github.com/wowsims/forever) (MIT), deta
 
 **Die Rotationshilfe, die für WoW Forever gemacht ist.** DPS-Pilot zeigt dir den nächsten Zauber, für alle neun Klassen. Die Prioritäten stammen aus dem Forever-Simulator, Forevers neue Zauber und Talente gehören also zu jeder Rotation. Und du bestimmst, was mit deinen Cooldowns passiert: beim Boss, beim Trash, beim Questen.
 
-**Version 0.1 ist eine erste Fassung.** Der Jäger wurde im Spiel gespielt. Die anderen acht Klassen spielen die Listen des Simulators ab und sind neu: Sieht ein Vorschlag falsch aus, gibt dir `/dpp report` einen Text, den du uns schicken kannst.
+**Version 0.1 ist eine erste Fassung.** Der Jäger wurde im Spiel gespielt. Die anderen acht Klassen spielen die Listen des Simulators ab und sind neu: Sieht ein Vorschlag falsch aus, gibt dir `/dpp report` einen Text für das [Rückmelde-Formular](https://forms.gle/Y7hq7YbWRnqmLHDs6) (ohne Anmeldung). Fehler und Ideen nehmen wir auch im Discord **Pilot Addons** und auf GitHub entgegen.
 
 ## Funktionen
 
@@ -107,7 +107,7 @@ Voreingestellt: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis. Eine
 | `/dpp mode <Name>` | Rotation von Hand wählen |
 | `/dpp import` | Eine Rotation aus dem Simulator einfügen |
 | `/dpp test` | Zeigen, was das Spiel das Addon lesen lässt, und den nächsten Kampf aufzeichnen |
-| `/dpp report` | Ein Text zu diesem Kampf zum Kopieren für deine Rückmeldung. Ohne Namen. |
+| `/dpp report` | Ein Text zu diesem Kampf fürs Rückmelde-Formular, mit dem Link dorthin. Ohne Namen. |
 | `/dpp on`, `off`, `lock`, `unlock` | Addon schalten, Symbol fixieren oder lösen |
 
 ## Gut zu wissen

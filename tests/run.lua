@@ -359,6 +359,7 @@ SlashCmdList.DPSPILOT("report")
 local report = DPSPilotReport.text.text
 assert(DPSPilotReport.shown and report:find("HUNTER 60", 1, true) and report:find("7.0 next Arcane Shot", 1, true), report)
 assert(not report:find("Player-1", 1, true), "no player id in the report")
+assert(DPSPilotReport.link.text:find("forms.gle", 1, true), "the address of the form is there to copy")
 local kept = DP.db.log; DP.db.log = nil
 assert(DP.ReportText():find("no fight recorded", 1, true) and DP.ReportText():find("situation=", 1, true))
 DP.db.log = kept

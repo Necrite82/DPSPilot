@@ -3,7 +3,7 @@
 ## Title-deDE: DPS-Pilot: Paladin
 ## Notes: Paladin rotations for DPS-Pilot.
 ## Notes-deDE: Paladin-Rotationen für DPS-Pilot.
-## Version: 0.1.0
+## Version: 0.1.1
 ## Author: Necrite82
 ## Dependencies: DPSPilot
 ## LoadOnDemand: 1

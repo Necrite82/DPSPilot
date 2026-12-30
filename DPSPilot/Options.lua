@@ -267,6 +267,7 @@ local function BuildImporter()
     tinsert(UISpecialFrames, "DPSPilotImport")
 end
 
+local FORM = "https://forms.gle/Y7hq7YbWRnqmLHDs6"
 local reporter
 function DP.ReportWindow()
     if not reporter then
@@ -280,8 +281,29 @@ function DP.ReportWindow()
         local hint = UI.Text(reporter, 12, C.soft, L.reportHint)
         hint:SetPoint("TOPLEFT", 22, -48)
         hint:SetWidth(536)
+        -- the game opens no web pages: the address of the form is there to be copied
+        UI.Text(reporter, 12, C.soft, L.reportForm):SetPoint("TOPLEFT", 22, -96)
+        local field = CreateFrame("Frame", nil, reporter)
+        field:SetSize(300, 24)
+        field:SetPoint("TOPRIGHT", -22, -90)
+        UI.Shape(field, "BACKGROUND", 8, C.card):SetAllPoints()
+        local link = CreateFrame("EditBox", nil, field)
+        link:SetFont(STANDARD_TEXT_FONT, 12, "")
+        link:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
+        link:SetAutoFocus(false)
+        link:SetPoint("TOPLEFT", 10, 0)
+        link:SetPoint("BOTTOMRIGHT", -10, 0)
+        link:SetScript("OnEscapePressed", link.ClearFocus)
+        link:SetScript("OnEditFocusGained", link.HighlightText)
+        link:SetScript("OnTextChanged", function(self, typed)
+            if typed then
+                self:SetText(FORM)
+                self:HighlightText()
+            end
+        end)
+        reporter.link = link
         local area = CreateFrame("Frame", nil, reporter)
-        area:SetPoint("TOPLEFT", 22, -92)
+        area:SetPoint("TOPLEFT", 22, -124)
         area:SetPoint("BOTTOMRIGHT", -22, 64)
         UI.Shape(area, "BACKGROUND", 8, C.card):SetAllPoints()
         local view = UI.Scroll(area, 516)
@@ -309,6 +331,7 @@ function DP.ReportWindow()
         tinsert(UISpecialFrames, "DPSPilotReport")
     end
     reporter.text:SetText(DP.ReportText())
+    reporter.link:SetText(FORM)
     reporter:Show()
     reporter.text:SetFocus()
     reporter.text:HighlightText()

@@ -11,7 +11,7 @@ und als Rahmen auf der Aktionstaste, für alle neun Klassen.
 
 Aufbau: ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird.
 
-Stand 0.1.0: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
+Stand 0.1.1: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
 bisher nur der Jäger.
 
 ## Cooldowns je nach Lage
@@ -90,8 +90,8 @@ Diese acht Klassen sind nur simuliert, niemand hat sie bisher im Spiel gespielt.
 ## Rückmeldung
 
 `/dpp test`, einmal kämpfen, dann `/dpp report`: Das Fenster zeigt einen Bericht zum Kopieren mit Klasse, Talenten, den
-vorgeschlagenen und den gewirkten Zaubern. Er enthält keine Namen. Ein Addon kann selbst nichts verschicken; der Text
-geht per Hand dorthin, wo Rückmeldungen gesammelt werden.
+vorgeschlagenen und den gewirkten Zaubern. Er enthält keine Namen. Der Text gehört ins
+[Rückmelde-Formular](https://forms.gle/Y7hq7YbWRnqmLHDs6), das ohne Anmeldung auskommt; die Adresse steht im Fenster zum Kopieren.
 
 ## Abdeckung
 

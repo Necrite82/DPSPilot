@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Das Berichtsfenster zeigt die Adresse des Rückmelde-Formulars zum Kopieren.
+- Hexenmeister und Druide: Zaubernamen in den Hinweisen der Klassenseite kommen aus dem Spiel.
+
 ## 0.1.0
 
 - Erste Fassung: nächster Zauber als Symbol und als Rahmen auf der Aktionstaste, für alle neun Klassen.
