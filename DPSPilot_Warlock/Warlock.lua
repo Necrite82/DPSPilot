@@ -5,10 +5,16 @@ if not DP then return end
 local german = GetLocale() == "deDE"
 local Has = DP.Talent
 
+-- names as the game has them, in its language
+local function Name(id, english)
+    return DP.Call(C_Spell and C_Spell.GetSpellName, id) or english
+end
+
 DP.RegisterLists("WARLOCK", {
     title = german and "Hexenmeister" or "Warlock",
-    note = german and "Automatisch: Wrack heißt Gebrechen, Feuersbrunst oder Verbrennen heißt Zerstörung, Dämonisches Brandmal heißt Dämonologie."
-        or "Automatic: Wrack means Affliction, Conflagrate or Incinerate means Destruction, Demonic Brand means Demonology.",
+    note = (german and "Automatisch: %s heißt Gebrechen, %s oder %s heißt Zerstörung, %s heißt Dämonologie."
+        or "Automatic: %s means Affliction, %s or %s means Destruction, %s means Demonology."):format(Name(1316697, "Wrack"),
+        Name(17962, "Conflagrate"), Name(412758, "Incinerate"), Name(1293695, "Demonic Brand")),
     lists = {
         { key = "affliction", label = german and "Gebrechen" or "Affliction", apl = ns.lists.affliction },
         { key = "demoFire", label = german and "Dämonologie, Feuer" or "Demonology, fire", apl = ns.lists.demoFire },

@@ -1,8 +1,15 @@
 # DPS-Pilot
 
-Zeigt in WoW Forever den nächsten Zauber deiner Rotation: als Symbol auf dem Bildschirm und als Rahmen auf der
-Aktionstaste. Ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird. Es braucht
-kein anderes Addon.
+Die Rotationshilfe, die für WoW Forever gemacht ist: DPS-Pilot zeigt den nächsten Zauber, als Symbol auf dem Bildschirm
+und als Rahmen auf der Aktionstaste, für alle neun Klassen.
+
+- **Für Forever gemacht:** Streichertritt, Arkaner Zorn, Zermürben und Forevers andere neue Zauber und Talente sind von
+  Anfang an in den Rotationen.
+- **Echte Daten:** Die Prioritäten stammen aus den Rotationslisten des Simulators WoWSims Forever.
+- **Alle neun Klassen:** Schadensklassen und Tanks, gewählt nach Talenten, Waffen und Gestalt.
+- **Cooldowns nach Lage:** getrennt für Boss, Trash und Questen.
+
+Aufbau: ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird.
 
 Stand 0.1.0: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
 bisher nur der Jäger.

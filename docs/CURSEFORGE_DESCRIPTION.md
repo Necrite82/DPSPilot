@@ -1,6 +1,6 @@
 # DPS-Pilot
 
-**Shows the next spell of your rotation, and lets you decide what happens with your cooldowns: on a boss, on trash, while questing.** For all nine classes in WoW Forever. Needs no other addon.
+**The rotation helper made for WoW Forever.** DPS-Pilot shows your next spell, for all nine classes. Its priorities come from the Forever simulator, so Forever's new spells and talents are part of every rotation. And you decide what happens with your cooldowns: on a boss, on trash, while questing.
 
 Deutsche Beschreibung weiter unten · [Discord](https://discord.gg/DpsBkHtQS) · [GitHub](https://github.com/Necrite82/DPSPilot)
 
@@ -11,9 +11,10 @@ Languages: English, German. Bugs and ideas: our Discord **Pilot Addons** or an [
 ## Features
 
 ### The next spell
-- **An icon on screen** with the spell to cast now, and a turquoise frame on its action button.
-- **From the simulator:** the priorities come from the rotation lists of WoWSims Forever, not from guesswork.
-- **Picked by your talents:** Fury or Arms, cat or bear, melee hunter or ranged. A druid's list changes with the form, also in a fight.
+- **Made for Forever:** Strider Kick, Arcane Wrath, Wrack and Forever's other new spells and talents are in the rotations from the start.
+- **Real data:** the priorities come from the rotation lists of the WoWSims Forever simulator, not from old guides or guesswork.
+- **All nine classes:** damage dealers and tanks. The addon picks the right list by your talents, weapons and form: Fury or Arms, cat or bear, melee hunter or ranged. A druid's list changes with the form, also in a fight.
+- **Easy to follow:** an icon on screen with the spell to cast now, and a turquoise frame on its action button.
 - **Out of mana, rage or energy?** The icon shows the next spell in grey instead of nothing.
 
 ### Cooldowns your way
@@ -64,16 +65,17 @@ Rotations from [WoWSims Forever](https://github.com/wowsims/forever) (MIT), deta
 
 # Deutsch
 
-**Zeigt den nächsten Zauber deiner Rotation, und du bestimmst, was mit deinen Cooldowns passiert: beim Boss, beim Trash, beim Questen.** Für alle neun Klassen in WoW Forever. Braucht kein anderes Addon.
+**Die Rotationshilfe, die für WoW Forever gemacht ist.** DPS-Pilot zeigt dir den nächsten Zauber, für alle neun Klassen. Die Prioritäten stammen aus dem Forever-Simulator, Forevers neue Zauber und Talente gehören also zu jeder Rotation. Und du bestimmst, was mit deinen Cooldowns passiert: beim Boss, beim Trash, beim Questen.
 
 **Version 0.1 ist eine erste Fassung.** Der Jäger wurde im Spiel gespielt. Die anderen acht Klassen spielen die Listen des Simulators ab und sind neu: Sieht ein Vorschlag falsch aus, gibt dir `/dpp report` einen Text, den du uns schicken kannst.
 
 ## Funktionen
 
 ### Der nächste Zauber
-- **Ein Symbol auf dem Bildschirm** mit dem Zauber, der jetzt dran ist, und ein türkiser Rahmen auf seiner Aktionstaste.
-- **Aus dem Simulator:** Die Prioritäten stammen aus den Rotationslisten von WoWSims Forever, nicht aus dem Bauch.
-- **Nach deinen Talenten gewählt:** Furor oder Waffen, Katze oder Bär, Nahkampf-Jäger oder Fernkampf. Beim Druiden wechselt die Liste mit der Gestalt, auch im Kampf.
+- **Für Forever gemacht:** Streichertritt, Arkaner Zorn, Zermürben und Forevers andere neue Zauber und Talente sind von Anfang an in den Rotationen.
+- **Echte Daten:** Die Prioritäten stammen aus den Rotationslisten des Simulators WoWSims Forever, nicht aus alten Guides oder aus dem Bauch.
+- **Alle neun Klassen:** Schadensklassen und Tanks. Das Addon wählt die passende Liste nach deinen Talenten, Waffen und deiner Gestalt: Furor oder Waffen, Katze oder Bär, Nahkampf-Jäger oder Fernkampf. Beim Druiden wechselt die Liste mit der Gestalt, auch im Kampf.
+- **Leicht zu folgen:** ein Symbol auf dem Bildschirm mit dem Zauber, der jetzt dran ist, und ein türkiser Rahmen auf seiner Aktionstaste.
 - **Mana, Wut oder Energie leer?** Das Symbol zeigt den nächsten Zauber grau statt gar nichts.
 
 ### Cooldowns nach deinem Geschmack

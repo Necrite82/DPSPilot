@@ -12,8 +12,9 @@ end
 
 DP.RegisterLists("DRUID", {
     title = german and "Druide" or "Druid",
-    note = german and "Automatisch nach Gestalt: Bär, Katze, sonst Gleichgewicht, wenn du Mondkingestalt oder Insektenschwarm hast."
-        or "Automatic by form: bear, cat, else balance if you have Moonkin Form or Insect Swarm.",
+    note = (german and "Automatisch nach Gestalt: Bär, Katze, sonst Gleichgewicht, wenn du %s oder %s hast."
+        or "Automatic by form: bear, cat, else balance if you have %s or %s."):format(
+        DP.Call(C_Spell and C_Spell.GetSpellName, 24858) or "Moonkin Form", DP.Call(C_Spell and C_Spell.GetSpellName, 24977) or "Insect Swarm"),
     lists = {
         { key = "cat", label = german and "Katze" or "Cat", apl = ns.lists.cat },
         { key = "bear", label = german and "Bär" or "Bear", apl = ns.lists.bear },
