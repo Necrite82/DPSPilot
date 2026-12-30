@@ -2,7 +2,7 @@
 
 **The rotation helper made for WoW Forever.** DPS-Pilot shows your next spell, for all nine classes. Its priorities come from the Forever simulator, so Forever's new spells and talents are part of every rotation. And you decide what happens with your cooldowns: on a boss, on trash, while questing.
 
-Deutsche Beschreibung weiter unten · [Discord](https://discord.gg/DpsBkHtQS) · [GitHub](https://github.com/Necrite82/DPSPilot)
+Deutsche Beschreibung weiter unten · [Discord](https://discord.gg/39QMDEuZAk) · [GitHub](https://github.com/Necrite82/DPSPilot)
 
 Languages: English, German. Bugs and ideas: the [feedback form](https://forms.gle/Y7hq7YbWRnqmLHDs6) (no login needed), our Discord **Pilot Addons** or an [issue on GitHub](https://github.com/Necrite82/DPSPilot/issues).
 
