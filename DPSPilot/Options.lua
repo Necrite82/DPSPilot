@@ -22,10 +22,7 @@ local function After(mode)
     return MODES[1]
 end
 
-local function SpellIcon(key)
-    local id = DP.Spell(key) or DP.spells[key]
-    return id and Call(C_Spell and C_Spell.GetSpellTexture, id) or UNKNOWN
-end
+local SpellIcon = DP.Icon
 
 -- the rotation in use, by the name the player knows it under
 local function RotationName()
@@ -46,6 +43,30 @@ local function Tip(owner, title, ...)
         GameTooltip:Show()
     end)
     owner:HookScript("OnLeave", function() GameTooltip:Hide() end)
+end
+
+-- The game's own tooltip of a spell, beside the instrument where it covers nothing on the screen.
+local function SpellTip(key, ...)
+    local id = DP.Spell(key) or DP.spells[key]
+    local room = (UIParent:GetRight() or 0) - (menu:GetRight() or 0)
+    GameTooltip:SetOwner(menu, "ANCHOR_NONE")
+    GameTooltip:ClearAllPoints()
+    if room >= 330 then
+        GameTooltip:SetPoint("TOPLEFT", menu, "TOPRIGHT", 8, -6)
+    else
+        GameTooltip:SetPoint("TOPRIGHT", menu, "TOPLEFT", -8, -6)
+    end
+    local trinket = DP.trinkets[key]
+    if trinket then
+        if not pcall(GameTooltip.SetInventoryItem, GameTooltip, "player", trinket.slot) then GameTooltip:SetText(trinket.name) end
+    elseif not (id and GameTooltip.SetSpellByID and pcall(GameTooltip.SetSpellByID, GameTooltip, id)) then
+        GameTooltip:SetText(DP.Name(key) or key)
+    end
+    for index = 1, select("#", ...) do
+        local line = select(index, ...)
+        if line then GameTooltip:AddLine(line, .32, .84, 1) end
+    end
+    GameTooltip:Show()
 end
 
 -- rows that come and go with the rotation: made once, reused
@@ -100,6 +121,17 @@ local function Cooldowns(page)
         row.name:SetPoint("LEFT", PAD + 38, 0)
         row.name:SetWidth(Column(1) - PAD - 48)
         row.name:SetWordWrap(false)
+        local spot = CreateFrame("Frame", nil, row)
+        spot:SetPoint("TOPLEFT", PAD, 0)
+        spot:SetPoint("BOTTOMRIGHT", row, "BOTTOMLEFT", Column(1) - 10, 0)
+        spot:EnableMouse(true)
+        -- trinkets are new and nobody here could try them: the row says so, the tooltip asks for a report
+        row.note = UI.Text(row, 11, C.amber, L.experimental, true)
+        row.note:SetPoint("LEFT", PAD + 38, -9)
+        spot:SetScript("OnEnter", function()
+            if DP.trinkets[row.key] then SpellTip(row.key, L.trinketTip, L.trinketTip2) else SpellTip(row.key) end
+        end)
+        spot:SetScript("OnLeave", function() GameTooltip:Hide() end)
         row.cells = {}
         for at, situation in ipairs(SITUATIONS) do
             local cell = CreateFrame("Button", nil, row)
@@ -119,13 +151,12 @@ local function Cooldowns(page)
     none:SetPoint("CENTER", 0, 10)
 
     -- what the three words mean, once, below the table
-    local x = PAD
+    local last
     for _, mode in ipairs(MODES) do
         local word = UI.Text(page, 12, SHADE[mode], WORD[mode], true)
-        word:SetPoint("BOTTOMLEFT", x, 9)
-        local means = UI.Text(page, 12, C.soft, L["means_" .. mode], true)
-        means:SetPoint("LEFT", word, "RIGHT", 6, 0)
-        x = x + word:GetStringWidth() + means:GetStringWidth() + 30
+        if last then word:SetPoint("LEFT", last, "RIGHT", 24, 0) else word:SetPoint("BOTTOMLEFT", PAD, 9) end
+        last = UI.Text(page, 12, C.soft, L["means_" .. mode], true)
+        last:SetPoint("LEFT", word, "RIGHT", 6, 0)
     end
 
     UI.OnSync(function()
@@ -138,13 +169,19 @@ local function Cooldowns(page)
             heads[index].bar:SetShown(on)
         end
         local list = DP.CooldownList()
+        for _, trinket in ipairs(DP.TrinketList()) do list[#list + 1] = trinket.key end
         local rows = Rows(#list)
         none:SetShown(#list == 0)
         for index, key in ipairs(list) do
             local row = rows[index]
+            local trinket = DP.trinkets[key] ~= nil
             row.key = key
+            row.note:SetShown(trinket)
+            row.name:SetPoint("LEFT", PAD + 38, trinket and 7 or 0)
             row.icon:SetTexture(SpellIcon(key))
+            row.icon:SetDesaturated(DP.Off(key))
             row.name:SetText(DP.Name(key) or key)
+            UI.Color(row.name, DP.Off(key) and C.soft or C.text)
             for at, situation in ipairs(SITUATIONS) do
                 local mode = DP.SpellMode(key, situation)
                 row.cells[at].text:SetText(UI.Upper(WORD[mode]))
@@ -197,8 +234,6 @@ local function Preview(page)
     plate.dot:SetPoint("LEFT", 9, 0)
     plate.text = UI.Text(plate, 13, C.text, "", true)
     plate.text:SetPoint("LEFT", 22, 0)
-    plate.mode = UI.Text(plate, 13, C.soft, "", true)
-    plate.mode:SetPoint("LEFT", plate.text, "RIGHT", 7, 0)
 
     -- a piece of an action bar, two of its buttons marked
     local keys, marks = {}, {}
@@ -234,7 +269,7 @@ local function Preview(page)
         local waits = {}
         for _, key in ipairs(list) do waits[key] = true end
         for _, key in ipairs(DP.RotationOrder()) do
-            if not waits[key] and DP.Known(key) then
+            if not waits[key] and DP.Known(key) and not DP.Off(key) then
                 first = key
                 break
             end
@@ -260,13 +295,10 @@ local function Preview(page)
         end
         plate:SetShown(db.label)
         local text, now = DP.SituationText()
-        local word = DP.CooldownWord()
         plate.text:SetText(UI.Upper(text))
-        plate.mode:SetText(word == L.rotation and "" or UI.Upper(word))
         UI.Paint(plate.dot, TONE[now])
         UI.Paint(plate.rim, TONE[now], .55)
-        local wide = plate.mode:GetStringWidth()
-        plate:SetWidth(34 + plate.text:GetStringWidth() + (wide > 0 and wide + 7 or 0))
+        plate:SetWidth(34 + plate.text:GetStringWidth())
         for _, key in ipairs(keys) do
             key.square:SetShown(not round)
             key.round:SetShown(round)
@@ -286,6 +318,7 @@ local function Display(page)
         { L.rowLabel, "label", true }, { L.rowGlow, "glow" }, { L.rowShape, "shape" }, { L.rowMinimap, "minimap" },
     }
     if DP.classModule and DP.classModule.Walk then rows[#rows + 1] = { L.rowCue, "cue", true } end
+    rows[#rows + 1] = { L.rowCollect, "collect" }
     for index, info in ipairs(rows) do
         local key = info[2]
         local row = CreateFrame("Button", nil, page)
@@ -323,6 +356,7 @@ local function Display(page)
             lead:SetPoint("RIGHT", value, "LEFT", -8, -1)
             row:SetScript("OnEnter", function() if not row.blocked then UI.Color(label, C.cyan) end end)
             row:SetScript("OnLeave", function() UI.Color(label, C.text) end)
+            if key == "collect" then Tip(row, L.rowCollect, L.collectTip, L.collectTip2) end
             row:SetScript("OnClick", function()
                 if row.blocked then return end
                 if key == "shape" then
@@ -405,6 +439,8 @@ local function Rotation(page)
         row.mark = UI.Image(row, "ARTWORK", "pointer", C.pink)
         row.mark:SetSize(10, 10)
         row.mark:SetPoint("LEFT", 0, 0)
+        row.plus = UI.Text(row, 17, C.cyan, "+", true)
+        row.plus:SetPoint("LEFT", 0, 1)
         row.text = UI.Text(row, 15, C.cyan, "", true)
         row.text:SetPoint("LEFT", 16, 0)
         row.note = UI.Text(row, 12, C.soft, "", true)
@@ -420,7 +456,13 @@ local function Rotation(page)
         Tip(row.drop, L.remove)
         row:SetScript("OnClick", function()
             local entry = row.entry
-            if entry.own then DP.UseCustom(entry.own) else DP.Set("mode", entry.mode) end
+            if entry.add then
+                DP.ImportWindow()
+            elseif entry.own then
+                DP.UseCustom(entry.own)
+            else
+                DP.Set("mode", entry.mode)
+            end
         end)
         return row
     end)
@@ -450,21 +492,30 @@ local function Rotation(page)
         row.name:SetWordWrap(false)
         row.tag = UI.Text(row, 12, C.amber, "", true)
         row.tag:SetPoint("RIGHT", -4, 0)
-        -- only an imported list lets the player say what counts as a cooldown
-        row:SetScript("OnEnter", function(self)
-            if row.fixed then return end
+        row.over = false
+        row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+        -- left: in or out of the rotation. right: cooldown or not, which only an imported list leaves to the player
+        local function Explain()
+            SpellTip(row.key, DP.Off(row.key) and L.tipOn or L.tipOff, not row.fixed and L.tipMark or nil)
+        end
+        row:SetScript("OnEnter", function()
+            row.over = true
             UI.Color(row.name, C.cyan)
-            GameTooltip:SetOwner(self, "ANCHOR_TOP")
-            GameTooltip:SetText(L.markTip)
-            GameTooltip:Show()
+            Explain()
         end)
         row:SetScript("OnLeave", function()
-            UI.Color(row.name, row.missing and C.soft or C.text)
+            row.over = false
+            UI.Color(row.name, row.dim and C.soft or C.text)
             GameTooltip:Hide()
         end)
-        row:SetScript("OnClick", function()
+        row:SetScript("OnClick", function(_, button)
             local rotation = DP.module
-            if not row.fixed and rotation then DP.MarkCooldown(rotation, row.key, not rotation.cooldowns[row.key]) end
+            if button == "RightButton" then
+                if not row.fixed and rotation then DP.MarkCooldown(rotation, row.key, not rotation.cooldowns[row.key]) end
+            else
+                DP.SetOff(row.key, not DP.Off(row.key))
+            end
+            if row.over then Explain() end
         end)
         return row
     end)
@@ -483,11 +534,14 @@ local function Rotation(page)
         for _, name in ipairs(names) do
             entries[#entries + 1] = { own = name, text = name, on = name == own, note = not DP.Custom(name) and L.broken or nil }
         end
+        -- the last line takes in a rotation of the player's own
+        entries[#entries + 1] = { add = true, text = L.addOwn }
         local rows = Entries(#entries)
         for index, entry in ipairs(entries) do
             local row = rows[index]
             row.entry = entry
-            row.mark:SetShown(entry.on)
+            row.plus:SetShown(entry.add or false)
+            row.mark:SetShown(entry.on or false)
             row.text:SetText(UI.Upper(entry.text))
             UI.Color(row.text, entry.on and C.pink or C.cyan)
             row.note:SetText(entry.note and UI.Upper(entry.note) or "")
@@ -504,14 +558,15 @@ local function Rotation(page)
             local row = spells[index]
             row.key = key
             row.fixed = not rotation.custom
-            row.missing = not DP.Known(key)
+            local missing, off = not DP.Known(key), DP.Off(key)
+            row.dim = missing or off
             row.icon:SetTexture(SpellIcon(key))
-            row.icon:SetDesaturated(row.missing)
+            row.icon:SetDesaturated(row.dim)
             row.name:SetText(DP.Name(key) or key)
-            UI.Color(row.name, row.missing and C.soft or C.text)
+            if not row.over then UI.Color(row.name, row.dim and C.soft or C.text) end
             local waits = rotation.cooldowns and rotation.cooldowns[key]
-            row.tag:SetText(UI.Upper(row.missing and L.notLearned or waits and L.cdTag or ""))
-            UI.Color(row.tag, row.missing and C.soft or C.amber)
+            row.tag:SetText(UI.Upper(off and L.offTag or missing and L.notLearned or waits and L.cdTag or ""))
+            UI.Color(row.tag, off and C.red or missing and C.soft or C.amber)
         end
         view.child:SetHeight(math.max(1, #order * 28))
         view.Update()
@@ -736,6 +791,7 @@ local function Field(screen, width)
     return field
 end
 
+local SIMULATOR = "https://wowsims.com/forever/"
 local importer
 local function Problem(word)
     importer.status:SetText(word and L[word] or "")
@@ -743,17 +799,36 @@ end
 
 local function BuildImporter()
     local screen
-    importer, screen = Device("DPSPilotImport", L.importTitle, 470)
+    importer, screen = Device("DPSPilotImport", L.importTitle, 540)
+    -- where the text comes from: the address of the simulator to copy, and what to do there
+    local from = UI.Text(screen, 13, C.soft, L.importSim, true)
+    from:SetPoint("TOPLEFT", PAD, -18)
+    local site = Field(screen, 300)
+    site:SetPoint("TOPLEFT", 110, -12)
+    importer.site = Entry(site, 12, C.cyan, false)
+    importer.site:SetPoint("TOPLEFT", 8, 0)
+    importer.site:SetPoint("BOTTOMRIGHT", -8, 0)
+    importer.site:SetScript("OnEscapePressed", importer.site.ClearFocus)
+    importer.site:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+    importer.site:SetScript("OnTextChanged", function(self, typed)
+        if typed then
+            self:SetText(SIMULATOR)
+            self:HighlightText()
+        end
+    end)
+    local steps = UI.Text(screen, 12, C.text, L.importSteps)
+    steps:SetPoint("TOPLEFT", PAD, -48)
+    steps:SetSpacing(4)
     local label = UI.Text(screen, 13, C.soft, L.importNameLabel, true)
-    label:SetPoint("TOPLEFT", PAD, -18)
+    label:SetPoint("TOPLEFT", PAD, -116)
     local field = Field(screen, 300)
-    field:SetPoint("LEFT", label, "RIGHT", 12, 0)
+    field:SetPoint("TOPLEFT", 110, -110)
     importer.name = Entry(field, 13, C.cyan, false)
     importer.name:SetPoint("TOPLEFT", 8, 0)
     importer.name:SetPoint("BOTTOMRIGHT", -8, 0)
     importer.name:SetScript("OnEscapePressed", importer.name.ClearFocus)
     local hint = UI.Text(screen, 12, C.soft, L.importHint)
-    hint:SetPoint("TOPLEFT", PAD, -52)
+    hint:SetPoint("TOPLEFT", PAD, -146)
     importer.text = Sheet(screen, hint)
     importer.text:SetScript("OnEscapePressed", importer.text.ClearFocus)
     importer.status = UI.Text(screen, 12, C.amber)
@@ -808,8 +883,20 @@ function DP.ReportWindow()
             box:HighlightText()
         end, true)
         all:SetPoint("BOTTOMRIGHT", -22, 22)
-        UI.Key(reporter, L.importCancel, 130, function() reporter:Hide() end):SetPoint("RIGHT", all, "LEFT", -12, 0)
+        -- after sending the counting starts over, or the same fights would be sent twice
+        reporter.sent = UI.Key(reporter, L.reportSent, 150, function()
+            DP.DataSent()
+            reporter:Hide()
+        end)
+        reporter.sent:SetPoint("RIGHT", all, "LEFT", -12, 0)
+        reporter.all = all
+        reporter.cancel = UI.Key(reporter, L.importCancel, 130, function() reporter:Hide() end)
     end
+    -- nothing counted, nothing to mark as sent: the other key moves up
+    local counted = DP.Collected() > 0
+    reporter.sent:SetShown(counted)
+    reporter.cancel:ClearAllPoints()
+    reporter.cancel:SetPoint("RIGHT", counted and reporter.sent or reporter.all, "LEFT", -12, 0)
     reporter.text:SetText(DP.ReportText())
     reporter.link:SetText(FORM)
     reporter:Show()
@@ -819,6 +906,7 @@ end
 
 function DP.ImportWindow()
     if not importer then BuildImporter() end
+    importer.site:SetText(SIMULATOR)
     importer.name:SetText("")
     importer.text:SetText("")
     Problem(nil)

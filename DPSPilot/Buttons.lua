@@ -31,6 +31,8 @@ local function SpellOn(button)
     if not ok then return end
     kind, action = Read(kind), Read(action)
     if kind == "spell" then return action end
+    -- a trinket on the bar: second value
+    if kind == "item" then return nil, action end
     if kind == "macro" then
         -- newer clients hand out the spell of the macro itself, older ones the number of the macro
         if Read(sub) == "spell" then return action end
@@ -44,8 +46,9 @@ local function Scan()
     for _, bar in ipairs(BARS) do
         for index = 1, bar[2] do
             local button = _G[bar[1] .. index]
-            local id = type(button) == "table" and SpellOn(button)
-            local name = id and Call(C_Spell and C_Spell.GetSpellName, id)
+            local id, item
+            if type(button) == "table" then id, item = SpellOn(button) end
+            local name = id and Call(C_Spell and C_Spell.GetSpellName, id) or item and Call(C_Item and C_Item.GetItemNameByID, item)
             if name then
                 buttons[name] = buttons[name] or {}
                 table.insert(buttons[name], button)

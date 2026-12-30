@@ -30,6 +30,7 @@ function print(t) printed[#printed + 1] = t end
 function strtrim(t) return (t:gsub("^%s+", ""):gsub("%s+$", "")) end
 unpack = table.unpack or unpack
 date = os.date
+time = os.time
 function GetBuildInfo() return "1.60.1", "71619", "Dec 22 2026", 16001 end
 tinsert = table.insert
 SlashCmdList, UIParent, UISpecialFrames, STANDARD_TEXT_FONT = {}, { shown = true }, {}, "font"
@@ -62,7 +63,7 @@ local widget = { __index = function(_, k)
         return function(f)
             while f do
                 if not f.shown then return false end
-                f = f.parent
+                f = rawget(f, "parent")
             end
             return true
         end
@@ -87,6 +88,7 @@ local widget = { __index = function(_, k)
     if k == "IsMouseOver" then return function() return false end end
     if k == "GetEffectiveScale" then return function() return 1 end end
     if k == "SetOwner" then return function(f, owner) f.owner = owner end end
+    if k == "SetSpellByID" then return function(f, id) f.spell = id end end
     if k == "IsOwned" then return function(f, owner) return f.owner == owner end end
     if k == "GetAttribute" then return function(f, name) return f.attributes and f.attributes[name] end end
     if type(k) == "string" and k:find("^Get") then return function() return 20 end end
@@ -100,6 +102,7 @@ function CreateFrame(kind, name, parent)
     return f
 end
 
+CreateFrame("Frame", "UIParent")
 CreateFrame("Frame", "Minimap")
 CreateFrame("GameTooltip", "GameTooltip")
 
@@ -212,6 +215,26 @@ function UnitChannelInfo() return nil end
 function InCombatLockdown() return world.fighting or false end
 function IsInInstance() return world.instance ~= nil, world.instance or "none" end
 IsInGroup = nil
+-- world.trinkets[slot] = { item, spell, name, start, length }; hidden = true keeps the cooldown from the addon
+function GetInventoryItemID(_, slot) local t = world.trinkets and world.trinkets[slot] return t and t.item end
+function GetInventoryItemTexture(_, slot) return "trinket" .. slot end
+function GetInventoryItemCooldown(_, slot)
+    local t = world.trinkets and world.trinkets[slot]
+    if not t then return 0, 0, 1 end
+    if t.hidden then return SECRET, SECRET, 1 end
+    return t.start or 0, t.length or 0, 1
+end
+C_Item = {
+    GetItemSpell = function(item)
+        for _, t in pairs(world.trinkets or {}) do
+            if t.item == item and t.spell then return "Use: " .. t.name, t.spell end
+        end
+    end,
+    GetItemNameByID = function(item)
+        for _, t in pairs(world.trinkets or {}) do if t.item == item then return t.name end end
+    end,
+    GetItemIconByID = function(item) return "icon" .. item end,
+}
 function HasAction(slot) return world.bar[slot] ~= nil end
 function GetActionInfo(slot) local a = world.bar[slot] return a[1], a[2], a[3] end
 function GetMacroSpell(index) return world.macros and world.macros[index] end

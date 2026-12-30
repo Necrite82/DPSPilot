@@ -618,6 +618,7 @@ end
 
 function DP.RemoveCustom(name)
     DP.db.custom[name] = nil
+    DP.db.profiles["custom:" .. name] = nil
     compiled[name] = nil
     if DP.db.mode == "custom:" .. name then DP.db.mode = "auto" end
     DP.Select()

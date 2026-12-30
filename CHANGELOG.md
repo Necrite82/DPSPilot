@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0
+
+- Beim ersten Öffnen der Einstellungen nach einem Spielstart fehlten die Zaubernamen auf der Seite Cooldowns. Die Schriften werden jetzt schon beim Einloggen geladen.
+- Maus über einem Zauber im Fenster: Der Tooltip des Spiels erscheint seitlich neben dem Fenster.
+- Seite Rotation: Ein Linksklick nimmt einen Zauber aus der Rotation und wieder hinein. Beim Einloggen erinnert eine Chatzeile an ausgeschaltete Zauber. Bei importierten Listen legt jetzt der Rechtsklick fest, ob ein Zauber als Cooldown gilt.
+- Import-Fenster: Adresse des Simulators zum Kopieren und drei Schritte, wie man zur eigenen Rotation kommt.
+- Jede Rotation hat eigene Einstellungen: Cooldown-Tabelle und ausgeschaltete Zauber gelten nur für die Rotation, in der sie gesetzt wurden. So lassen sich mehrere importierte Rotationen wie Profile nutzen. Bisherige Einstellungen gehen an die gerade aktive Rotation.
+- Seite Rotation: Der Eintrag „+ Eigene“ öffnet das Import-Fenster.
+- Experimentell: Schmuckstücke mit Benutzen-Effekt erscheinen als eigene Zeile auf der Seite Cooldowns. Sie sind aus, bis du sie für eine Lage anschaltest. Wir konnten das nicht selbst im Spiel testen: Bitte schick nach ein paar Kämpfen `/dpp report`.
+- Die Plakette unter dem Symbol zeigt nur noch die Lage (Boss, Trash, Solo), nicht mehr die Cooldown-Art.
+- Kämpfe mitzählen: Je Kampf und Rotation wird gezählt, was vorgeschlagen und was gewirkt wurde. `/dpp report` zeigt das als eine gepackte Zeile für das Rückmelde-Formular; nach etwa 40 Kämpfen erinnert eine Chatzeile daran. Keine Namen, nichts verlässt das Spiel von selbst, abschaltbar auf der Seite Anzeige.
+
 ## 0.2.1
 
 - Die Schriftdateien im Paket von 0.2.0 waren beschädigt: Zaubernamen erschienen als Kästchen, Beschriftungen in der Standardschrift des Spiels. Jetzt kommen sie unverändert ins Paket.

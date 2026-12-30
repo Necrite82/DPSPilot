@@ -79,6 +79,36 @@ function DP.Ready(key)
     return value
 end
 
+-- Every rotation keeps settings of its own: where each cooldown goes, and which spells are switched off. So two
+-- imported rotations, or melee and ranged, can be set up differently and switched between.
+function DP.RotationId()
+    local own = DP.CustomName()
+    return own and "custom:" .. own or (DP.class or "") .. ":" .. DP.Mode()
+end
+
+function DP.Profile()
+    local id = DP.RotationId()
+    local profile = DP.db.profiles[id]
+    if not profile then
+        profile = { cds = {}, off = {} }
+        DP.db.profiles[id] = profile
+    end
+    return profile
+end
+
+-- A spell the player took out of the rotation for now: its rows are passed over until it is switched on again.
+function DP.Off(key, profile)
+    local id = DP.spells[key]
+    return id ~= nil and (profile or DP.Profile()).off[id] == true
+end
+
+function DP.SetOff(key, off)
+    local id = DP.spells[key]
+    if not id then return end
+    DP.Profile().off[id] = off or nil
+    DP.SyncMenus()
+end
+
 -- The cooldowns of the rotation in use that the character knows: its own first, then racials and the like.
 function DP.CooldownList()
     local module, list, seen = DP.module, {}, {}
@@ -134,11 +164,11 @@ function DP.Decide()
     for key in pairs(module.spells) do DP.Cooldown(key) end
     local mode = DP.Mode()
     local state = module.Look(mode)
-    local now = DP.Situation()
+    local now, profile = DP.Situation(), DP.Profile()
     local main, hints, hinted, wish = nil, {}, {}, nil
     -- a cooldown goes where its setting for the situation says: into the rotation, beside it, or nowhere
     local function Take(key)
-        local where = DP.SpellMode(key, now)
+        local where = DP.SpellMode(key, now, profile)
         if where == "rotation" then
             main = main or key
         elseif where == "hint" and not hinted[key] then
@@ -147,11 +177,20 @@ function DP.Decide()
         end
     end
     local function Open(key)
-        local where = DP.SpellMode(key, now)
+        local where = DP.SpellMode(key, now, profile)
         return where == "hint" or (where == "rotation" and not main)
     end
     -- a started chain of spells goes on before anything else
     main = module.Urgent and module.Urgent() or nil
+    -- trinkets the player switched on: once the fight runs, with the cooldowns
+    for _, trinket in ipairs(DP.TrinketList()) do
+        if DP.FightTime() >= 3 and Open(trinket.key) and DP.TrinketReady(trinket) then
+            Take(trinket.key)
+            DP.TrinketSaid(trinket)
+        else
+            DP.TrinketUnsaid(trinket)
+        end
+    end
     for _, row in ipairs(module.List(state, mode)) do
         local key = row[1]
         if not key then
@@ -160,11 +199,13 @@ function DP.Decide()
         elseif key == "@cooldowns" then
             local met
             for _, other in ipairs(module.others or {}) do
-                if Open(other) then
+                if not DP.Off(other, profile) and Open(other) then
                     if met == nil then met = not row[2] or row[2](state) or false end
                     if met and DP.Ready(other) then Take(other) end
                 end
             end
+        elseif DP.Off(key, profile) then
+            -- taken out by the player
         elseif module.cooldowns and (module.cooldowns[key] or Chained(module, row)) then
             if Open(key) and Fits(row, state) then Take(key) end
         elseif not main then

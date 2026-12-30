@@ -27,6 +27,7 @@ end
 DP.seen = {}
 
 DP.spells = {}
+DP.trinkets = {}
 local known, names, cooling = {}, {}, {}
 local talents, lastForm
 local forms = {}
@@ -36,6 +37,8 @@ function DP.ForgetSpells()
 end
 
 function DP.Name(key)
+    local trinket = DP.trinkets[key]
+    if trinket then return trinket.name end
     local name = names[key]
     if name == nil then
         name = Call(C_Spell and C_Spell.GetSpellName, DP.spells[key]) or false
@@ -54,6 +57,14 @@ function DP.Spell(key)
         known[key] = id
     end
     return id or nil
+end
+
+-- the picture of a spell, or of a trinket
+function DP.Icon(key)
+    local trinket = DP.trinkets[key]
+    if trinket then return trinket.icon or 134400 end
+    local id = DP.Spell(key) or DP.spells[key]
+    return id and Call(C_Spell and C_Spell.GetSpellTexture, id) or 134400
 end
 
 function DP.Known(key)

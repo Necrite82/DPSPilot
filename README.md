@@ -11,7 +11,7 @@ und als Rahmen auf der Aktionstaste, für alle neun Klassen.
 
 Aufbau: ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird.
 
-Stand 0.2.1: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
+Stand 0.3.0: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
 bisher nur der Jäger.
 
 ## Cooldowns je nach Lage
@@ -65,11 +65,24 @@ Wildtiers, Kochendes Blut, Berserker.
 Für abweichende Skillungen, für Klassen ohne eigenes Modul oder für eine Rotation, die du im Simulator selbst gebaut
 hast:
 
-1. In [WoWSims Forever](https://github.com/wowsims/forever) Talente und Rotation einstellen, dann Export → JSON und den
-   Text kopieren. Die Dateien `*.apl.json` und `*.build.json` aus dem Simulator gehen genauso.
+1. Den Simulator [WoWSims Forever](https://wowsims.com/forever/) im Browser öffnen, die Klasse wählen, Talente und
+   Rotation einstellen, dann Export → JSON und den Text kopieren. Die Adresse steht auch im Import-Fenster zum
+   Kopieren. Die Dateien `*.apl.json` und `*.build.json` aus dem Simulator gehen genauso.
 2. Im Spiel `/dpp import`, einen Namen vergeben, den Text einfügen, „Übernehmen“.
-3. Unter „Eigene Rotationen“ steht, wie viele Zeilen übernommen wurden und was ausgelassen oder angenommen wurde. Dort
-   legst du auch fest, welche Zauber als Cooldown gelten; vorbelegt ist alles mit einer Abklingzeit ab einer Minute.
+3. Auf der Seite „Rotation“ steht, wie viele Zeilen übernommen wurden und was ausgelassen oder angenommen wurde. Ein
+   Rechtsklick auf einen Zauber legt dort fest, ob er als Cooldown gilt; vorbelegt ist alles mit einer Abklingzeit ab
+   einer Minute.
+
+Jede Rotation hat ihre eigenen Einstellungen, importierte wie die der Klassenmodule: die Cooldown-Tabelle und die
+ausgeschalteten Zauber. Zwischen den Rotationen wechselst du auf der Seite „Rotation“ mit einem Klick; „+ Eigene“
+öffnet dort das Import-Fenster.
+
+**Schmuckstücke (experimentell):** Ein angelegtes Schmuckstück mit Benutzen-Effekt bekommt auf der Seite „Cooldowns“
+eine eigene Zeile. Es ist in allen Lagen aus, bis du es anschaltest. Im Kampf verbirgt das Spiel seine Abklingzeit,
+dann läuft eine eigene Uhr ab der Benutzung. Im Spiel getestet ist das nicht: `/dpp report` enthält dazu eigene Zeilen.
+
+Einen Zauber, den du gerade nicht in der Rotation haben willst, nimmst du auf der Seite „Rotation“ mit einem Linksklick
+heraus und mit einem weiteren wieder hinein. Das geht bei jeder Rotation, auch bei denen der Klassenmodule.
 
 Das funktioniert für jede Klasse, auch ohne Klassenmodul. Übernommen werden Zauber, Bedingungen, Gruppen und Ketten.
 Nicht übernommen werden Gegenstände, Tränke, Schmuckstücke, Laufwege und Zielwechsel. Was das Spiel im Kampf verbirgt,
@@ -93,7 +106,13 @@ Diese acht Klassen sind nur simuliert, niemand hat sie bisher im Spiel gespielt.
 
 ## Rückmeldung
 
-`/dpp test`, einmal kämpfen, dann `/dpp report`: Das Fenster zeigt einen Bericht zum Kopieren mit Klasse, Talenten, den
+DPS-Pilot zählt bei jedem Kampf ab sechs Sekunden mit, was vorgeschlagen und was gewirkt wurde, getrennt je Rotation.
+Gespeichert werden nur Zähler und Zaubernummern, keine Namen von Charakter, Realm oder Ziel, und von selbst verlässt
+nichts das Spiel. `/dpp report` zeigt die Zählung als eine gepackte Zeile; wer sie ins Rückmelde-Formular kopiert,
+hilft, die Listen der Klassen zu verbessern, die wir nicht selbst spielen können. „Abgeschickt“ beginnt die Zählung
+neu. Abschalten: Seite „Anzeige“, „Kämpfe mitzählen“. Ausgewertet wird mit `tools/read_reports.py`.
+
+Für einen einzelnen Kampf im Detail: `/dpp test`, einmal kämpfen, dann `/dpp report`: Das Fenster zeigt einen Bericht zum Kopieren mit Klasse, Talenten, den
 vorgeschlagenen und den gewirkten Zaubern. Er enthält keine Namen. Der Text gehört ins
 [Rückmelde-Formular](https://forms.gle/Y7hq7YbWRnqmLHDs6), das ohne Anmeldung auskommt; die Adresse steht im Fenster zum Kopieren.
 

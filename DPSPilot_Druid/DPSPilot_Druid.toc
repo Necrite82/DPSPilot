@@ -3,7 +3,7 @@
 ## Title-deDE: DPS-Pilot: Druide
 ## Notes: Druid rotations for DPS-Pilot.
 ## Notes-deDE: Druide-Rotationen für DPS-Pilot.
-## Version: 0.2.1
+## Version: 0.3.0
 ## Author: Necrite82
 ## Dependencies: DPSPilot
 ## LoadOnDemand: 1

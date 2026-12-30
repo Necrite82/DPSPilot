@@ -2,7 +2,7 @@
 ## Title: DPS-Pilot
 ## Notes: Shows the next spell of your rotation. Cooldowns by situation: boss, trash, solo.
 ## Notes-deDE: Zeigt den nächsten Zauber deiner Rotation. Cooldowns je nach Lage: Boss, Trash, Solo.
-## Version: 0.2.1
+## Version: 0.3.0
 ## Author: Necrite82
 ## IconTexture: Interface\AddOns\DPSPilot\Media\icon
 ## SavedVariablesPerCharacter: DPSPilotDB
@@ -15,6 +15,8 @@ Situation.lua
 Engine.lua
 Json.lua
 Custom.lua
+Collect.lua
+Trinkets.lua
 Buttons.lua
 Display.lua
 Widgets.lua

@@ -27,9 +27,24 @@ function UI.OnSync(fn)
     syncs[#syncs + 1] = fn
 end
 
--- Lua only knows the upper case of plain letters
+-- The game reads a font file when a text first asks for it, and a text written in that same moment stays empty and
+-- measures wrong. So both files are asked for at login, in every size in use, by a line nobody sees.
+local warm = CreateFrame("Frame", nil, UIParent)
+warm:SetSize(1, 1)
+warm:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMLEFT", -200, 0)
+for file, sizes in pairs({ [HEAD] = { 11, 12, 13, 14, 15, 18, 19, 22 }, [BODY] = { 11, 12, 13, 14 } }) do
+    for _, size in ipairs(sizes) do
+        local line = warm:CreateFontString(nil, "OVERLAY")
+        if line:SetFont(file, size, "") then
+            line:SetPoint("CENTER")
+            line:SetText("DPS-Pilot")
+        end
+    end
+end
+
+-- Only plain letters go through Lua's own upper case: what it does to the bytes of an umlaut depends on the machine
 function UI.Upper(text)
-    return (tostring(text):upper():gsub("ä", "Ä"):gsub("ö", "Ö"):gsub("ü", "Ü"))
+    return (tostring(text):gsub("[a-z]+", string.upper):gsub("ä", "Ä"):gsub("ö", "Ö"):gsub("ü", "Ü"))
 end
 
 -- A filled box with round corners: four quarter circles and three bars, tied

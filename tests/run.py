@@ -38,10 +38,35 @@ def run(locale, player="HUNTER", others=None):
     g.ROOT, g.TESTS = here.parent.as_posix(), here.as_posix()
     lua.execute((here / "run.lua").read_text(encoding="utf8"))
     print("PASS", locale, player, others or "", g.RESULT)
+    return g.DATA
+
+
+def reports(line):
+    """What the game hands out must come apart again here, plain and packed in each of the three wrappers."""
+    import base64
+    import json
+    import zlib
+    sys.path.insert(0, str(here.parent / "tools"))
+    import read_reports
+    plain = list(read_reports.found("some answer\n" + line + "\nmore text"))
+    assert len(plain) == 1 and plain[0]["class"] == "HUNTER" and plain[0]["fights"] == 2, plain
+    text = json.dumps(plain[0]).encode()
+    for wrapper in (15, -15, 31):
+        packer = zlib.compressobj(9, zlib.DEFLATED, wrapper)
+        packed = "DPSP1:" + base64.b64encode(packer.compress(text) + packer.flush()).decode()
+        assert list(read_reports.found("x " + packed + " y")) == plain, wrapper
+    later = dict(plain[0], till=plain[0]["till"] + 60)
+    assert read_reports.newest(plain + [later]) == [later], "the same fights sent twice count once"
+    groups = read_reports.gather(plain)
+    group = groups["HUNTER", "HUNTER:turret"]
+    assert group["fights"] == 2 and group["swaps"]["3044>19434"] == 1 and group["names"]["3044"] == "Arcane Shot", group
+    read_reports.show(groups)
+    print("PASS reports")
 
 
 for locale in ("enUS", "deDE"):
-    run(locale)
+    line = run(locale)
+reports(line)
 run("enUS", "DEATHKNIGHT")
 run("deDE", others="MaxDps WeavePilot")
 imports()

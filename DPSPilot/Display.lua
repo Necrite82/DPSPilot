@@ -172,8 +172,6 @@ local function Create()
     label.dot:SetPoint("LEFT", 9, 0)
     label.text = UI.Text(label, 13, UI.C.text, "", true)
     label.text:SetPoint("LEFT", 22, 0)
-    label.mode = UI.Text(label, 13, UI.C.soft, "", true)
-    label.mode:SetPoint("LEFT", label.text, "RIGHT", 7, 0)
     label:SetScript("OnClick", function(self, button)
         GameTooltip:Hide()
         if button == "RightButton" then DP.Options() else TogglePicker(self) end
@@ -201,10 +199,7 @@ function DP.PlaceIcon()
     frame:EnableMouse(not DP.db.lock)
 end
 
-local function Texture(key)
-    local id = DP.Spell(key) or DP.spells[key]
-    return id and Call(C_Spell and C_Spell.GetSpellTexture, id) or 134400
-end
+local Texture = DP.Icon
 
 local function ShowCue(module, cue)
     local word = cue and DP.db.cue and module.words and module.words[cue]
@@ -222,16 +217,10 @@ local function ShowLabel()
     label:SetShown(DP.db.label)
     if not DP.db.label then return end
     local text, now = DP.SituationText()
-    -- cooldowns in the rotation are the plain case and need no word
-    local word = DP.CooldownWord()
-    local plain = word == L.rotation
     label.text:SetText(DP.UI.Upper(text))
-    label.mode:SetText(plain and "" or DP.UI.Upper(word))
     label.dot:SetVertexColor(TINT[now][1], TINT[now][2], TINT[now][3], 1)
     label.rim:SetVertexColor(TINT[now][1], TINT[now][2], TINT[now][3], .55)
-    local width = 22 + label.text:GetStringWidth() + 12
-    if not plain then width = width + 7 + label.mode:GetStringWidth() end
-    label:SetWidth(width)
+    label:SetWidth(22 + label.text:GetStringWidth() + 12)
 end
 
 -- wish: nothing can be cast, this spell is next as soon as the power is there. Shown grey.

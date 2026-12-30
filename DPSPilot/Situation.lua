@@ -42,44 +42,52 @@ function DP.Situation()
     return DP.Detect(), false
 end
 
--- what the situation says for all cooldowns that have no choice of their own
-function DP.CooldownMode(situation)
-    return DP.db[SETTING[situation or DP.Situation()]]
+-- what the situation says for all cooldowns of the rotation in use that have no choice of their own
+function DP.CooldownMode(situation, profile)
+    local key = SETTING[situation or DP.Situation()]
+    return (profile or DP.Profile())[key] or DP.db[key]
 end
 
--- One cooldown can go its own way: set for the spell, or else what the situation says for all of them.
-function DP.SpellMode(key, situation)
-    situation = situation or DP.Situation()
-    local own = DP.db.cds[DP.spells and DP.spells[key]]
-    return own and own[situation] or DP.db[SETTING[situation]]
+-- what a setting is kept under: the number of the spell, or the item for a trinket
+local function Id(key)
+    -- looks into the slots again if the equipment changed
+    DP.TrinketList()
+    local trinket = DP.trinkets[key]
+    return trinket and "item:" .. trinket.item or DP.spells and DP.spells[key]
+end
+
+-- One cooldown can go its own way: set for the spell, or else what the situation says for all of them. A trinket
+-- follows nothing: it is only suggested once the player asked for it.
+local function Unset(key, situation, profile)
+    return DP.trinkets[key] and "hidden" or DP.CooldownMode(situation, profile)
+end
+
+function DP.SpellMode(key, situation, profile)
+    situation, profile = situation or DP.Situation(), profile or DP.Profile()
+    local own = profile.cds[Id(key)]
+    return own and own[situation] or Unset(key, situation, profile)
 end
 
 function DP.SetSpellMode(key, situation, mode)
-    local id = DP.spells and DP.spells[key]
+    local id = Id(key)
     if not id then return end
-    local own = DP.db.cds[id] or {}
-    own[situation] = mode ~= DP.db[SETTING[situation]] and mode or nil
-    DP.db.cds[id] = next(own) and own or nil
+    local profile = DP.Profile()
+    local own = profile.cds[id] or {}
+    own[situation] = mode ~= Unset(key, situation, profile) and mode or nil
+    profile.cds[id] = next(own) and own or nil
     DP.SyncMenus()
 end
 
--- the same for every cooldown of a situation
+-- the same for every cooldown of a situation; trinkets keep what was chosen for them
 function DP.SetCooldownMode(situation, mode)
-    for id, own in pairs(DP.db.cds) do
-        own[situation] = nil
-        if not next(own) then DP.db.cds[id] = nil end
+    local profile = DP.Profile()
+    for id, own in pairs(profile.cds) do
+        if type(id) == "number" then
+            own[situation] = nil
+            if not next(own) then profile.cds[id] = nil end
+        end
     end
     DP.Set(SETTING[situation], mode)
-end
-
--- for the plate below the icon: what the cooldowns do right now, in one word
-function DP.CooldownWord()
-    local now = DP.Situation()
-    local all = DP.db[SETTING[now]]
-    for _, own in pairs(DP.db.cds) do
-        if own[now] and own[now] ~= all then return L.mixed end
-    end
-    return L[all]
 end
 
 function DP.SituationText()

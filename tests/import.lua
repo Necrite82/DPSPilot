@@ -179,6 +179,7 @@ DP.Options(3); assert(DPSPilotMenu.shown)
 SlashCmdList.DPSPILOT("import")
 local window = DPSPilotImport
 assert(window.shown)
+assert(window.site.text:find("wowsims.com/forever", 1, true), "the simulator's address is there to copy")
 window.take.scripts.OnClick(window.take); assert(window.shown and window.status.text ~= "", "no name: says so and stays open")
 window.name:SetText("Pasted"); window.text:SetText(FILES.frost)
 window.take.scripts.OnClick(window.take)
@@ -195,10 +196,21 @@ local function Press(text, fits)
 end
 local first = DP.module.order[1]
 local was = DP.module.cooldowns[first]
-Press(first); assert(DP.module.cooldowns[first] == not was, "marked the other way")
-Press(first); assert(DP.module.cooldowns[first] == was)
+local function Click(text, button)
+    for _, f in ipairs(frames) do
+        local owner = f.parent
+        if f.text == text and owner and owner.scripts.OnClick and owner:IsVisible() then return owner.scripts.OnClick(owner, button) end
+    end
+    error("no part reads " .. text)
+end
+Click(first, "RightButton"); assert(DP.module.cooldowns[first] == not was, "right click: marked the other way")
+Click(first, "RightButton"); assert(DP.module.cooldowns[first] == was)
+Click(first, "LeftButton"); assert(DP.Off(first), "left click: out of the rotation")
+Click(first, "LeftButton"); assert(not DP.Off(first))
 -- logging in again finds it
 DP.module = nil; Event("PLAYER_LOGIN"); assert(DP.module and DP.module.name == "Pasted")
-Press("X", function(drop) return rawget(drop.parent, "entry").own == "Pasted" end); assert(DP.db.custom.Pasted == nil and DP.db.mode == "auto" and DP.module == nil, "deleted from the list on the screen")
+assert(DP.db.profiles["custom:Pasted"], "the imported rotation has settings of its own")
+Press("X", function(drop) return rawget(drop.parent, "entry").own == "Pasted" end)
+assert(DP.db.profiles["custom:Pasted"] == nil, "and they go with it"); assert(DP.db.custom.Pasted == nil and DP.db.mode == "auto" and DP.module == nil, "deleted from the list on the screen")
 SlashCmdList.DPSPILOT("test")
 RESULT = count .. " checks"

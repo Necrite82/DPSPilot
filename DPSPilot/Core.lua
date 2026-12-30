@@ -6,7 +6,7 @@ local MODULES = {
     PALADIN = "Paladin", DRUID = "Druid", SHAMAN = "Shaman",
 }
 local DEFAULTS = {
-    enabled = true, icon = true, always = true, lock = true, scale = 1, glow = true, minimap = true, shape = "square", label = true,
+    enabled = true, icon = true, always = true, lock = true, scale = 1, glow = true, minimap = true, shape = "square", label = true, collect = true,
     cdBoss = "rotation", cdTrash = "hidden", cdSolo = "hint", situation = "auto", mode = "auto", cue = true,
 }
 local INTERVAL = .1
@@ -22,8 +22,14 @@ function DP.Say(text, ...)
     if not silent then print("|cff55d6b0DPS-Pilot:|r " .. text) end
 end
 
+-- these belong to the rotation in use, the rest to the character
+local OF_ROTATION = { cdBoss = true, cdTrash = true, cdSolo = true }
+
 function DP.Set(key, value)
-    if value ~= nil then DP.db[key] = value end
+    if value ~= nil then
+        local where = OF_ROTATION[key] and DP.Profile() or DP.db
+        where[key] = value
+    end
     if key == "scale" or key == "lock" then DP.PlaceIcon() end
     if key == "minimap" then DP.UpdateMinimapButton() end
     if key == "shape" then
@@ -58,6 +64,7 @@ local function Refresh()
     Learn()
     local main, hints, cue, state, wish = DP.Decide()
     DP.Show(main, hints, cue, wish)
+    DP.CountLook(main, hints)
     if trace then DP.Record(main, hints, cue, state, wish) end
     -- without nameplates there is no counting of enemies and no memory for a second target
     if main and not toldPlates and DP.InFight() and DP.FightTime() > 3 and DP.CountPlates() == 0 then
@@ -76,6 +83,7 @@ DP.Refresh = Refresh
 
 local function LoadClass()
     local _, class = UnitClass("player")
+    DP.class = class
     local folder = MODULES[class]
     if folder and not DP.modules[class] then
         local load = C_AddOns and C_AddOns.LoadAddOn or LoadAddOn
@@ -90,7 +98,24 @@ local function LoadClass()
         end
     end
     DP.Activate(class)
-    if DP.module then DP.Say(L.loaded, DP.module.title) end
+    -- what was set before rotations had settings of their own goes to the one in use
+    local profile = DP.Profile()
+    for _, part in ipairs({ "cds", "off" }) do
+        for id, value in pairs(DP.db[part] or {}) do
+            if profile[part][id] == nil then profile[part][id] = value end
+        end
+        DP.db[part] = nil
+    end
+    if DP.module then
+        DP.Say(L.loaded, DP.module.title)
+        -- a spell switched off days ago is easy to forget
+        local out = {}
+        for key in pairs(DP.spells) do
+            if DP.Off(key) then out[#out + 1] = DP.Name(key) or key end
+        end
+        table.sort(out)
+        if #out > 0 then DP.Say(L.offNow, table.concat(out, ", ")) end
+    end
 end
 
 local function Answer(value)
@@ -172,6 +197,8 @@ function DP.ReportText()
     local lines = { ("DPS-Pilot %s | %s %s | %s | %s | %s"):format(DP.version or "", tostring(class), tostring(Call(UnitLevel, "player")),
         GetLocale(), tostring(build), DP.module and DP.module.title or "no rotation") }
     lines[#lines + 1] = "talents: " .. DP.TalentList()
+    -- trinkets are experimental: what the client told about them always goes along
+    for _, line in ipairs(DP.TrinketLines()) do lines[#lines + 1] = line end
     local log = DP.db.log
     if log then
         lines[#lines + 1] = "recorded " .. tostring(log.at) .. " with " .. tostring(log.version)
@@ -184,6 +211,8 @@ function DP.ReportText()
         pcall(Test)
         capture, silent = keep, false
     end
+    -- what was counted over all fights since the last sending, as one packed line
+    lines[#lines + 1] = DP.DataText()
     return table.concat(lines, "\n")
 end
 
@@ -259,7 +288,7 @@ local EVENTS = {
     "ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "PLAYER_TARGET_CHANGED",
     "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "SPELLS_CHANGED", "ACTIONBAR_SLOT_CHANGED",
     "UPDATE_BONUS_ACTIONBAR", "ACTIONBAR_PAGE_CHANGED", "UPDATE_SHAPESHIFT_FORM", "PLAYER_ENTERING_WORLD",
-    "UPDATE_MACROS", "ENCOUNTER_START", "ENCOUNTER_END", "PLAYER_SWING", "PLAYER_TOTEM_UPDATE",
+    "UPDATE_MACROS", "ENCOUNTER_START", "ENCOUNTER_END", "PLAYER_SWING", "PLAYER_TOTEM_UPDATE", "PLAYER_EQUIPMENT_CHANGED",
 }
 -- an event this client does not know would raise an error
 for _, event in ipairs(EVENTS) do pcall(frame.RegisterEvent, frame, event) end
@@ -271,9 +300,15 @@ local handlers = {
     UNIT_SPELLCAST_SUCCEEDED = function(_, _, spellID)
         DP.NoteCast(spellID)
         RecordCast(spellID)
+        DP.CountCast(spellID)
+        DP.TrinketCast(spellID)
     end,
-    PLAYER_REGEN_DISABLED = function() DP.FightStarts() end,
+    PLAYER_REGEN_DISABLED = function()
+        DP.FightStarts()
+        DP.CountStarts()
+    end,
     PLAYER_REGEN_ENABLED = function()
+        DP.CountEnds()
         DP.FightEnds()
         RecordEnds()
     end,
@@ -281,6 +316,11 @@ local handlers = {
     NAME_PLATE_UNIT_ADDED = function(unit) DP.PlateShown(unit) end,
     NAME_PLATE_UNIT_REMOVED = function(unit) DP.PlateHidden(unit) end,
     SPELLS_CHANGED = function() DP.ForgetSpells() DP.ButtonsChanged() end,
+    PLAYER_EQUIPMENT_CHANGED = function()
+        DP.TrinketsChanged()
+        DP.ButtonsChanged()
+        DP.SyncMenus()
+    end,
     ENCOUNTER_START = function() DP.NoteEncounter(true) end,
     ENCOUNTER_END = function() DP.NoteEncounter(false) end,
     PLAYER_LOGIN = function()
@@ -304,7 +344,8 @@ frame:SetScript("OnEvent", function(self, event, ...)
         DP.db.lengths = DP.db.lengths or {}
         DP.db.custom = DP.db.custom or {}
         DP.db.marks = DP.db.marks or {}
-        DP.db.cds = DP.db.cds or {}
+        DP.db.profiles = DP.db.profiles or {}
+        DP.class = select(2, UnitClass("player"))
         if type(DP.db.glow) ~= "boolean" then DP.db.glow = DP.db.glow ~= "off" end
         DP.set = DP.db
         local version = C_AddOns and C_AddOns.GetAddOnMetadata and Call(C_AddOns.GetAddOnMetadata, addonName, "Version")

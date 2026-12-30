@@ -14,6 +14,8 @@ local function Said(part)
 end
 
 Event("ADDON_LOADED", "Other"); assert(not DP.db)
+-- saved by the version before rotations had settings of their own: Rapid Fire hidden while alone
+DPSPilotDB = { cds = { [3045] = { solo = "hidden" } } }
 Event("ADDON_LOADED", "DPSPilot"); Event("PLAYER_LOGIN")
 
 if OTHERS then
@@ -37,6 +39,8 @@ if CLASS and CLASS ~= "HUNTER" then
 end
 assert(DP.module and DP.module.title == (LOCALE == "deDE" and "Jäger" or "Hunter"), "hunter module loaded on demand")
 assert(DP.db.cdBoss == "rotation" and DP.db.cdTrash == "hidden" and DP.db.cdSolo == "hint", "suggested defaults")
+assert(DP.db.cds == nil and DP.SpellMode("rapidFire", "solo") == "hidden", "old settings went to the rotation in use")
+DP.SetSpellMode("rapidFire", "solo", "hint")
 
 local count, shownPlates = 0, {}
 local function Plates()
@@ -197,7 +201,6 @@ now = now + 6
 Expect("solo: cooldowns as hints", { ready = burst }, "Arcane Shot", false, "Rapid Fire,Bestial Wrath")
 assert(DPSPilotIcon.hints[1].shown and DPSPilotIcon.hints[2].shown and not DPSPilotIcon.hints[3].shown, "two hint icons")
 assert(DPSPilotIcon.label.text.text == "SOLO", "the plate names the situation")
-assert(DPSPilotIcon.label.mode.text == (english and "AS A HINT" or "ALS HINWEIS"), "and what the cooldowns do")
 Expect("trash: cooldowns hidden", { ready = burst, group = true }, "Arcane Shot", false, "")
 assert(not DPSPilotIcon.hints[1].shown)
 Expect("boss: cooldowns in the rotation", { ready = burst, rank = "worldboss" }, "Rapid Fire", false, "")
@@ -237,13 +240,34 @@ DP.SetSpellMode("rapidFire", "solo", "hidden")
 Expect("rapid fire hidden, the other one a hint", { ready = burst }, "Arcane Shot", false, "Bestial Wrath")
 DP.SetSpellMode("rapidFire", "solo", "rotation")
 Expect("rapid fire in the rotation, the other one a hint", { ready = burst }, "Rapid Fire", false, "Bestial Wrath")
-assert(DPSPilotIcon.label.mode.text == (english and "MIXED" or "GEMISCHT"), "the plate says they differ")
 Expect("on a boss nothing changed", { ready = burst, rank = "worldboss" }, "Rapid Fire", false, "")
 Event("PLAYER_REGEN_ENABLED"); Event("PLAYER_REGEN_DISABLED"); now = now + 6
-DP.SetSpellMode("rapidFire", "solo", "hint"); assert(next(DP.db.cds) == nil, "back to what the situation says: nothing kept")
+DP.SetSpellMode("rapidFire", "solo", "hint"); assert(next(DP.Profile().cds) == nil, "back to what the situation says: nothing kept")
 DP.SetSpellMode("bestialWrath", "solo", "rotation")
-DP.SetCooldownMode("solo", "hint"); assert(next(DP.db.cds) == nil and DP.db.cdSolo == "hint", "one mode for the whole situation")
+DP.SetCooldownMode("solo", "hint")
+assert(next(DP.Profile().cds) == nil and DP.CooldownMode("solo") == "hint", "one mode for the whole situation")
 Expect("all as hints again", { ready = burst }, "Arcane Shot", false, "Rapid Fire,Bestial Wrath")
+
+-- a spell taken out of the rotation for now
+local both = { "Rapid Fire", "Bestial Wrath", "Arcane Shot", "Aimed Shot" }
+Expect("arcane shot before aimed shot", { ready = both }, "Arcane Shot", false, "Rapid Fire,Bestial Wrath")
+DP.SetOff("arcane", true)
+Expect("arcane shot switched off: the next one in the list", { ready = both }, "Aimed Shot", false, "Rapid Fire,Bestial Wrath")
+DP.SetOff("rapidFire", true)
+Expect("a cooldown switched off is no hint either", { ready = both }, "Aimed Shot", false, "Bestial Wrath")
+DP.SetOff("arcane", false); DP.SetOff("rapidFire", false); assert(next(DP.Profile().off) == nil, "switched on again: nothing kept")
+Expect("both back", { ready = burst }, "Arcane Shot", false, "Rapid Fire,Bestial Wrath")
+
+-- every rotation has settings of its own
+DP.SetOff("arcane", true); DP.SetSpellMode("rapidFire", "solo", "hidden"); DP.SetCooldownMode("trash", "rotation")
+local ranged = DP.Profile()
+SlashCmdList.DPSPILOT("mode melee")
+assert(DP.Profile() ~= ranged and not DP.Off("arcane") and DP.SpellMode("rapidFire", "solo") == "hint", "another rotation: untouched")
+assert(DP.CooldownMode("trash") == "hidden", "and its columns as they were")
+SlashCmdList.DPSPILOT("mode auto")
+assert(DP.Profile() == ranged and DP.Off("arcane") and DP.SpellMode("rapidFire", "solo") == "hidden" and DP.CooldownMode("trash") == "rotation",
+    "back in the first one: as it was left")
+DP.SetOff("arcane", false); DP.SetSpellMode("rapidFire", "solo", "hint"); DP.SetCooldownMode("trash", "hidden")
 for _, want in ipairs({ "boss", "trash", "solo", "auto" }) do
     DPSPilot_NextSituation(); assert(DP.db.situation == want, "key cycles to " .. want)
 end
@@ -386,6 +410,94 @@ local kept = DP.db.log; DP.db.log = nil
 assert(DP.ReportText():find("no fight recorded", 1, true) and DP.ReportText():find("situation=", 1, true))
 DP.db.log = kept
 
+-- counting: every fight adds to the numbers of the rotation it was fought with
+DP.db.stats = nil
+SlashCmdList.DPSPILOT("mode turret")
+local function Round(casts)
+    Reset({ ready = { "Arcane Shot" } }); DP.ForgetSpells(); Plates()
+    Event("PLAYER_REGEN_DISABLED"); DP.Refresh()
+    for _, id in ipairs(casts) do Cast(id) end
+    now = now + 20
+    Event("PLAYER_REGEN_ENABLED")
+end
+Round({ 3044, 3044, 19434, 75, 5384 })
+local stats = DP.db.stats
+local set = stats and stats.sets["HUNTER:turret"]
+assert(set and stats.fights == 1 and set.fights == 1 and set.seconds == 20 and set.solo == 1, "one fight counted for the ranged rotation")
+assert(set.said[3044] == 1 and set.cast[3044] == 2 and set.cast[19434] == 1, "suggested once, cast twice, another one once")
+assert(set.casts == 3 and set.followed == 2 and set.swaps["3044>19434"] == 1, "two as suggested, one instead of it")
+assert(set.others[5384] == 1 and set.others[75] == nil and set.cast[75] == nil, "a spell outside the list is noted, Auto Shot is not")
+Reset({ ready = { "Arcane Shot" } }); Event("PLAYER_REGEN_DISABLED"); DP.Refresh(); Cast(3044); now = now + 3; Event("PLAYER_REGEN_ENABLED")
+assert(stats.fights == 1, "too short to count")
+DP.Set("collect", false); Round({ 3044 }); assert(stats.fights == 1, "switched off: nothing counted")
+DP.Set("collect", true); Round({ 3044 }); assert(stats.fights == 2 and set.cast[3044] == 3)
+local data = DP.DataText()
+assert(data:sub(1, 6) == "DPSP0:" and data:find('"class":"HUNTER"', 1, true) and data:find('"3044>19434":1', 1, true), data)
+assert(not data:find("Player-1", 1, true) and not data:find("Necrite", 1, true), "no names in it")
+assert(DP.ReportText():find(data, 1, true), "the report carries it")
+DATA = data
+-- with the client's own packing the line is short and marked as packed
+C_EncodingUtil = { CompressString = function(text) return "<" .. #text .. ">" end, EncodeBase64 = function(text) return "b64" .. text end }
+assert(DP.DataText():match("^DPSP1:b64<%d+>$"), DP.DataText())
+C_EncodingUtil = { CompressString = function() error("no") end, EncodeBase64 = function(text) return text end }
+assert(DP.DataText():sub(1, 6) == "DPSP0:", "packing failed: plain text instead")
+C_EncodingUtil = nil
+for _ = 1, 38 do Round({ 3044 }) end
+assert(stats.fights == 40 and Said(english and "40 fights counted" or "40 Kämpfe gezählt"), "asks once enough fights are in")
+SlashCmdList.DPSPILOT("report")
+local sent = DPSPilotReport.sent
+assert(sent.shown, "the key for after sending")
+sent.scripts.OnClick(sent)
+assert(not DPSPilotReport.shown and stats.fights == 0 and next(stats.sets) == nil and DP.DataText() == nil, "sent: counting starts over")
+SlashCmdList.DPSPILOT("report"); assert(not DPSPilotReport.sent.shown, "nothing counted, nothing to mark as sent")
+DPSPilotReport:Hide()
+SlashCmdList.DPSPILOT("mode auto")
+
+-- trinkets with a use effect (experimental): off until asked for, then with the cooldowns
+SlashCmdList.DPSPILOT("mode turret")
+local function Worn(first, second)
+    local first13 = { item = 11832, spell = 14530, name = "Burst of Knowledge", start = 0, length = 0 }
+    for k, v in pairs(first or {}) do first13[k] = v end
+    return { ready = { "Arcane Shot" }, trinkets = { [13] = first13, [14] = second or { item = 5000, name = "Plain Trinket" } } }
+end
+Reset(Worn()); Event("PLAYER_EQUIPMENT_CHANGED")
+assert(#DP.TrinketList() == 1 and DP.TrinketList()[1].key == "trinket13", "only the trinket with a use effect")
+Fight(); now = now + 6
+Expect("a trinket is off until asked for", Worn(), "Arcane Shot", false, "")
+DP.SetSpellMode("trinket13", "solo", "hint")
+assert(DP.Profile().cds["item:11832"].solo == "hint", "kept under the item, for this rotation")
+Expect("switched on as a hint", Worn(), "Arcane Shot", false, "Burst of Knowledge")
+world.bar[3] = { "item", 11832 }; local onBar = CreateFrame("CheckButton", "ActionButton3"); onBar.action = 3
+Event("ACTIONBAR_SLOT_CHANGED", 3); DP.Refresh(); assert(Lit(onBar) == 1, "its button on the bar lights up")
+DP.SetSpellMode("trinket13", "solo", "rotation")
+Expect("in the rotation: it comes first", Worn(), "Burst of Knowledge", false, "")
+DP.SetCooldownMode("solo", "hint"); assert(DP.SpellMode("trinket13", "solo") == "rotation", "the column leaves the trinket alone")
+Expect("the game shows its cooldown: not ready", Worn({ start = now - 10, length = 120 }), "Arcane Shot", false, "")
+assert(DP.db.lengths["item:11832"] == 120, "length learned")
+Expect("hidden and never used: ready", Worn({ hidden = true }), "Burst of Knowledge", false, "")
+Cast(14530)
+Expect("used: our own clock", Worn({ hidden = true }), "Arcane Shot", false, "")
+now = now + 119
+Expect("still cooling", Worn({ hidden = true }), "Arcane Shot", false, "")
+now = now + 2
+Expect("ready again after its length", Worn({ hidden = true }), "Burst of Knowledge", false, "")
+-- two of them: using one locks the other for a while
+local second = { item = 21670, spell = 26480, name = "Badge of the Swarmguard", start = 0, length = 0 }
+Reset(Worn({ hidden = true }, second)); Event("PLAYER_EQUIPMENT_CHANGED")
+DP.SetSpellMode("trinket13", "solo", "hidden"); DP.SetSpellMode("trinket14", "solo", "hint")
+Expect("the second one as a hint", Worn({ hidden = true }, second), "Arcane Shot", false, "Badge of the Swarmguard")
+Cast(14530)
+Expect("the first was just used: the second waits", Worn({ hidden = true }, second), "Arcane Shot", false, "")
+now = now + 21
+Expect("lock over", Worn({ hidden = true }, second), "Arcane Shot", false, "Badge of the Swarmguard")
+local notes = DP.db.stats.trinkets[11832]
+assert(notes and notes.uses == 2 and notes.read == "hidden" and notes.length == 120 and notes.said >= 2, "what happened is noted for the report")
+assert(DP.ReportText():find("trinket slot=13 item=11832 spell=14530 cooldown=hidden length=120", 1, true), "and the report names it")
+DP.SetSpellMode("trinket14", "solo", "hidden"); assert(DP.Profile().cds["item:21670"] == nil, "switched off again: nothing kept")
+Reset(); Event("PLAYER_EQUIPMENT_CHANGED"); assert(#DP.TrinketList() == 0)
+world.bar[3] = nil; Event("ACTIONBAR_SLOT_CHANGED", 3)
+SlashCmdList.DPSPILOT("mode auto")
+
 -- round markers for round buttons, and the plate can go
 Expect("round: same suggestion", { dual = true, ready = { "Arcane Shot" } }, "Arcane Shot", false, "")
 assert(Lit(other) == 1 and not DPSPilotIcon.main.round, "square at first")
@@ -433,7 +545,7 @@ local Cell = Has("box")
 Press("ROTATION", Cell); assert(DP.SpellMode("rapidFire", "boss") == "hint", "a cell: this cooldown, this situation")
 assert(DP.SpellMode("bestialWrath", "boss") == "rotation", "the others stay")
 Press("BOSS", Has("band"))
-assert(DP.db.cdBoss == "hint" and next(DP.db.cds) == nil, "the head of a column: all of them")
+assert(DP.CooldownMode("boss") == "hint" and next(DP.Profile().cds) == nil, "the head of a column: all of them")
 DP.SetCooldownMode("boss", "rotation")
 local function Word(owner) return rawget(owner, "band") == nil and rawget(owner, "box") == nil end
 Press("TRASH", Word); assert(DP.db.situation == "trash", "a word at the knob")
@@ -448,7 +560,16 @@ Press("+"); assert(DP.db.scale == 1, "no size without the icon")
 Press(english and "ICON" or "SYMBOL"); assert(DP.db.icon == true)
 Press("ROTATION", Has("fill"))
 Press(english and "RANGED" or "FERNKAMPF"); assert(DP.db.mode == "turret" and DP.Mode() == "turret", "a rotation from the list")
+-- a spell of the list: the game's tooltip beside the window, a click takes it out and brings it back
+local shot = Part(DP.Name("arcane"))
+shot.scripts.OnEnter(shot); assert(GameTooltip.owner == DPSPilotMenu and GameTooltip.spell == DP.spells.arcane, "the spell's own tooltip")
+shot.scripts.OnClick(shot, "LeftButton"); assert(DP.Off("arcane"), "left click: out of the rotation")
+shot.scripts.OnClick(shot, "RightButton"); assert(DP.Off("arcane"), "right click changes nothing in a class rotation")
+shot.scripts.OnClick(shot, "LeftButton"); assert(not DP.Off("arcane"), "and back in")
+shot.scripts.OnLeave(shot)
 Press(english and "AUTOMATIC" or "AUTOMATISCH"); assert(DP.db.mode == "auto")
+Press(english and "YOUR OWN" or "EIGENE"); assert(DPSPilotImport.shown, "the plus: the import window")
+DPSPilotImport:Hide()
 DPSPilot_Options(); assert(not DPSPilotMenu.shown)
 
 RESULT = count .. " situations"

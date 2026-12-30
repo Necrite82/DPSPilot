@@ -57,7 +57,8 @@ Preset: boss in the rotation, trash hidden, solo as a hint. The addon tells a bo
 ## Good to know
 - In a fight the game hides a lot from addons: cooldown times, buffs and debuffs, the health of your target, your mana, rage and energy. DPS-Pilot keeps clocks of its own from what you cast. A spell that misses still counts as cast.
 - Where a list of the simulator asks for something no addon can see (how long the fight still lasts, a buff someone else brings), DPS-Pilot uses a fixed stand-in. So it follows the simulator closely, not exactly.
-- Trinkets and potions are not suggested.
+- **Trinkets with a use effect are experimental:** they show up as a row of their own on the page Cooldowns and stay off until you switch one on. We could not try this in the game ourselves, so a `/dpp report` after a few fights with one helps a lot. Potions are not suggested.
+- **Help the lists get better:** DPS-Pilot counts for every fight what it suggested and what you cast. Numbers of spells only, no names, and nothing leaves the game by itself. `/dpp report` shows the count as one line of text for the feedback form. Switch it off on the page Display if you prefer.
 - The addon never casts anything. It only shows.
 
 ## Data & license
@@ -123,7 +124,8 @@ Voreingestellt: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis. Eine
 ## Gut zu wissen
 - Im Kampf verbirgt das Spiel vieles vor Addons: Abklingzeiten, Buffs und Debuffs, das Leben deines Ziels, dein Mana, deine Wut und Energie. DPS-Pilot führt eigene Uhren ab dem, was du wirkst. Ein verfehlter Zauber zählt trotzdem als gewirkt.
 - Fragt eine Liste des Simulators nach etwas, das kein Addon sehen kann (wie lange der Kampf noch dauert, ein Buff eines anderen), setzt DPS-Pilot einen festen Ersatzwert ein. Es folgt dem Simulator also eng, nicht genau.
-- Schmuckstücke und Tränke werden nicht vorgeschlagen.
+- **Schmuckstücke mit Benutzen-Effekt sind experimentell:** Sie erscheinen als eigene Zeile auf der Seite Cooldowns und bleiben aus, bis du eines anschaltest. Wir konnten das nicht selbst im Spiel testen, ein `/dpp report` nach ein paar Kämpfen damit hilft uns sehr. Tränke werden nicht vorgeschlagen.
+- **Hilf, die Listen besser zu machen:** DPS-Pilot zählt bei jedem Kampf mit, was es vorgeschlagen und was du gewirkt hast. Nur Zaubernummern, keine Namen, und von selbst verlässt nichts das Spiel. `/dpp report` zeigt die Zählung als eine Textzeile fürs Rückmelde-Formular. Abschalten kannst du es auf der Seite Anzeige.
 - Das Addon wirkt nie selbst etwas. Es zeigt nur an.
 
 ## Daten & Lizenz
