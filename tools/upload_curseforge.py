@@ -44,10 +44,10 @@ def main():
         "gameVersions": [FOREVER_GAME_VERSION],
         "changelog": notes.read_text(encoding="utf-8"),
         "changelogType": "markdown",
-        "relations": {"projects": [
-            {"slug": slug, "type": "optionalDependency"} for slug in OPTIONAL_ADDONS
-        ]},
     }
+    # CurseForge refuses an empty list of related projects
+    if OPTIONAL_ADDONS:
+        metadata["relations"] = {"projects": [{"slug": slug, "type": "optionalDependency"} for slug in OPTIONAL_ADDONS]}
     if args.dry_run:
         print(f"Would upload {archive.name} to project {project} for WoW Forever ({FOREVER_GAME_VERSION}).")
         return
