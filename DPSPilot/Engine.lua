@@ -9,16 +9,82 @@ function DP.RegisterClass(class, module)
     DP.modules[class] = module
 end
 
+-- The simulator's lists are written for the level cap: on the way up most of their spells are missing, and what is
+-- left often waits for one of them. So a class brings a short list of its own for leveling, written as rows:
+--   { spell }                    whenever it can be cast
+--   { spell, dot = true }        while our DoT of that name is not on the target
+--   { spell, buff = true }       while the buff of that name is not on us
+--   { spell, combo = 4 }         from that many combo points
+--   { spell, with = { a, b } }   while one of these buffs is on us; "ends" says the cast uses them up
+--   { spell, lacking = other }   while the other spell is not learned
+local function Spell(id) return { spellId = { spellId = id } } end
+
+local function LevelingList(rows)
+    local list = { { action = { autocastOtherCooldowns = {} } } }
+    for _, row in ipairs(rows) do
+        local action, tests = {}, {}
+        if row.dot then
+            action.multidot = Spell(row[1])
+        else
+            action.castSpell = Spell(row[1])
+        end
+        if row.buff then tests[#tests + 1] = { auraIsInactive = { auraId = { spellId = row[1] } } } end
+        if row.combo then
+            tests[#tests + 1] = { cmp = { op = "OpGe", lhs = { currentComboPoints = {} }, rhs = { const = { val = tostring(row.combo) } } } }
+        end
+        if row.lacking then tests[#tests + 1] = { ["not"] = { val = { spellIsKnown = Spell(row.lacking) } } } end
+        if row.with then
+            local any = {}
+            for _, id in ipairs(row.with) do any[#any + 1] = { auraIsActive = { auraId = { spellId = id } } } end
+            tests[#tests + 1] = { ["or"] = { vals = any } }
+        end
+        if #tests == 1 then
+            action.condition = tests[1]
+        elseif #tests > 1 then
+            action.condition = { ["and"] = { vals = tests } }
+        end
+        list[#list + 1] = { action = action }
+    end
+    return { priorityList = list }
+end
+
+-- a cast that uses up a buff of ours: our clock for the buff stops with it
+local function Ends(rotation, rows)
+    local ends = {}
+    for _, row in ipairs(rows) do
+        local key = row.ends and DP.Call(C_Spell and C_Spell.GetSpellName, row[1])
+        if key then
+            ends[key] = {}
+            for _, id in ipairs(row.with or {}) do
+                local buff = DP.Call(C_Spell and C_Spell.GetSpellName, id)
+                if buff and rotation.auras[buff .. "|player"] then ends[key][#ends[key] + 1] = buff .. "|player" end
+            end
+        end
+    end
+    return ends
+end
+
+-- below the level cap
+function DP.Leveling()
+    local level, cap = DP.Call(UnitLevel, "player"), DP.Call(GetMaxPlayerLevel)
+    cap = type(cap) == "number" and cap > 1 and cap or 60
+    return type(level) == "number" and level > 0 and level < cap
+end
+
 -- A class module made of lists taken from the simulator as they are: one rotation per list, picked by talents.
 function DP.RegisterLists(class, def)
     local module = { title = def.title, note = def.note, modes = { "auto" }, words = {}, spells = {}, lists = true }
     local built = {}
+    if def.leveling then
+        def.lists[#def.lists + 1] = { key = "leveling", label = DP.L.leveling, apl = LevelingList(def.leveling), rows = def.leveling }
+    end
     for _, list in ipairs(def.lists) do
         module.modes[#module.modes + 1] = list.key
         module.words[list.key] = list.label
     end
     module.Mode = function(setting)
-        return module.words[setting] and setting or def.Pick()
+        if module.words[setting] then return setting end
+        return def.leveling and DP.Leveling() and "leveling" or def.Pick()
     end
     module.Rotation = function()
         local key = module.Mode(DP.db.mode)
@@ -32,6 +98,7 @@ function DP.RegisterLists(class, def)
                     if ok then
                         rotation.title = def.title .. ": " .. list.label
                         rotation.Mode = function() return key end
+                        if list.rows then rotation.ends = Ends(rotation, list.rows) end
                         built[key] = rotation
                     else
                         DP.Say("%s: %s", list.label, tostring(rotation))

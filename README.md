@@ -11,7 +11,7 @@ und als Rahmen auf der Aktionstaste, für alle neun Klassen.
 
 Aufbau: ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird.
 
-Stand 0.3.0: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
+Stand 0.3.1: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
 bisher nur der Jäger.
 
 ## Cooldowns je nach Lage
@@ -101,6 +101,13 @@ Schwellen wie „ab 60 Energie“ gelten dann als erfüllt, sobald der Zauber be
 
 Der Druide wechselt die Liste mit der Gestalt, der Schamane führt für seine Totems eigene Uhren. Die Listen von
 Paladin, Druide, Priester und Schamane liegen im Simulator als Text vor; `tools/siml.py` liest sie ein.
+
+**Leveln:** Die Listen des Simulators sind für die Höchststufe geschrieben. Unterwegs fehlen die meisten ihrer Zauber,
+und der Rest wartet oft auf einen davon. Unter der Höchststufe spielt „Automatisch“ deshalb eine kurze Level-Rotation
+aus den Grundzaubern der Klasse, von uns geschrieben und nicht aus dem Simulator: beim Hexenmeister etwa Fluch der
+Pein, Verderbnis, Feuerbrand, dann Schattenblitz. Was noch nicht gelernt ist, wird übersprungen. Auf der Seite
+„Rotation“ heißt sie „Leveln“; wer lieber eine Liste des Simulators spielt, wählt sie dort von Hand. Passt ein Zauber
+nicht zu deiner Spielweise, nimmt ihn ein Linksklick heraus.
 
 Diese acht Klassen sind nur simuliert, niemand hat sie bisher im Spiel gespielt.
 

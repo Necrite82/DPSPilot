@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Leveln: Unter der Höchststufe spielt „Automatisch“ bei den acht Klassen mit Simulator-Listen eine eigene kurze Level-Rotation aus den Grundzaubern der Klasse. Bisher kam mit wenigen Zaubern oft gar kein Vorschlag. Was du noch nicht gelernt hast, wird übersprungen; auf der Seite Rotation steht sie als „Leveln“ und lässt sich wie jede andere von Hand wählen. Der Jäger braucht das nicht, seine Listen spielen schon ab Stufe 1.
+
 ## 0.3.0
 
 - Beim ersten Öffnen der Einstellungen nach einem Spielstart fehlten die Zaubernamen auf der Seite Cooldowns. Die Schriften werden jetzt schon beim Einloggen geladen.

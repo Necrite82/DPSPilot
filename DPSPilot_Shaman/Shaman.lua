@@ -15,6 +15,14 @@ DP.RegisterLists("SHAMAN", {
     },
     -- Elemental Mastery, Blood Fury, Berserking. The Mana Tide Totem is for mana.
     cooldowns = { [16166] = true, [20572] = true, [20554] = true, [1325256] = false },
+    -- on the way up
+    leveling = {
+        { 324, buff = true }, -- Lightning Shield
+        { 17364 }, -- Stormstrike
+        { 8050, dot = true }, -- Flame Shock
+        { 8042 }, -- Earth Shock
+        { 403 }, -- Lightning Bolt
+    },
     Pick = function()
         return Has(17364) and "enhancement" or "elemental"
     end,

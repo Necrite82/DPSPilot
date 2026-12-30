@@ -22,6 +22,15 @@ DP.RegisterLists("DRUID", {
     },
     -- Innervate, Barkskin, Frenzied Regeneration, Enrage, Dash and Shifting Power belong to the rotation
     cooldowns = { [29166] = false, [22812] = false, [22842] = false, [5229] = false, [9821] = false, [1322605] = false },
+    -- on the way up, one list for every form: the game only lets through what the form can cast
+    leveling = {
+        { 22568, combo = 5 }, -- Ferocious Bite
+        { 1822, dot = true }, -- Rake
+        { 1082 }, -- Claw
+        { 6807 }, -- Maul
+        { 8921, dot = true }, -- Moonfire
+        { 5176 }, -- Wrath
+    },
     Pick = function()
         if Form(5487) or Form(9634) then return "bear" end
         if Form(768) then return "cat" end

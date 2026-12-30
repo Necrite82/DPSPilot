@@ -117,6 +117,100 @@ elseif CLASS == "PALADIN" then
     Next("then judgement by the list or what follows", { cooling = { [20271] = true } }, 20924)
 end
 
+-- Below the level cap "auto" plays the class's short list for the way up; at the cap the talents pick again.
+SlashCmdList.DPSPILOT("mode auto")
+Reset({ level = 59 })
+assert(class.Mode("auto") == "leveling", CLASS .. ": level 59 plays " .. class.Mode("auto"))
+Reset()
+assert(class.Mode("auto") ~= "leveling", CLASS .. ": the cap plays the talents' list")
+Reset({ level = 2 })
+DP.Select()
+assert(DP.Mode() == "leveling" and DP.RotationId() == CLASS .. ":leveling", "leveling is in use: " .. DP.RotationId())
+assert(class.words.leveling == (LOCALE == "deDE" and "Leveln" or "Leveling"))
+-- a character that knows nothing but these
+local function Young(level, ...)
+    local known, keep = {}, {}
+    for _, id in ipairs({ ... }) do keep[S(id)] = true end
+    for _, key in ipairs(DP.module.order) do
+        if not keep[key] then known[key] = false end
+    end
+    return { level = level, aurasHidden = true, known = known }
+end
+now = now + 500; Event("PLAYER_REGEN_ENABLED"); Event("PLAYER_REGEN_DISABLED")
+if CLASS == "WARLOCK" then
+    local young = Young(2, 348, 686)
+    Next("level 2: Immolate is not on the target", young, 348); Cast(348)
+    Next("then Shadow Bolt", young, 686); Cast(686)
+    Next("and again", young, 686)
+    now = now + 40
+    Next("Immolate ran out", young, 348)
+    young = Young(8, 348, 686, 172, 980)
+    Next("level 8: the curse first", young, 980); Cast(980)
+    Next("then Corruption", young, 172); Cast(172)
+    Next("then Immolate", young, 348)
+elseif CLASS == "PALADIN" then
+    local young = Young(4, 21084, 20271)
+    Next("a seal first", young, 21084); Cast(21084)
+    Next("judge it", young, 20271); Cast(20271)
+    young.cooling = { [20271] = true }
+    Next("the seal is used up: seal again", young, 21084); Cast(21084)
+    Next("judgement cools: nothing to press", young, nil)
+    young.cooling = nil
+    Next("judge again", young, 20271)
+    now = now + 60
+    young = Young(30, 21084, 20271, 20375)
+    Next("with Seal of Command learned it is that one", young, 20375)
+elseif CLASS == "MAGE" then
+    Next("level 1: Fireball", Young(1, 133), 133)
+    Next("level 4: Frostbolt", Young(4, 133, 116), 116)
+    local young = Young(6, 133, 116, 2136)
+    Next("level 6: Fire Blast when ready", young, 2136)
+    young.cooling = { [2136] = true }
+    Next("Fire Blast cools", young, 116)
+elseif CLASS == "WARRIOR" then
+    local young = Young(4, 78, 6673, 772)
+    Next("the shout", young, 6673); Cast(6673)
+    Next("Rend", young, 772); Cast(772)
+    Next("Heroic Strike", young, 78)
+elseif CLASS == "ROGUE" then
+    local young = Young(10, 1752, 2098, 5171)
+    young.combo = 0
+    Next("no points: Sinister Strike", young, 1752)
+    young.combo = 2
+    Next("two points: Slice and Dice", young, 5171); Cast(5171)
+    Next("it runs: Sinister Strike", young, 1752)
+    young.combo = 4
+    Next("four points: Eviscerate", young, 2098)
+elseif CLASS == "PRIEST" then
+    local young = Young(10, 585, 589, 8092)
+    Next("the DoT first", young, 589); Cast(589)
+    Next("Mind Blast", young, 8092)
+    young.cooling = { [8092] = true }
+    Next("Smite while it cools", young, 585)
+elseif CLASS == "SHAMAN" then
+    local young = Young(10, 403, 8042, 8050, 324)
+    Next("the shield", young, 324); Cast(324)
+    Next("Flame Shock", young, 8050); Cast(8050)
+    young.cooling = { [8050] = true, [8042] = true }
+    Next("shocks cool: Lightning Bolt", young, 403)
+elseif CLASS == "DRUID" then
+    -- as a caster the game does not let the cat's and the bear's attacks through
+    local young = Young(10, 5176, 8921, 1082, 1822, 6807)
+    young.usable = { [S(1082)] = false, [S(1822)] = false, [S(6807)] = false }
+    Next("caster: Moonfire", young, 8921); Cast(8921)
+    Next("caster: Wrath", young, 5176)
+    young.usable = { [S(5176)] = false, [S(8921)] = false, [S(6807)] = false }
+    now = now + 40
+    Next("cat: Rake", young, 1822); Cast(1822)
+    Next("cat: Claw", young, 1082)
+    young.usable = { [S(5176)] = false, [S(8921)] = false, [S(1082)] = false, [S(1822)] = false }
+    Next("bear: Maul", young, 6807)
+end
+Event("PLAYER_REGEN_ENABLED")
+Reset()
+DP.Select()
+assert(DP.Mode() ~= "leveling", "back at the cap")
+
 -- what the module names a cooldown is one, whatever its length
 local named = { WARRIOR = { 12328, 2687 }, MAGE = { 12043, 12051 }, WARLOCK = { 18288, 603 }, ROGUE = { 13877, 14183 },
     SHAMAN = { 16166, 1325256 }, PALADIN = { nil, 20216 }, DRUID = { nil, 29166 }, PRIEST = { nil, 14751 } }

@@ -18,6 +18,12 @@ DP.RegisterLists("MAGE", {
     },
     -- Presence of Mind, Arcane Power, Combustion. Evocation, Cold Snap, Ice Barrier and Blink belong to the rotation.
     cooldowns = { [12043] = true, [12042] = true, [11129] = true, [12051] = false, [12472] = false, [11426] = false, [1953] = false },
+    -- on the way up: Fire Blast when it is ready, Frostbolt once learned, Fireball before that
+    leveling = {
+        { 2136 }, -- Fire Blast
+        { 116 }, -- Frostbolt
+        { 133 }, -- Fireball
+    },
     Pick = function()
         if Has(401502) then return "frostfire" end
         if Has(1326079) then return Has(11366) and "arcaneFire" or "arcane" end

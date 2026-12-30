@@ -12,5 +12,12 @@ DP.RegisterLists("PRIEST", {
     lists = { { key = "shadow", label = german and "Schatten" or "Shadow", apl = ns.lists.shadow } },
     -- Inner Focus goes with Mind Flay, Dark Sacrifice is for mana
     cooldowns = { [14751] = false, [1277328] = false },
+    -- on the way up
+    leveling = {
+        { 589, dot = true }, -- Shadow Word: Pain
+        { 8092 }, -- Mind Blast
+        { 15407 }, -- Mind Flay
+        { 585 }, -- Smite
+    },
     Pick = function() return "shadow" end,
 })

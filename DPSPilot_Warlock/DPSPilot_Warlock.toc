@@ -3,7 +3,7 @@
 ## Title-deDE: DPS-Pilot: Hexenmeister
 ## Notes: Warlock rotations for DPS-Pilot.
 ## Notes-deDE: Hexenmeister-Rotationen für DPS-Pilot.
-## Version: 0.3.0
+## Version: 0.3.1
 ## Author: Necrite82
 ## Dependencies: DPSPilot
 ## LoadOnDemand: 1

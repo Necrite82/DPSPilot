@@ -13,5 +13,12 @@ DP.RegisterLists("ROGUE", {
     -- Blade Flurry, Adrenaline Rush, Cold Blood, Preparation, Vanish. Premeditation, Death Mark and Shank belong to the rotation.
     cooldowns = { [13877] = true, [13750] = true, [14177] = true, [14185] = true, [1857] = true, [14183] = false,
         [1325756] = false, [1329283] = false },
+    -- on the way up
+    leveling = {
+        { 5171, buff = true, combo = 2 }, -- Slice and Dice
+        { 2098, combo = 4 }, -- Eviscerate
+        { 14251 }, -- Riposte
+        { 1752 }, -- Sinister Strike
+    },
     Pick = function() return "default" end,
 })

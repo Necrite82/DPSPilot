@@ -23,6 +23,13 @@ DP.RegisterLists("WARLOCK", {
     },
     -- Amplify Curse. Bane of Doom has a long cooldown but is a DoT; Death Coil belongs to the rotation.
     cooldowns = { [18288] = true, [603] = false, [17926] = false },
+    -- on the way up: both DoTs and the curse, then Shadow Bolt
+    leveling = {
+        { 980, dot = true }, -- Curse of Agony
+        { 172, dot = true }, -- Corruption
+        { 348, dot = true }, -- Immolate
+        { 686 }, -- Shadow Bolt
+    },
     Pick = function()
         if Has(1316697) then return "affliction" end
         if Has(17962) or Has(412758) then return "destruction" end
