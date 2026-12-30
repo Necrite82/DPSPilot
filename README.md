@@ -1,8 +1,8 @@
 # DPS-Pilot
 
 Zeigt in WoW Forever den nächsten Zauber deiner Rotation: als Symbol auf dem Bildschirm und als Rahmen auf der
-Aktionstaste. Ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird. MaxDps wird nicht
-gebraucht.
+Aktionstaste. Ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird. Es braucht
+kein anderes Addon.
 
 Stand 0.1.0: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
 bisher nur der Jäger.
@@ -133,11 +133,6 @@ API-Beschreibung (Build 1.60.1); im Spiel bestätigt ist nur, was unten so genan
 
 Für die offenen Klassen heißt das: Listen mit festen Schwellen für Energie, Wut oder Combopunkte (Schurke, Katze,
 Krieger) hängen daran, ob der Client diese Zahlen im Kampf herausgibt. Das zeigt der erste Test im Spiel.
-
-## MaxDps
-
-DPS-Pilot läuft allein. Ist MaxDps beim Einloggen ebenfalls geladen, bietet ein Fenster an, MaxDps für diesen
-Charakter auszuschalten und neu zu laden. In der Addon-Liste lässt es sich jederzeit wieder einschalten.
 
 ## Stand der Prüfung
 

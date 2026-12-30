@@ -52,7 +52,6 @@ Preset: boss in the rotation, trash hidden, solo as a hint. The addon tells a bo
 - In a fight the game hides a lot from addons: cooldown times, buffs and debuffs, the health of your target, your mana, rage and energy. DPS-Pilot keeps clocks of its own from what you cast. A spell that misses still counts as cast.
 - Where a list of the simulator asks for something no addon can see (how long the fight still lasts, a buff someone else brings), DPS-Pilot uses a fixed stand-in. So it follows the simulator closely, not exactly.
 - Trinkets and potions are not suggested.
-- If MaxDps is loaded too, DPS-Pilot offers to switch it off for this character. Two addons lighting the same buttons help nobody.
 - The addon never casts anything. It only shows.
 
 ## Data & license
@@ -113,7 +112,6 @@ Voreingestellt: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis. Eine
 - Im Kampf verbirgt das Spiel vieles vor Addons: Abklingzeiten, Buffs und Debuffs, das Leben deines Ziels, dein Mana, deine Wut und Energie. DPS-Pilot führt eigene Uhren ab dem, was du wirkst. Ein verfehlter Zauber zählt trotzdem als gewirkt.
 - Fragt eine Liste des Simulators nach etwas, das kein Addon sehen kann (wie lange der Kampf noch dauert, ein Buff eines anderen), setzt DPS-Pilot einen festen Ersatzwert ein. Es folgt dem Simulator also eng, nicht genau.
 - Schmuckstücke und Tränke werden nicht vorgeschlagen.
-- Ist MaxDps ebenfalls geladen, bietet DPS-Pilot an, es für diesen Charakter auszuschalten. Zwei Addons, die dieselben Tasten aufleuchten lassen, helfen niemandem.
 - Das Addon wirkt nie selbst etwas. Es zeigt nur an.
 
 ## Daten & Lizenz
