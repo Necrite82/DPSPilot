@@ -11,8 +11,8 @@ und als Rahmen auf der Aktionstaste, für alle neun Klassen.
 
 Aufbau: ein Hauptaddon, dazu ein Modul pro Klasse, das nur für deine Klasse geladen wird.
 
-Stand 0.3.1: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurde
-bisher nur der Jäger.
+Stand 0.3.2: Hauptaddon, Module für alle neun Klassen und der Import eigener Rotationen. Im Spiel gespielt wurden
+bisher der Jäger und, beim Leveln, der Schamane.
 
 ## Cooldowns je nach Lage
 
@@ -103,13 +103,27 @@ Der Druide wechselt die Liste mit der Gestalt, der Schamane führt für seine To
 Paladin, Druide, Priester und Schamane liegen im Simulator als Text vor; `tools/siml.py` liest sie ein.
 
 **Leveln:** Die Listen des Simulators sind für die Höchststufe geschrieben. Unterwegs fehlen die meisten ihrer Zauber,
-und der Rest wartet oft auf einen davon. Unter der Höchststufe spielt „Automatisch“ deshalb eine kurze Level-Rotation
-aus den Grundzaubern der Klasse, von uns geschrieben und nicht aus dem Simulator: beim Hexenmeister etwa Fluch der
-Pein, Verderbnis, Feuerbrand, dann Schattenblitz. Was noch nicht gelernt ist, wird übersprungen. Auf der Seite
-„Rotation“ heißt sie „Leveln“; wer lieber eine Liste des Simulators spielt, wählt sie dort von Hand. Passt ein Zauber
-nicht zu deiner Spielweise, nimmt ihn ein Linksklick heraus.
+und der Rest wartet oft auf einen davon. Unter der Höchststufe spielt „Automatisch“ deshalb eine eigene Level-Rotation
+je Klasse, von uns geschrieben und gegen den Quelltext des Simulators abgeglichen. Auf der Seite „Rotation“ heißt sie
+„Leveln“; wer lieber eine Liste des Simulators spielt, wählt sie dort von Hand. Passt ein Zauber nicht zu deiner
+Spielweise, nimmt ihn ein Linksklick heraus.
 
-Diese acht Klassen sind nur simuliert, niemand hat sie bisher im Spiel gespielt.
+- Sie richtet sich nach deinen Talenten: Der Füllzauber folgt dem Baum mit den meisten Punkten, Talent-Zauber kommen
+  mit ihren Bedingungen dazu. Was noch nicht gelernt ist, wird übersprungen.
+- Zauber, die auf einen Proc warten, kommen nur mit Proc. Sichtbar ist ein Proc für das Addon, wenn er die Zauberzeit
+  verkürzt (Blitzschlag mit voller Waffe des Mahlstroms, Pyroschlag mit seinem Talent) oder das Spiel die Taste aufleuchten
+  lässt. Stapel und Buffs selbst verbirgt das Spiel im Kampf.
+- Wut, Energie und Mana sind im Kampf keine Zahlen. Füllangriffe wie Heldenhafter Stoß oder Finsterer Stoß warten
+  deshalb, solange ein wichtigerer Zauber darüber nur auf Wut oder Energie wartet.
+- Bewusst weggelassen ist, was sich nicht prüfen lässt oder beim Leveln schadet: Angriffe von hinten (Meucheln,
+  Schreddern), Zauber gegen bestimmte Gegnerarten (Exorzismus), Schattenwort: Tod, lange Boss-Cooldowns.
+
+`tests/leveling.lua` spielt jede Klasse mit jeder Kombination gelernter Zauber und Talente durch;
+`python tests/run.py walk <klasse>` zeigt, wie oft jeder Zauber dabei an die Reihe kam. Die Zauberdaten dafür schreibt
+`tools/build_spells.py` aus dem Simulator nach `tests/data/spells.json`.
+
+Von diesen acht Klassen wurde bisher nur der Schamane im Spiel gespielt, und nur seine Level-Rotation. Alles andere ist
+simuliert.
 
 ## Rückmeldung
 
@@ -176,7 +190,8 @@ Krieger) hängen daran, ob der Client diese Zahlen im Kampf herausgibt. Das zeig
 Simuliert (`python tests/run.py`, braucht `lupa`): 107 Kampfsituationen des Jägers in Deutsch und Englisch, darunter die
 drei Cooldown-Einstellungen, die Erkennung der Lage, verborgene Werte und die Tasten. Dazu der Import mit acht Listen
 aus dem Simulator und die acht Klassenmodule mit ihren 24 Listen, jede über 150 bis 200 zufällige Kampflagen ohne
-Fehler. Im Spiel gespielt wurde bisher nur der Jäger.
+Fehler. `tests/leveling.lua` spielt dazu jede Level-Rotation mit jeder Kombination gelernter Zauber und Talente durch.
+Im Spiel gespielt wurden bisher der Jäger und, beim Leveln, der Schamane.
 
 ## Lizenz
 

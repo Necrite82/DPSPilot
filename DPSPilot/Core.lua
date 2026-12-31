@@ -163,6 +163,24 @@ local function Test()
     table.sort(cooling)
     DP.Say("not learned: %s", #missing > 0 and table.concat(missing, ", ") or "-")
     DP.Say("cooling: %s", #cooling > 0 and table.concat(cooling, ", ") or "-")
+    -- what rows for procs, stances and forms lean on: the time a cast takes, the glow on a button, the usable check
+    local times, lit, shut = {}, {}, {}
+    for key in pairs(module.spells) do
+        if DP.Known(key) then
+            local name = DP.Name(key) or key
+            times[#times + 1] = name .. " " .. DP.CastProbe(key)
+            if DP.Lit(key) then lit[#lit + 1] = name end
+            local usable, noPower = DP.Usable(key)
+            if not usable then shut[#shut + 1] = name .. (noPower and " (power)" or "") end
+        end
+    end
+    table.sort(times)
+    table.sort(lit)
+    table.sort(shut)
+    DP.Say("cast times: %s", #times > 0 and table.concat(times, ", ") or "-")
+    DP.Say("lit buttons: %s (can be asked: %s)", #lit > 0 and table.concat(lit, ", ") or "-", Answer(DP.LitProbe()))
+    DP.Say("not usable: %s", #shut > 0 and table.concat(shut, ", ") or "-")
+    DP.Say("talents read: %s", DP.TalentList())
     if module.Test then module.Test() end
 end
 

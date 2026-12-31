@@ -161,7 +161,6 @@ function DP.NoteCast(spellID)
             Put(def.unit or "target", aura, now + Length(def, aura))
         end
     end
-    for _, aura in ipairs(module.ends and module.ends[key] or {}) do Put("player", aura, nil) end
     if module.OnCast then module.OnCast(key, now) end
 end
 

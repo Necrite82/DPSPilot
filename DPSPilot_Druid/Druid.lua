@@ -4,6 +4,8 @@ local DP = DPSPilot
 if not DP then return end
 local german = GetLocale() == "deDE"
 local Has = DP.Talent
+-- Cat Form, Bear Form, Dire Bear Form
+local FORMS = { 768, 5487, 9634 }
 
 local function Form(id)
     local name = DP.Call(C_Spell and C_Spell.GetSpellName, id)
@@ -21,15 +23,30 @@ DP.RegisterLists("DRUID", {
         { key = "balance", label = german and "Gleichgewicht" or "Balance", apl = ns.lists.balance },
     },
     -- Innervate, Barkskin, Frenzied Regeneration, Enrage, Dash and Shifting Power belong to the rotation
-    cooldowns = { [29166] = false, [22812] = false, [22842] = false, [5229] = false, [9821] = false, [1322605] = false },
-    -- on the way up, one list for every form: the game only lets through what the form can cast
+    cooldowns = { [29166] = false, [22812] = false, [22842] = false, [5229] = false, [9821] = false, [1322605] = false,
+        [17116] = true },
+    -- Nature's Swiftness is in no list: the simulator presses it by itself
+    others = { 17116 },
+    -- On the way up, one list for every form. What needs cat or bear the game only lets through there. Spells of
+    -- the caster are held back by hand while in a form: the game would let them through and drop the form.
+    -- Shred is left out: where the cat stands cannot be read.
     leveling = {
-        { 22568, combo = 5 }, -- Ferocious Bite
+        { 1328618, combo = 4 }, -- Ferocious Bite
+        { 1079, combo = 3, dot = true, lacking = 1328618 }, -- Rip, until Ferocious Bite is learned
         { 1822, dot = true }, -- Rake
         { 1082 }, -- Claw
-        { 6807 }, -- Maul
-        { 8921, dot = true }, -- Moonfire
-        { 5176 }, -- Wrath
+        { 770, dot = true, with = FORMS }, -- Faerie Fire, free in cat and bear
+        { 1322605 }, -- Shifting Power: reached only when energy is short
+        { 407995 }, -- Primal Bite
+        { 779, targets = 3 }, -- Swipe
+        { 1328617 }, -- Lacerate
+        { 779, lacking = 1328617 }, -- Swipe
+        { 6807, swing = true }, -- Maul
+        { 5229 }, -- Enrage: reached only when rage is short
+        { 24858, buff = true, without = FORMS }, -- Moonkin Form
+        { 8921, dot = true, without = FORMS }, -- Moonfire
+        { 5570, dot = true, without = FORMS }, -- Insect Swarm
+        { 5176, without = FORMS }, -- Wrath
     },
     Pick = function()
         if Form(5487) or Form(9634) then return "bear" end

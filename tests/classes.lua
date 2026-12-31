@@ -20,7 +20,9 @@ assert(class and class.lists and DP.module and DP.module.custom, CLASS .. ": mod
 -- which list the talents pick
 local picks = {
     WARRIOR = { { {}, "protection" }, { { 23922 }, "fury2h" }, { { 23922 }, "fury", true }, { { 23922, 23881 }, "arms" } },
-    MAGE = { { {}, "frostfire" }, { { 401502 }, "arcaneFire" }, { { 401502, 11366 }, "arcane" }, { { 401502, 1326079 }, "fire" },
+    -- Frostfire: points in fire and frost, none in arcane. Every mage learns the bolt itself.
+    MAGE = { { { 6057, 11237, 28574, 11210, 29441, 11213, 400588, 11247, 11242, 11252, 11255, 18462, 11232, 15058 }, "frostfire" },
+        { {}, "arcaneFire" }, { { 401502 }, "arcaneFire" }, { { 401502, 11366 }, "arcane" }, { { 401502, 1326079 }, "fire" },
         { { 401502, 1326079, 11366 }, "frost" } },
     WARLOCK = { { {}, "affliction" }, { { 1316697 }, "destruction" }, { { 1316697, 17962, 412758 }, "demoShadow" },
         { { 1316697, 17962, 412758, 17793 }, "demoFire" }, { { 1316697, 17962, 412758, 1293695 }, "affliction" } },
@@ -134,9 +136,25 @@ local function Young(level, ...)
     for _, key in ipairs(DP.module.order) do
         if not keep[key] then known[key] = false end
     end
-    return { level = level, aurasHidden = true, known = known }
+    -- every spell takes its time unless a test says a proc shortened it
+    return { level = level, aurasHidden = true, known = known, cast = setmetatable({}, { __index = function() return 9 end }) }
 end
 now = now + 500; Event("PLAYER_REGEN_ENABLED"); Event("PLAYER_REGEN_DISABLED")
+local function Gone(young, ...)
+    for _, list in ipairs({ ... }) do
+        for _, id in ipairs(list) do young.known[S(id)] = false end
+    end
+    return young
+end
+local function Fresh() now = now + 600; Event("PLAYER_REGEN_ENABLED"); Event("PLAYER_REGEN_DISABLED") end
+local function Beside(world_, id)
+    Reset(world_); DP.ForgetSpells()
+    local _, hints = DP.Decide()
+    for _, key in ipairs(hints) do
+        if key == S(id) then return true end
+    end
+    return false
+end
 if CLASS == "WARLOCK" then
     local young = Young(2, 348, 686)
     Next("level 2: Immolate is not on the target", young, 348); Cast(348)
@@ -144,34 +162,111 @@ if CLASS == "WARLOCK" then
     Next("and again", young, 686)
     now = now + 40
     Next("Immolate ran out", young, 348)
+    young.cast = { [686] = 0 }
+    Next("Nightfall made Shadow Bolt instant: that goes first", young, 686)
+    Fresh()
     young = Young(8, 348, 686, 172, 980)
-    Next("level 8: the curse first", young, 980); Cast(980)
-    Next("then Corruption", young, 172); Cast(172)
-    Next("then Immolate", young, 348)
+    Next("level 8: Immolate", young, 348); Cast(348)
+    Next("Corruption", young, 172); Cast(172)
+    Next("Bane of Agony", young, 980); Cast(980)
+    Next("all three run: Shadow Bolt", young, 686)
+    Fresh()
+    young = Young(40, 348, 686, 172, 980, 18265, 1316697, 689)
+    for _, dot in ipairs({ 348, 172, 980, 18265 }) do Next("affliction: DoT " .. dot, young, dot); Cast(dot) end
+    Next("affliction fills with Wrack", young, 1316697)
+    young = Young(30, 348, 686, 172, 980, 689)
+    Next("Drain Life only with Improved Drains", young, 686)
+    young = Young(30, 348, 686, 172, 980, 689, 403511)
+    Next("with them it is the filler", young, 689)
+    Fresh()
+    young = Gone(Young(40, 348, 686, 412758, 1293817, 17877), { 426316 })
+    Next("destruction: Immolate", young, 348); Cast(348)
+    Next("no Conflagrate before Shadow and Flame is full: it would eat Immolate", young, 412758)
+    young = Young(40, 348, 686, 412758, 1293817, 17877, 426316)
+    Next("with all five points Conflagrate comes", young, 1293817)
+    young.cooling = { [1293817] = true }
+    Next("and Shadowburn", young, 17877)
+    Fresh()
+    young = Young(30, 686, 980, 18288)
+    assert(Beside(young, 18288), "Amplify Curse shows ahead of a new Bane of Agony")
+    Cast(980)
+    assert(not Beside(young, 18288), "not while the bane runs")
+    young = Young(20, 686, 1454)
+    young.starved = { [S(686)] = true }
+    Next("no mana for Shadow Bolt: Life Tap", young, 1454)
 elseif CLASS == "PALADIN" then
-    local young = Young(4, 21084, 20271)
+    -- a Judgement leaves the seal standing: seal once, then judge on cooldown and strike in between
+    local young = Young(6, 21084, 20271, 679)
     Next("a seal first", young, 21084); Cast(21084)
     Next("judge it", young, 20271); Cast(20271)
     young.cooling = { [20271] = true }
-    Next("the seal is used up: seal again", young, 21084); Cast(21084)
-    Next("judgement cools: nothing to press", young, nil)
-    young.cooling = nil
-    Next("judge again", young, 20271)
-    now = now + 60
-    young = Young(30, 21084, 20271, 20375)
+    Next("the seal stays: Holy Strike", young, 679); Cast(679)
+    young.cooling = { [20271] = true, [679] = true }
+    Next("both cool: nothing to press", young, nil)
+    now = now + 40
+    Next("the seal ran out", young, 21084)
+    young = Young(30, 21084, 20271, 20375, 679)
     Next("with Seal of Command learned it is that one", young, 20375)
+    young = Young(30, 21084, 20271, 679, 1311649, 20127)
+    Next("who took Redoubt seals with Fury", young, 1311649)
+    young = Young(30, 21084, 20271, 679, 20127)
+    Next("until Fury is trained it is Righteousness", young, 21084); Cast(21084)
+    young = Young(40, 21084, 20271, 679, 1311606, 20216)
+    young.cooling = { [20271] = true }
+    Next("Divine Favor goes ahead of Holy Shock", young, 20216); Cast(20216)
+    young.cooling = { [20271] = true, [20216] = true }
+    Next("then the shock", young, 1311606)
+    young.cooling = { [20271] = true, [1311606] = true }
+    Next("no Divine Favor while Holy Shock cools", young, 679)
 elseif CLASS == "MAGE" then
-    Next("level 1: Fireball", Young(1, 133), 133)
-    Next("level 4: Frostbolt", Young(4, 133, 116), 116)
-    local young = Young(6, 133, 116, 2136)
+    local ARCANE = { 6057, 11237, 28574, 11210, 29441, 11213, 400588, 11247, 11242, 11252, 11255, 18462, 11232, 15058 }
+    local FIRE = { 18459, 11069, 11119, 11100, 11103, 11083, 11108, 11078, 11095, 11094, 400624, 29074, 11115, 11124 }
+    local FROST = { 11189, 11070, 29438, 11207, 11071, 11165, 11175, 11160, 11185, 16757, 11170, 11190, 400647, 11180 }
+    Next("level 1: Fireball", Gone(Young(1, 133), ARCANE, FIRE, FROST), 133)
+    Next("level 4: Frostbolt", Gone(Young(4, 133, 116), ARCANE, FIRE, FROST), 116)
+    local young = Gone(Young(6, 133, 116, 2136), ARCANE, FIRE, FROST)
     Next("level 6: Fire Blast when ready", young, 2136)
     young.cooling = { [2136] = true }
     Next("Fire Blast cools", young, 116)
+    -- the filler follows the tree
+    Next("points in fire: Fireball", Gone(Young(20, 133, 116), ARCANE, FROST), 133)
+    Next("points in frost: Frostbolt", Gone(Young(20, 133, 116), ARCANE, FIRE), 116)
+    Next("points in arcane: Arcane Missiles", Gone(Young(20, 133, 116, 5143), FIRE, FROST), 5143)
+    Next("Arcane Missiles learned, points in frost: Frostbolt", Gone(Young(20, 133, 116, 5143), ARCANE, FIRE), 116)
+    young = Gone(Young(30, 133, 116, 11366), ARCANE, FROST)
+    Next("Pyroblast with its six seconds stays away", young, 133)
+    young.cast = { [11366] = 3 }
+    Next("Heating Up shortened it", young, 11366)
+    young = Gone(Young(30, 116, 1312002), ARCANE, FIRE)
+    Next("Ice Lance waits for its proc", young, 116)
+    young.lit = { [1312002] = true }
+    Next("the button lights: Ice Lance", young, 1312002)
+    young = Gone(Young(30, 116, 12051), ARCANE, FIRE)
+    young.starved = { [S(116)] = true }
+    Next("no mana for Frostbolt: Evocation", young, 12051)
 elseif CLASS == "WARRIOR" then
     local young = Young(4, 78, 6673, 772)
     Next("the shout", young, 6673); Cast(6673)
     Next("Rend", young, 772); Cast(772)
     Next("Heroic Strike", young, 78)
+    young.queued = true
+    Next("it already waits for the swing", young, nil)
+    Fresh()
+    young = Young(40, 78, 6673, 772, 12294)
+    Cast(6673); Cast(772)
+    Next("Mortal Strike", young, 12294)
+    young.starved = { [S(12294)] = true }
+    Reset(young); DP.ForgetSpells()
+    local main, _, _, _, wish = DP.Decide()
+    assert(main == nil and wish == S(12294), "Mortal Strike waits for rage, and Heroic Strike does not eat it: " .. tostring(main))
+    young.starved, young.cooling = nil, { [12294] = true }
+    Next("Mortal Strike cools: Heroic Strike", young, 78)
+    young = Young(40, 78, 2687)
+    young.starved = { [S(78)] = true }
+    Next("no rage at all: Bloodrage", young, 2687)
+    young = Young(40, 78, 1240193)
+    Next("Slam only with Improved Slam", young, 78)
+    Next("with it", Young(40, 78, 1240193, 12862), 1240193)
 elseif CLASS == "ROGUE" then
     local young = Young(10, 1752, 2098, 5171)
     young.combo = 0
@@ -181,30 +276,115 @@ elseif CLASS == "ROGUE" then
     Next("it runs: Sinister Strike", young, 1752)
     young.combo = 4
     Next("four points: Eviscerate", young, 2098)
+    young = Young(40, 1752, 2098, 399956)
+    young.combo = 0
+    Next("Mutilate is the builder once learned", young, 399956)
+    young.starved = { [S(399956)] = true }
+    Next("it waits for energy: Sinister Strike does not eat it", young, nil)
+    young.starved, young.usable = nil, { [S(399956)] = false }
+    Next("no two daggers: Sinister Strike", young, 1752)
+    young = Young(30, 1752, 2098, 14183)
+    young.combo = 0
+    Next("Premeditation for its two points", young, 14183)
+    young.combo = 4
+    Next("not with four", young, 2098)
+    young = Young(30, 1752, 1329283)
+    young.combo, young.starved = 0, { [S(1752)] = true }
+    Next("energy is short: Shank", young, 1329283)
 elseif CLASS == "PRIEST" then
     local young = Young(10, 585, 589, 8092)
     Next("the DoT first", young, 589); Cast(589)
     Next("Mind Blast", young, 8092)
     young.cooling = { [8092] = true }
     Next("Smite while it cools", young, 585)
+    -- with Mind Flay learned Smite and Holy Fire go
+    young = Young(20, 585, 589, 8092, 15407, 14914)
+    young.cooling = { [8092] = true }
+    Next("shadow: Mind Flay fills", young, 15407)
+    young = Young(20, 585, 589, 8092, 14914)
+    young.cooling = { [8092] = true }
+    Next("without it: Holy Fire for its DoT", young, 14914); Cast(14914)
+    Next("then Smite", young, 585)
+    young = Young(40, 585, 589, 8092, 15407, 15473, 15286, 2944)
+    now = now + 60
+    Next("Shadowform first", young, 15473)
+    young = Young(40, 589, 8092, 15407, 2944)
+    now = now + 60
+    Next("the DoT", young, 589); Cast(589)
+    Next("Devouring Plague only with its talent", young, 8092)
+    young = Young(40, 589, 8092, 15407, 2944, 1309950)
+    Next("with Devouring Contagion it is worth it", young, 2944)
 elseif CLASS == "SHAMAN" then
-    local young = Young(10, 403, 8042, 8050, 324)
+    local MELEE = { 16043, 16255, 17485, 16258, 415140, 16261, 16266, 1223030, 16254, 16252, 16256, 17364, 16262, 16268, 30812, 1223031,
+        408498, 425336 }
+    local CASTER = { 16039, 35, 30160, 16040, 16578, 16038, 16164, 28996, 16086, 29062, 1222988, 28999, 16120, 408438, 16089, 16166 }
+    CASTER[2] = 16035
+    local function Keep(young, ...)
+        for _, id in ipairs({ ... }) do young.known[S(id)] = nil end
+        return young
+    end
+    -- nobody has points yet: the shield, a shock, Lightning Bolt in between
+    local young = Gone(Young(10, 403, 8042, 8050, 324), MELEE, CASTER)
+    young.cast = { [403] = 2.5 }
     Next("the shield", young, 324); Cast(324)
     Next("Flame Shock", young, 8050); Cast(8050)
     young.cooling = { [8050] = true, [8042] = true }
     Next("shocks cool: Lightning Bolt", young, 403)
+    -- points in Enhancement: Lightning Bolt only with a full Maelstrom Weapon
+    local busy = { [8050] = true, [8042] = true, [17364] = true }
+    young = Keep(Gone(Young(40, 403, 8042, 8050, 324, 17364), MELEE, CASTER), 16255, 16256, 17364)
+    young.cast, young.cooling = { [403] = 2.5 }, busy
+    Next("melee without a full Maelstrom Weapon: no Lightning Bolt", young, nil)
+    young.cast = { [403] = 0 }
+    Next("Lightning Bolt goes off at once", young, 403)
+    young.cast, young.cooling = { [403] = 2.5 }, { [8042] = true }
+    Next("Stormstrike", young, 17364)
+    -- totems in the gaps: fire for everybody, earth and air of melee for melee
+    young = Keep(Gone(Young(40, 403, 8042, 8050, 324, 17364, 8075, 8071, 3599, 8512), MELEE, CASTER), 16255, 16256, 17364)
+    young.cast, young.cooling = { [403] = 2.5 }, busy
+    Next("a gap: the fire totem", young, 3599); Cast(3599); Event("PLAYER_TOTEM_UPDATE", 1)
+    Next("Strength of Earth, not Stoneskin", young, 8075); Cast(8075); Event("PLAYER_TOTEM_UPDATE", 2)
+    Next("Windfury", young, 8512); Cast(8512); Event("PLAYER_TOTEM_UPDATE", 4)
+    Next("all of them stand", young, nil)
+    now = now + 3; Event("PLAYER_TOTEM_UPDATE", 1)
+    Next("the fire totem burnt out", young, 3599)
+    Fresh()
+    for totem = 1, 4 do Event("PLAYER_TOTEM_UPDATE", totem) end
+    young = Keep(Gone(Young(40, 403, 8042, 324, 8075, 8071, 8512), MELEE, CASTER), 16039, 16035)
+    young.cast, young.cooling = { [403] = 2.5 }, { [8042] = true }
+    Next("the shield again", young, 324); Cast(324)
+    Next("a caster gets Stoneskin, not the totems of melee", young, 8071); Cast(8071); Event("PLAYER_TOTEM_UPDATE", 2)
+    Next("then Lightning Bolt, ahead of Earth Shock", young, 403)
+    -- Rage of the Farseer is in no list of the simulator: it shows as a cooldown beside the rotation
+    young = Keep(Gone(Young(40, 403, 8042, 8050, 324, 17364, 425336), MELEE, CASTER), 16255, 16256, 17364, 425336)
+    young.cast, young.cooling = { [403] = 2.5 }, busy
+    assert(Beside(young, 425336) and DP.module.cooldowns[S(425336)] == true, "Rage of the Farseer is a hint when solo")
 elseif CLASS == "DRUID" then
-    -- as a caster the game does not let the cat's and the bear's attacks through
-    local young = Young(10, 5176, 8921, 1082, 1822, 6807)
+    -- one list for every form: caster spells are held back while in cat or bear
+    local shapes = { 5487, 9634, 768 }
+    local young = Young(10, 5176, 8921, 1082, 1822, 6807, 770)
+    young.forms, young.form = shapes, 0
     young.usable = { [S(1082)] = false, [S(1822)] = false, [S(6807)] = false }
     Next("caster: Moonfire", young, 8921); Cast(8921)
     Next("caster: Wrath", young, 5176)
-    young.usable = { [S(5176)] = false, [S(8921)] = false, [S(6807)] = false }
-    now = now + 40
+    Fresh()
+    young.form, young.usable = 3, { [S(6807)] = false }
     Next("cat: Rake", young, 1822); Cast(1822)
     Next("cat: Claw", young, 1082)
-    young.usable = { [S(5176)] = false, [S(8921)] = false, [S(1082)] = false, [S(1822)] = false }
+    young.starved = { [S(1082)] = true }
+    Next("no energy: Faerie Fire, which is free in a form", young, 770); Cast(770)
+    Next("then nothing: Wrath would drop the form", young, nil)
+    Fresh()
+    young.starved, young.form, young.usable = nil, 1, { [S(1082)] = false, [S(1822)] = false }
+    Next("bear: Faerie Fire for the pull", young, 770); Cast(770)
     Next("bear: Maul", young, 6807)
+    young.queued = true
+    Next("Maul already waits for the swing", young, nil)
+    young = Young(24, 1082, 1079, 1328618)
+    young.forms, young.form, young.combo = shapes, 3, 3
+    Next("Ferocious Bite waits for four points, and Rip is over once it is learned", young, 1082)
+    young.combo = 4
+    Next("four points", young, 1328618)
 end
 Event("PLAYER_REGEN_ENABLED")
 Reset()

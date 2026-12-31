@@ -345,6 +345,49 @@ function DP.CastTime(key)
     return type(time) == "number" and time / 1000 or 0
 end
 
+-- The game lights the button of a spell when a proc is waiting for it.
+function DP.Lit(key)
+    local id = DP.Spell(key)
+    if not id then return false end
+    local lit = Call(C_SpellActivationOverlay and C_SpellActivationOverlay.IsSpellOverlayed, id)
+    if lit == nil then lit = Call(IsSpellOverlayed, id) end
+    return Read(lit) == true
+end
+
+-- A spell with a cast time that goes off at once right now, as Lightning Bolt does with a full Maelstrom Weapon.
+-- The cast time says so where the game shows it; the glow on the button is the second witness.
+function DP.Instant(key)
+    local id = DP.Spell(key)
+    if not id then return false end
+    local info = Call(C_Spell and C_Spell.GetSpellInfo, id)
+    local time = type(info) == "table" and Read(info.castTime)
+    if type(time) == "number" and time <= 0 then return true end
+    return DP.Lit(key)
+end
+
+-- For the test: the cast time as the client hands it out, "hidden" when it is kept from us.
+function DP.CastProbe(key)
+    local id = DP.Spell(key)
+    local ok, info = pcall(C_Spell.GetSpellInfo, id)
+    if not ok or type(info) ~= "table" then return "?" end
+    local time = info.castTime
+    if time == nil then return "none" end
+    time = Read(time)
+    return type(time) == "number" and ("%.1f"):format(time / 1000) or "hidden"
+end
+
+function DP.LitProbe()
+    return (C_SpellActivationOverlay and C_SpellActivationOverlay.IsSpellOverlayed or IsSpellOverlayed) ~= nil
+end
+
+-- The cast time is readable and no longer than this: a proc shortened it, or took it away.
+function DP.CastWithin(key, seconds)
+    local id = DP.Spell(key)
+    local info = id and Call(C_Spell and C_Spell.GetSpellInfo, id)
+    local time = type(info) == "table" and Read(info.castTime)
+    return type(time) == "number" and time / 1000 <= seconds
+end
+
 function DP.Cost(key)
     local id = DP.Spell(key) or DP.spells[key]
     local list = id and Call(C_Spell and C_Spell.GetSpellPowerCost, id)

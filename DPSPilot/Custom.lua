@@ -242,6 +242,23 @@ function DP.Compile(apl, name, marks, defaults)
     values.spellIsReady = Spell(function(key) return key ~= nil and DP.Cool(key) end)
     values.spellCanCast = Spell(function(key) return key ~= nil and DP.Ready(key) end)
     values.spellIsKnown = Spell(function(key) return key ~= nil and DP.Known(key) end)
+    values.spellIsInstant = Spell(function(key) return key ~= nil and DP.Instant(key) end)
+    values.spellIsLit = Spell(function(key) return key ~= nil and DP.Lit(key) end)
+    values.spellIsQueued = Spell(function(key) return key ~= nil and DP.Queued(key) end)
+    values.spellCastsWithin = function(arg)
+        local key, seconds = Key(arg.spellId), tonumber(arg.seconds) or 0
+        return function() return key ~= nil and DP.CastWithin(key, seconds) end
+    end
+    -- no row further up is only short of rage, energy or mana
+    values.nothingWaits = function() return function() return not DP.Waits() end end
+    -- points in a set of talents, to tell which tree a character went into
+    values.talentPoints = function(arg)
+        return function()
+            local sum = 0
+            for _, id in ipairs(arg.spells or {}) do sum = sum + (DP.TalentRank(id) or 0) end
+            return sum
+        end
+    end
     values.spellTimeToReady = Spell(function(key) return key and DP.Known(key) and DP.Cooldown(key) or LONG end)
     values.spellFullCooldown = Spell(function(key) return key and DP.CooldownLength(key) or 0 end)
     values.spellCastTime = Spell(function(key) return key and DP.CastTime(key) or 0 end)

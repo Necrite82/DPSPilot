@@ -153,6 +153,7 @@ C_Spell = {
 }
 function GetSpellBaseCooldown(id) return (world.length and world.length[names[id]] or 0) * 1000 end
 C_PaperDollInfo = { OffhandHasWeapon = function() return world.dual end }
+function IsSpellOverlayed(id) return world.lit and world.lit[id] or false end
 C_Secrets = { ShouldAurasBeSecret = function() return world.aurasHidden or false end }
 C_UnitAuras = { GetAuraDataBySpellName = function(unit, name)
     assert(not world.aurasHidden, "auras asked while hidden")

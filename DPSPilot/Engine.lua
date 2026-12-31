@@ -15,8 +15,25 @@ end
 --   { spell, dot = true }        while our DoT of that name is not on the target
 --   { spell, buff = true }       while the buff of that name is not on us
 --   { spell, combo = 4 }         from that many combo points
---   { spell, with = { a, b } }   while one of these buffs is on us; "ends" says the cast uses them up
---   { spell, lacking = other }   while the other spell is not learned
+--   { spell, with = { a, b } }   while one of these buffs, forms or stances is on us
+--   { spell, ready = other }     while the other spell is off cooldown, for what is pressed right before it
+--   { spell, lacking = other }   while the other spell or talent is not learned; a list means none of them
+--   { spell, knows = other }     only with the other spell or talent learned; a list means all of them
+--   { spell, instant = buff }    once the spell goes off without a cast time, or the buff has its five stacks;
+--                                "true" where there is no buff to count
+--   { spell, glow = true }       while the game lights the spell's button
+--   { spell, on = dot }          while our DoT of that name is on the target
+--   { spell, targets = 2 }       from that many enemies in the fight
+--   { spell, more = { a, b } }   with more points in the talents of list a than in those of list b
+--   { spell, atleast = { a, b } }  with as many points in list a as in list b, or more
+--   { spell, rank = { talent, 3 } }  from that many points in the talent
+--   { spell, off = dot }         while our DoT of that name is not on the target
+--   { spell, without = { a, b } }  while none of these buffs, forms or stances is on us
+--   { spell, below = 4 }         with fewer combo points than that
+--   { spell, quick = 3 }         while its cast time is no longer than that: a proc shortened it
+--   { spell, dump = true }       only while no row above waits for rage, energy or mana: it would eat theirs
+--   { spell, swing = true }      a strike on the next swing: not again while it is already waiting for the swing
+--   { spell, totem = { "Air", other } }   while no totem of that element stands: this one or one of the others
 local function Spell(id) return { spellId = { spellId = id } } end
 
 local function LevelingList(rows)
@@ -32,7 +49,52 @@ local function LevelingList(rows)
         if row.combo then
             tests[#tests + 1] = { cmp = { op = "OpGe", lhs = { currentComboPoints = {} }, rhs = { const = { val = tostring(row.combo) } } } }
         end
-        if row.lacking then tests[#tests + 1] = { ["not"] = { val = { spellIsKnown = Spell(row.lacking) } } } end
+        for _, id in ipairs(type(row.lacking) == "table" and row.lacking or { row.lacking }) do
+            tests[#tests + 1] = { ["not"] = { val = { auraIsKnown = { auraId = { spellId = id } } } } }
+        end
+        for _, id in ipairs(type(row.knows) == "table" and row.knows or { row.knows }) do
+            tests[#tests + 1] = { auraIsKnown = { auraId = { spellId = id } } }
+        end
+        if row.instant == true then
+            tests[#tests + 1] = { spellIsInstant = Spell(row[1]) }
+        elseif row.instant then
+            tests[#tests + 1] = { ["or"] = { vals = {
+                { spellIsInstant = Spell(row[1]) },
+                { cmp = { op = "OpGe", lhs = { auraNumStacks = { auraId = { spellId = row.instant } } }, rhs = { const = { val = "5" } } } },
+            } } }
+        end
+        if row.glow then tests[#tests + 1] = { spellIsLit = Spell(row[1]) } end
+        if row.quick then tests[#tests + 1] = { spellCastsWithin = { spellId = { spellId = row[1] }, seconds = row.quick } } end
+        if row.off then tests[#tests + 1] = { ["not"] = { val = { dotIsActive = Spell(row.off) } } } end
+        for _, id in ipairs(row.without or {}) do
+            tests[#tests + 1] = { auraIsInactive = { auraId = { spellId = id } } }
+        end
+        if row.below then
+            tests[#tests + 1] = { cmp = { op = "OpLt", lhs = { currentComboPoints = {} }, rhs = { const = { val = tostring(row.below) } } } }
+        end
+        if row.rank then
+            tests[#tests + 1] = { cmp = { op = "OpGe", lhs = { talentRank = { talentId = { spellId = row.rank[1] } } },
+                rhs = { const = { val = tostring(row.rank[2]) } } } }
+        end
+        if row.atleast then
+            tests[#tests + 1] = { cmp = { op = "OpGe", lhs = { talentPoints = { spells = row.atleast[1] } }, rhs = { talentPoints = { spells = row.atleast[2] } } } }
+        end
+        if row.dump then tests[#tests + 1] = { nothingWaits = {} } end
+        if row.swing then tests[#tests + 1] = { ["not"] = { val = { spellIsQueued = Spell(row[1]) } } } end
+        if row.ready then tests[#tests + 1] = { spellIsReady = Spell(row.ready) } end
+        if row.on then tests[#tests + 1] = { dotIsActive = Spell(row.on) } end
+        if row.targets then
+            tests[#tests + 1] = { cmp = { op = "OpGe", lhs = { numberTargets = {} }, rhs = { const = { val = tostring(row.targets) } } } }
+        end
+        if row.more then
+            tests[#tests + 1] = { cmp = { op = "OpGt", lhs = { talentPoints = { spells = row.more[1] } }, rhs = { talentPoints = { spells = row.more[2] } } } }
+        end
+        if row.totem then
+            local spells = { { spellId = row[1] } }
+            for index = 2, #row.totem do spells[#spells + 1] = { spellId = row.totem[index] } end
+            tests[#tests + 1] = { cmp = { op = "OpLe", lhs = { totemRemainingTime = { totemType = row.totem[1], spells = spells } },
+                rhs = { const = { val = "2s" } } } }
+        end
         if row.with then
             local any = {}
             for _, id in ipairs(row.with) do any[#any + 1] = { auraIsActive = { auraId = { spellId = id } } } end
@@ -48,22 +110,6 @@ local function LevelingList(rows)
     return { priorityList = list }
 end
 
--- a cast that uses up a buff of ours: our clock for the buff stops with it
-local function Ends(rotation, rows)
-    local ends = {}
-    for _, row in ipairs(rows) do
-        local key = row.ends and DP.Call(C_Spell and C_Spell.GetSpellName, row[1])
-        if key then
-            ends[key] = {}
-            for _, id in ipairs(row.with or {}) do
-                local buff = DP.Call(C_Spell and C_Spell.GetSpellName, id)
-                if buff and rotation.auras[buff .. "|player"] then ends[key][#ends[key] + 1] = buff .. "|player" end
-            end
-        end
-    end
-    return ends
-end
-
 -- below the level cap
 function DP.Leveling()
     local level, cap = DP.Call(UnitLevel, "player"), DP.Call(GetMaxPlayerLevel)
@@ -75,6 +121,13 @@ end
 function DP.RegisterLists(class, def)
     local module = { title = def.title, note = def.note, modes = { "auto" }, words = {}, spells = {}, lists = true }
     local built = {}
+    -- cooldowns the simulator fires by itself and so never names in its lists
+    module.others = {}
+    for _, id in ipairs(def.others or {}) do
+        module.others[#module.others + 1] = id
+        module.spells[id] = id
+    end
+    module.leveling, module.preset = def.leveling, def.cooldowns
     if def.leveling then
         def.lists[#def.lists + 1] = { key = "leveling", label = DP.L.leveling, apl = LevelingList(def.leveling), rows = def.leveling }
     end
@@ -98,7 +151,6 @@ function DP.RegisterLists(class, def)
                     if ok then
                         rotation.title = def.title .. ": " .. list.label
                         rotation.Mode = function() return key end
-                        if list.rows then rotation.ends = Ends(rotation, list.rows) end
                         built[key] = rotation
                     else
                         DP.Say("%s: %s", list.label, tostring(rotation))
@@ -221,8 +273,15 @@ local function Short(row, state)
     return not usable and noPower and (DP.Cooldown(key) or 1) <= 0 and (not row[2] or row[2](state))
 end
 
+-- While the list is gone through: a row further up would be next and only lacks the power.
+local waits = false
+function DP.Waits()
+    return waits
+end
+
 -- The next spell, the cooldowns to show beside it, the word for the feet, and the spell that only waits for power.
 function DP.Decide()
+    waits = false
     local module = DP.module
     for key in pairs(ready) do ready[key] = nil end
     if not module or not DP.db.enabled or not DP.Enemy("target") then return nil, {} end
@@ -279,7 +338,7 @@ function DP.Decide()
             if Fits(row, state) then
                 main = key
             elseif not wish and Short(row, state) then
-                wish = key
+                wish, waits = key, true
             end
         end
     end

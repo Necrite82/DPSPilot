@@ -6,7 +6,7 @@ Deutsche Beschreibung weiter unten · [Discord](https://discord.gg/39QMDEuZAk) �
 
 Languages: English, German. Bugs and ideas: the [feedback form](https://forms.gle/Y7hq7YbWRnqmLHDs6) (no login needed), our Discord **Pilot Addons** or an [issue on GitHub](https://github.com/Necrite82/DPSPilot/issues).
 
-**Still an early version.** The hunter has been played in the game. The other eight classes play the lists of the simulator and are new: if a suggestion looks wrong, `/dpp report` gives you a text for the [feedback form](https://forms.gle/Y7hq7YbWRnqmLHDs6).
+**Still an early version.** The hunter has been played in the game, and the shaman while leveling. The other classes play the lists of the simulator and are new: if a suggestion looks wrong, `/dpp report` gives you a text for the [feedback form](https://forms.gle/Y7hq7YbWRnqmLHDs6).
 
 ## Features
 
@@ -57,7 +57,7 @@ Preset: boss in the rotation, trash hidden, solo as a hint. The addon tells a bo
 ## Good to know
 - In a fight the game hides a lot from addons: cooldown times, buffs and debuffs, the health of your target, your mana, rage and energy. DPS-Pilot keeps clocks of its own from what you cast. A spell that misses still counts as cast.
 - Where a list of the simulator asks for something no addon can see (how long the fight still lasts, a buff someone else brings), DPS-Pilot uses a fixed stand-in. So it follows the simulator closely, not exactly.
-- **Leveling:** below the level cap the eight classes with simulator lists play a short rotation of their basic spells, so you get a next spell from level 1. Spells you have not learned yet are skipped. At the cap your talents pick the list.
+- **Leveling:** below the level cap the eight classes with simulator lists play a rotation of their own that follows your talents: the filler fits your tree, talent spells come with their conditions, and spells that wait for a proc only show with it. So you get a next spell from level 1. At the cap your talents pick the simulator's list.
 - **Trinkets with a use effect are experimental:** they show up as a row of their own on the page Cooldowns and stay off until you switch one on. We could not try this in the game ourselves, so a `/dpp report` after a few fights with one helps a lot. Potions are not suggested.
 - **Help the lists get better:** DPS-Pilot counts for every fight what it suggested and what you cast. Numbers of spells only, no names, and nothing leaves the game by itself. `/dpp report` shows the count as one line of text for the feedback form. Switch it off on the page Display if you prefer.
 - The addon never casts anything. It only shows.
@@ -74,7 +74,7 @@ Rotations from [WoWSims Forever](https://github.com/wowsims/forever) (MIT), deta
 
 **Die Rotationshilfe, die für WoW Forever gemacht ist.** DPS-Pilot zeigt dir den nächsten Zauber, für alle neun Klassen. Die Prioritäten stammen aus dem Forever-Simulator, Forevers neue Zauber und Talente gehören also zu jeder Rotation. Und du bestimmst, was mit deinen Cooldowns passiert: beim Boss, beim Trash, beim Questen.
 
-**Noch eine frühe Fassung.** Der Jäger wurde im Spiel gespielt. Die anderen acht Klassen spielen die Listen des Simulators ab und sind neu: Sieht ein Vorschlag falsch aus, gibt dir `/dpp report` einen Text für das [Rückmelde-Formular](https://forms.gle/Y7hq7YbWRnqmLHDs6) (ohne Anmeldung). Fehler und Ideen nehmen wir auch im Discord **Pilot Addons** und auf GitHub entgegen.
+**Noch eine frühe Fassung.** Der Jäger wurde im Spiel gespielt, der Schamane beim Leveln. Die anderen Klassen spielen die Listen des Simulators ab und sind neu: Sieht ein Vorschlag falsch aus, gibt dir `/dpp report` einen Text für das [Rückmelde-Formular](https://forms.gle/Y7hq7YbWRnqmLHDs6) (ohne Anmeldung). Fehler und Ideen nehmen wir auch im Discord **Pilot Addons** und auf GitHub entgegen.
 
 ## Funktionen
 
@@ -125,7 +125,7 @@ Voreingestellt: Boss in der Rotation, Trash ausgeblendet, Solo als Hinweis. Eine
 ## Gut zu wissen
 - Im Kampf verbirgt das Spiel vieles vor Addons: Abklingzeiten, Buffs und Debuffs, das Leben deines Ziels, dein Mana, deine Wut und Energie. DPS-Pilot führt eigene Uhren ab dem, was du wirkst. Ein verfehlter Zauber zählt trotzdem als gewirkt.
 - Fragt eine Liste des Simulators nach etwas, das kein Addon sehen kann (wie lange der Kampf noch dauert, ein Buff eines anderen), setzt DPS-Pilot einen festen Ersatzwert ein. Es folgt dem Simulator also eng, nicht genau.
-- **Leveln:** Unter der Höchststufe spielen die acht Klassen mit Simulator-Listen eine kurze Rotation aus ihren Grundzaubern, so bekommst du ab Stufe 1 einen nächsten Zauber. Was du noch nicht gelernt hast, wird übersprungen. Auf der Höchststufe wählen deine Talente die Liste.
+- **Leveln:** Unter der Höchststufe spielen die acht Klassen mit Simulator-Listen eine eigene Rotation, die sich nach deinen Talenten richtet: Der Füllzauber passt zu deinem Baum, Talent-Zauber kommen mit ihren Bedingungen dazu, und was auf einen Proc wartet, kommt nur mit Proc. So bekommst du ab Stufe 1 einen nächsten Zauber. Auf der Höchststufe wählen deine Talente die Liste des Simulators.
 - **Schmuckstücke mit Benutzen-Effekt sind experimentell:** Sie erscheinen als eigene Zeile auf der Seite Cooldowns und bleiben aus, bis du eines anschaltest. Wir konnten das nicht selbst im Spiel testen, ein `/dpp report` nach ein paar Kämpfen damit hilft uns sehr. Tränke werden nicht vorgeschlagen.
 - **Hilf, die Listen besser zu machen:** DPS-Pilot zählt bei jedem Kampf mit, was es vorgeschlagen und was du gewirkt hast. Nur Zaubernummern, keine Namen, und von selbst verlässt nichts das Spiel. `/dpp report` zeigt die Zählung als eine Textzeile fürs Rückmelde-Formular. Abschalten kannst du es auf der Seite Anzeige.
 - Das Addon wirkt nie selbst etwas. Es zeigt nur an.

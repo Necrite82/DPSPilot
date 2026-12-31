@@ -1,4 +1,5 @@
 """Run the simulated client: python tests/run.py (needs lupa)"""
+import json
 import pathlib
 import sys
 
@@ -29,6 +30,24 @@ def classes(player):
     g.ROOT, g.TESTS = here.parent.as_posix(), here.as_posix()
     lua.execute((here / "classes.lua").read_text(encoding="utf8"))
     print("PASS", player, g.RESULT)
+
+
+def leveling(player, sample=None):
+    """Every set of spells and talents against the list for the way up; `python tests/run.py walk` prints what came up."""
+    lua = lua51.LuaRuntime(encoding="utf8")
+    g = lua.globals()
+    g.LOCALE, g.CLASS, g.ANYSPELL, g.SAMPLE = "enUS", player, True, sample
+    g.ROOT, g.TESTS = here.parent.as_posix(), here.as_posix()
+    data = json.loads((here / "data" / "spells.json").read_text(encoding="utf8"))[player]
+    valid = lua.table()
+    for spell, (name, level, _first, cooling) in data["spells"].items():
+        valid[int(spell)] = lua.table(name=name, level=level, talent=False, cooling=cooling)
+    for spell, name in data["talents"].items():
+        valid[int(spell)] = lua.table(name=name, level=10, talent=True)
+    g.VALID = valid
+    lua.execute((here / "leveling.lua").read_text(encoding="utf8"))
+    print("PASS", player, g.RESULT)
+    return g.REPORT
 
 
 def run(locale, player="HUNTER", others=None):
@@ -64,17 +83,31 @@ def reports(line):
     print("PASS reports")
 
 
+LISTS = ("WARRIOR", "ROGUE", "MAGE", "WARLOCK", "PALADIN", "DRUID", "PRIEST", "SHAMAN")
+if sys.argv[1:2] == ["walk"]:
+    for player in [name.upper() for name in sys.argv[2:]] or LISTS:
+        print(leveling(player, 6000))
+    sys.exit()
+
 for locale in ("enUS", "deDE"):
     line = run(locale)
 reports(line)
 run("enUS", "DEATHKNIGHT")
 run("deDE", others="MaxDps WeavePilot")
 imports()
-for player in ("WARRIOR", "ROGUE", "MAGE", "WARLOCK", "PALADIN", "DRUID", "PRIEST", "SHAMAN"):
+for player in LISTS:
     classes(player)
+for player in LISTS:
+    leveling(player)
 
 # both languages must name the same texts
 keys = []
+LISTS = ("WARRIOR", "ROGUE", "MAGE", "WARLOCK", "PALADIN", "DRUID", "PRIEST", "SHAMAN")
+if sys.argv[1:2] == ["walk"]:
+    for player in [name.upper() for name in sys.argv[2:]] or LISTS:
+        print(leveling(player, 6000))
+    sys.exit()
+
 for locale in ("enUS", "deDE"):
     lua = lua51.LuaRuntime(encoding="utf8")
     lua.execute("function GetLocale() return '%s' end" % locale)
